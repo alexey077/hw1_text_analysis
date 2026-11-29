@@ -1,4 +1,4 @@
-"""Open the UI and keep its local server alive; used by the Mac launcher."""
+"""Запуск сервиса и открытие браузера."""
 
 import json
 from pathlib import Path

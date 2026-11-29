@@ -1,4 +1,4 @@
-"""The HTTP interface required by the homework assignment."""
+"""API для поиска юридических ссылок."""
 
 from contextlib import asynccontextmanager
 from pathlib import Path

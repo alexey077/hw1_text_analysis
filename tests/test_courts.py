@@ -1,8 +1,7 @@
-"""Frozen real-source regressions and corpus provenance checks."""
+"""Проверка корпуса и ссылок из судебных решений."""
 import gzip
 import hashlib
 import json
-from pathlib import Path
 import unittest
 
 from benchmarks.court_cases import DATA, cases, corpus
@@ -52,8 +51,7 @@ def make_case(case):
     def test(self):
         self.assertEqual(self.extractor.extract(case['text']), case['expected'], case['source_url'])
     if case['id'] == 'SK-03':
-        # The excerpt ends with a bare "пункт 18" referring to a Plenum
-        # quotation. Its external document context is not retained by /detect.
+        # Для «пункта 18» не хватает контекста цитируемого постановления.
         test = unittest.expectedFailure(test)
     return test
 

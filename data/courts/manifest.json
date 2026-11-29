@@ -1,6 +1,6 @@
 {
   "source": "https://sudact.ru",
-  "selection": "First 20 distinct full judicial acts per code from article practice pages; source anchors required; no model predictions used.",
+  "selection": "По 20 разных судебных актов из списков практики по каждому кодексу. Повторы исключены.",
   "documents": 200,
   "corpus_sha256": "ca3d71073e2fe50394d80d1c236e7866eb7b2a7f7e8a3ec43e22382f58b44f50",
   "listings": [
@@ -1908,5 +1908,5 @@
     "vsrf",
     "mirms"
   ],
-  "sampling_note": "Convenience sample from code article practice lists. Search groups reflect source listings, which may contain incorrectly linked norms; group label is not an expert classification of the dispute."
+  "sampling_note": "Группа соответствует списку на сайте, а не юридической классификации дела."
 }

@@ -1,4 +1,4 @@
-"""Manually specified regression cases; expected links are not parser-generated."""
+"""Примеры с ожидаемыми ответами."""
 
 
 def link(law_id=None, article=None, point=None, subpoint=None):

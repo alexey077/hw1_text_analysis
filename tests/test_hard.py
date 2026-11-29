@@ -1,4 +1,4 @@
-"""Regressions from the third challenge round and expansion safeguards."""
+"""Проверка сложных ссылок и больших диапазонов."""
 
 from pathlib import Path
 import unittest

@@ -1,4 +1,4 @@
-name: Tests and Docker
+name: "Проверки"
 
 on:
   push:
@@ -18,25 +18,25 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
-      - name: Install dependencies
+      - name: "Установка зависимостей"
         run: python -m pip install -r requirements.lock
-      - name: Unit, dictionary and HTTP contract tests
+      - name: "Тесты"
         run: python -m unittest discover -v
-      - name: Browser script and Mac launcher syntax
+      - name: "Проверка JS и файла запуска"
         run: |
           node --check webui/static/app.js
           bash -n start-ui.command
-      - name: Synthetic validation (2000 texts)
+      - name: "Основные примеры: 2000 текстов"
         run: python -m benchmarks.run --seed 8128 --count 500
-      - name: Hand-labelled challenge cases
+      - name: "Контекст и сокращения"
         run: python -m benchmarks.run --suite adversarial
-      - name: Challenge grammar (2000 texts)
+      - name: "Разные конструкции: 2000 текстов"
         run: python -m benchmarks.run --suite grammar --seed 90210 --count 250
-      - name: Difficult headers, context and aliases
+      - name: "Перечисления и реквизиты"
         run: python -m benchmarks.run --suite hard
-      - name: Long inputs and nested range limits
+      - name: "Длинные тексты и диапазоны"
         run: python tools/check_robustness.py
-      - name: Real judicial corpus (200 full acts and reviewed excerpts)
+      - name: "200 судебных актов"
         run: python -m benchmarks.courts --allow-mismatches --output /tmp/courts-report.json
 
   docker:
@@ -49,27 +49,27 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
-      - name: Build the submission image
+      - name: "Сборка Docker"
         run: docker build --tag law-links-service .
-      - name: Start the submission container
+      - name: "Запуск контейнера"
         run: docker run --detach --publish 8978:8978 --name law-links-container law-links-service
-      - name: Wait for readiness
+      - name: "Ожидание запуска"
         run: python tools/wait_for_service.py
-      - name: Packaged UI and UI test suites
+      - name: "Проверка интерфейса"
         run: python tools/check_web_ui.py
-      - name: HTTP validation (2000 texts, 300 second limit)
+      - name: "2000 текстов через API"
         run: python -m benchmarks.run --url http://127.0.0.1:8978/detect --seed 8128 --count 500 --time-limit 300
-      - name: Hand-labelled cases through Docker
+      - name: "Контекст и сокращения через API"
         run: python -m benchmarks.run --url http://127.0.0.1:8978/detect --suite adversarial
-      - name: Challenge grammar through Docker (2000 texts)
+      - name: "Разные конструкции через API"
         run: python -m benchmarks.run --url http://127.0.0.1:8978/detect --suite grammar --seed 90210 --count 250 --time-limit 300
-      - name: Difficult cases through Docker
+      - name: "Перечисления и реквизиты через API"
         run: python -m benchmarks.run --url http://127.0.0.1:8978/detect --suite hard
-      - name: Real judicial corpus through Docker
+      - name: "Судебные акты через API"
         run: python -m benchmarks.courts --url http://127.0.0.1:8978/detect --allow-mismatches --output /tmp/courts-http.json
-      - name: Container logs
+      - name: "Логи контейнера"
         if: always()
         run: docker logs law-links-container
-      - name: Stop container
+      - name: "Остановка контейнера"
         if: always()
         run: docker rm --force law-links-container

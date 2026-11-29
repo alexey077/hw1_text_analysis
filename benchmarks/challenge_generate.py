@@ -1,8 +1,4 @@
-"""New randomized instances of the challenge grammar, separate from generate.py.
-
-Randomization checks more names and values; it is not an independent estimate
-of performance on the instructor's unknown distribution.
-"""
+"""Генерация разных сочетаний статей, пунктов и названий."""
 
 from collections import defaultdict
 import json

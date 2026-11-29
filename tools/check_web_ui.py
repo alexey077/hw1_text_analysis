@@ -1,4 +1,4 @@
-"""Smoke-test the packaged UI and its evaluation API against a running server."""
+"""Проверка интерфейса и его API."""
 
 import argparse
 import json
@@ -41,8 +41,8 @@ def main():
             assert all(case.get('source_url', '').startswith('https://sudact.ru/') for case in report['cases'])
         assert len(report["cases"]) == suite["count"]
         assert all(case["passed"] == (case["expected"] == case["actual"]) for case in report["cases"])
-        print(f"UI suite {suite['id']}: {report['passed']}/{report['total']} ({report['duration_ms']:.1f} ms)")
-    print("Web interface, assets, original /detect contract and evaluation reporting passed (court accuracy reported separately)")
+        print(f"Набор {suite['id']}: {report['passed']}/{report['total']} ({report['duration_ms']:.1f} ms)")
+    print("Интерфейс и API работают. Результаты наборов указаны выше.")
 
 
 if __name__ == "__main__":

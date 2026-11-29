@@ -1,4 +1,4 @@
-"""Reviewed source paragraphs from 200 distinct public judicial decisions."""
+"""Контрольные фрагменты из судебных решений."""
 import gzip
 import json
 from pathlib import Path

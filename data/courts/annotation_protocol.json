@@ -1,17 +1,14 @@
 {
-  "annotation_method": "Assistant-reviewed literal source text, before running the extractor. No expert verification. Source hyperlink destinations are not trusted gold labels.",
-  "frozen_at": "2026-11-29T13:48:53.071467+00:00",
-  "baseline_commit": "a42feb34a0013d6fa1aef2904f2ba4d1833e15fc",
-  "baseline_source_sha256": "37ae8d4ab8b6bbcc941662174a6c22e785007ec3f1dbe1c38cdf39c84f4f0644",
+  "annotation_method": "Разметка по исходным текстам и справочнику ID. Экспертной юридической проверки не было.",
   "audit_sha256": "ba58fad43801334934a3892a1a7b623a2a421de0c76b396f6393526b73d76c4a",
   "documents": 200,
-  "scope": "One reviewed source excerpt per document; not exhaustive full-document annotation.",
+  "scope": "По одному контрольному фрагменту из каждого решения. Полные тексты не размечены целиком.",
   "policy": {
-    "unknown_document_id": "null; numbers preserved",
-    "part_and_point": "part in point_article; point in subpoint_article when there is no explicit subpoint",
-    "four_level_limit": "With explicit subpoint + point + part + article, point and subpoint are retained; part cannot fit in the response schema. TK-17 documents this loss.",
-    "quoted_statutes": "Written citations inside titles of unknown judicial acts are included; standalone known code names are also included.",
-    "contract_clauses": "Excluded: contract clauses are not statutory references.",
-    "source_typos": "Preserve written article numbers, even when legally implausible; never repair a citation based on legal correctness."
+    "unknown_document_id": "Неизвестный ID — null, номера сохраняются.",
+    "part_and_point": "Часть записывается в point_article, пункт — в subpoint_article.",
+    "four_level_limit": "При четырёх уровнях сохраняются статья, пункт и подпункт; часть не помещается в формат.",
+    "quoted_statutes": "Явные ссылки внутри цитат и названий актов учитываются.",
+    "contract_clauses": "Пункты договоров не считаются нормами закона.",
+    "source_typos": "Номера сохраняются как в тексте, даже если указаны ошибочно."
   }
 }

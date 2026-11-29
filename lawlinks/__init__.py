@@ -1,4 +1,4 @@
-"""Offline extraction of structured references to Russian legal documents."""
+"""Распознавание юридических ссылок."""
 
 from .extractor import LawLinkExtractor
 

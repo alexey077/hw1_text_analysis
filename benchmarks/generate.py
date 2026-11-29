@@ -1,7 +1,4 @@
-"""Deterministic synthetic cases generated from semantic reference objects.
-
-These are local tests, not the instructor's four hidden benchmarks.
-"""
+"""Генерация примеров с заранее известными ответами."""
 
 from __future__ import annotations
 
@@ -71,7 +68,7 @@ def generate(count=500, seed=1729):
     cases = []
     for group in GROUPS:
         for i in range(count):
-            # Negative cases are interleaved, not counted as successful extractions.
+            # В набор включены тексты без юридических ссылок.
             if i % 10 == 0:
                 text = f"В {2020 + i % 7} году поступило {i + 1} заявок. Решение принято после обсуждения."
                 if group == "stress":

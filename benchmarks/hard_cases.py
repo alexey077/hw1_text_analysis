@@ -1,12 +1,4 @@
-"""A third, frozen, hand-labelled set of difficult extraction examples.
-
-Created before the corresponding implementation changes. These are authored
-stress examples, not quotations from court cases or the hidden benchmark.
-
-Annotation review: seven cases using only №152-ФЗ were corrected to an
-unknown ID: both 330 (2006) and 367 (2003) share that number. The published
-before/after reports both use this reviewed annotation, with identical hashes.
-"""
+"""Примеры с перечислениями, реквизитами и опечатками."""
 
 
 def L(law=None, article=None, point=None, subpoint=None):

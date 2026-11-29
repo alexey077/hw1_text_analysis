@@ -1,8 +1,4 @@
-"""Dictionary matching and a small grammar for legal citations.
-
-No legal validity checks are performed: the task is to extract the written
-reference, including deliberately invented article and paragraph numbers.
-"""
+"""Поиск законов по словарю и разбор структуры ссылок."""
 
 from __future__ import annotations
 
@@ -41,17 +37,16 @@ SUPER = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 
 
 def normalize_text(text: str) -> str:
-    # Preserve the boundary before superscript article suffixes before NFKC.
+    # Верхний индекс в номере статьи заменяем на точку.
     text = re.sub(r"(?<=\d)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)", lambda m: "." + m[1].translate(SUPER), text)
-    # NFKC otherwise turns the number sign into Latin 'No'.
+    # Сохраняем знак № при нормализации Unicode.
     text = "№".join(unicodedata.normalize("NFKC", part) for part in text.split("№"))
     text = text.lower().translate(TRANSLATE)
     text = re.sub(r"(?<=\d)\^(?=\d)", ".", text)
-    # Dotted abbreviations: Н.К. РФ -> нк рф; avoid changing ст./п.
+    # Н.К. РФ → нк рф; обозначения ст. и п. не меняем.
     text = re.sub(r"(?<!\w)(?:[а-яa-z]\.){2,}", lambda m: m[0].replace(".", ""), text)
     text = re.sub(r"(?<!\w)(?:no|n[°º]?|номер)\s*(?=\d)", "№", text)
-    # Repair OCR lookalikes only in actual structural words; identifiers such
-    # as a/b/c retain their original alphabet.
+    # Похожие латинские буквы исправляем только в обозначениях, не в номерах.
     text = re.sub(r"[а-яa-z]+", lambda m: (m[0].translate(HOMOGLYPHS)
                   if LABEL.fullmatch(m[0].translate(HOMOGLYPHS)) else m[0]), text)
     return text
@@ -174,7 +169,7 @@ def number_key(number: str) -> str:
 
 
 def one_typo(left: str, right: str) -> bool:
-    """One insertion, deletion, replacement or adjacent transposition."""
+    """Проверяет одну опечатку, включая перестановку соседних букв."""
     if abs(len(left) - len(right)) > 1:
         return False
     if len(left) == len(right):
@@ -192,7 +187,7 @@ def one_typo(left: str, right: str) -> bool:
 
 
 def expand_range(left: str, right: str) -> list[str]:
-    """Expand unambiguous ascending integers or same-prefix decimal ranges."""
+    """Раскрывает однозначные диапазоны чисел и букв."""
     a, b = left.split("."), right.split(".")
     if (all(x.isdigit() for x in a + b) and len(a) == len(b)
             and a[:-1] == b[:-1]):
@@ -206,7 +201,7 @@ def expand_range(left: str, right: str) -> list[str]:
             first, last = alphabet.index(left), alphabet.index(right)
             if first <= last:
                 return list(alphabet[first:last + 1])
-    # The statement does not specify how to expand e.g. 43.2-6.
+    # Неоднозначный диапазон оставляем строкой.
     return [f"{left}-{right}"]
 
 
@@ -235,8 +230,7 @@ def read_values(text: str, position: int) -> tuple[tuple[str, ...], int] | None:
         separator = LIST_SEPARATOR.match(text, end)
         current = (ATOM.match(text, separator.end())
                    if separator and not LABEL.match(text, separator.end()) else None)
-        # A comma followed by 'а/в/с/к ...' often starts prose, not another
-        # numeric identifier. Explicitly quoted letters remain identifiers.
+        # После списка чисел одиночная буква может быть началом обычной фразы.
         if (current and values and values[0][0].isdigit() and current["value"].isalpha()
                 and not text[current.start():current.start("value")].strip().startswith(('"', "'", "«", "„", "“"))):
             current = None
@@ -256,24 +250,18 @@ def is_connector(text: str) -> bool:
         text = " ".join(text.split())
     if len(text) > 160 or re.search(r"[.!?]", text):
         return False
-    # The only letters allowed between neighbouring citation components.
+    # Между частями ссылки допускаются только связующие слова.
     return all(normalize_word(m[0]) in CONNECTOR_WORDS for m in WORD.finditer(text))
 
 
 def parse_norms(norms: list[Norm], text: str = "") -> list[dict[str, str | None]]:
-    """Parse both 'п. 1 ст. 2' and 'ст. 2 п. 1', with nested lists.
-
-    Repeated parents delimit separate scopes. This avoids taking a cross
-    product between unrelated references such as п. 1 ст. 2 и п. 3 ст. 4.
-    """
+    """Разбирает оба порядка ссылки и разделяет вложенные перечисления."""
     if not norms:
         return [{field: None for field in FIELDS}]
-    # Once an article's scope is isolated, a point below a part occupies the
-    # remaining child field: п. «г» ч. 3 ст. 158 -> article 158 / part 3 / г.
+    # Для «п. г ч. 3 ст. 158» сохраняем статью 158, часть 3 и пункт г.
     if not any(n.level == 0 for n in norms) and {"part", "point"} <= {n.kind for n in norms}:
         if any(n.kind == "subpoint" for n in norms):
-            # Four levels do not fit this assignment's three norm fields.
-            # Retain the more specific point and explicit subpoint.
+            # Четыре уровня не помещаются в ответ: сохраняем пункт и подпункт.
             norms = [n for n in norms if n.kind != "part"]
         else:
             norms = [Norm(n.start, n.end, 2 if n.kind == "point" else n.level, n.values, n.kind) for n in norms]
@@ -306,9 +294,7 @@ def parse_norms(norms: list[Norm], text: str = "") -> list[dict[str, str | None]
     for j, index in enumerate(roots):
         children = parse_norms(sorted(scopes[j], key=lambda n: n.start), text)
         if len(norms[index].values) * len(children) > MAX_REFERENCE_EXPANSION:
-            # Three individually short ranges can still produce a billion
-            # objects. Preserve their identifiers compactly instead of
-            # truncating the response or exhausting memory.
+            # Ограничиваем раскрытие вложенных диапазонов, чтобы не исчерпать память.
             compact = []
             for norm in norms:
                 values = norm.values
@@ -324,7 +310,7 @@ def parse_norms(norms: list[Norm], text: str = "") -> list[dict[str, str | None]
 
 
 class LawLinkExtractor:
-    """An immutable dictionary index, constructed once per service process."""
+    """Словарный индекс, который создаётся при запуске сервиса."""
 
     def __init__(self, aliases: dict[str, list[str]]):
         self.aliases = aliases
@@ -340,7 +326,7 @@ class LawLinkExtractor:
                 document = DOCUMENT.match(metadata_text)
                 if document:
                     self.kinds.setdefault(document_kind(document[0]), set()).add(int(law_id))
-                    # Ignore metadata of other documents quoted inside a title.
+                    # Реквизиты внутри названия не относятся к самому документу.
                     header = re.split('[«"„“]', metadata_text, maxsplit=1)[0]
                     number, date = DOC_NUMBER.search(header), find_document_date(header)
                     if number:
@@ -357,8 +343,7 @@ class LawLinkExtractor:
                     node = node.setdefault(token, {})
                 node.setdefault(None, set()).add(int(law_id))
         self.quoted_single_tokens = {token for token, styles in single_word_styles.items() if styles == {True}}
-        # Conventional short titles can be derived without changing the
-        # supplied dictionary or adding identifiers outside it.
+        # Добавляем короткие названия для уже известных ID.
         for law_id, spellings in aliases.items():
             canonical = normalize_text(spellings[0])
             extra = []
@@ -372,8 +357,7 @@ class LawLinkExtractor:
                 for match in WORD.finditer(spelling):
                     node = node.setdefault(normalize_word(match[0]), {})
                 node.setdefault(None, set()).add(int(law_id))
-        # Typo recovery is restricted to full words in codex names. Never edit
-        # short abbreviations such as ГК/НК, numbers, dates, or output values.
+        # Опечатки исправляем в полных названиях кодексов; номера и даты не меняем.
         self.code_words: dict[str, str] = {}
         code_tokens = set()
         endings = "ый ий ой ого его ому ему ыми ими ая яя ое ее ые ие ую юю ей ых их ым им".split()
@@ -434,7 +418,7 @@ class LawLinkExtractor:
                     token = self._correct_code_word(tokens[j][3])
                 if token is None or token not in node:
                     break
-                # Do not match an alias across a sentence boundary.
+                # Не соединяем название через границу предложения.
                 if j > i and re.search(r"[!?;]", text[tokens[j - 1][2]:tokens[j][1]]):
                     break
                 node = node[token]
@@ -466,7 +450,7 @@ class LawLinkExtractor:
             start = document.start()
             if any(law.start < start < law.end for law in aliases):
                 continue
-            # A document header precedes a quoted title or a following citation.
+            # Реквизиты заканчиваются перед названием или следующей ссылкой.
             window = text[document.end():document.end() + 240]
             boundary = re.search('[«"„“;!?]|\n[ \t]*\n', window)
             marker = LABEL.search(window)
@@ -508,7 +492,7 @@ class LawLinkExtractor:
             constraints.extend(set(law.candidates) for law in relevant)
             candidates = set.intersection(*constraints)
             mentions.append(LawMention(start, end, frozenset(candidates)))
-        # Prefer the longest containing mention. Equal spans prefer metadata.
+        # При пересечении выбираем полное название с реквизитами.
         mentions.sort(key=lambda law: (law.start, -law.end, len(law.candidates)))
         result = []
         for law in mentions:
@@ -518,7 +502,7 @@ class LawLinkExtractor:
 
     @staticmethod
     def _local_aliases(text: str, laws: list[LawMention]) -> list[LawMention]:
-        """Resolve explicitly declared aliases within this request only."""
+        """Разрешает сокращения вида «далее — Закон» в пределах запроса."""
         definitions = list(DEFINITION.finditer(text))
         if not definitions:
             return laws
@@ -528,11 +512,9 @@ class LawLinkExtractor:
                                and is_connector(text[law.end:definition.start()])), None)
             name = tuple(normalize_word(m[0]) for m in WORD.finditer(definition["alias"]))
             if name:
-                # A new declaration also shadows an older binding when its
-                # document is unknown. Never reuse the old document silently.
+                # Новое определение заменяет старое, даже если документ неизвестен.
                 bindings.setdefault(name, []).append((definition.end(), antecedent.candidates if antecedent else frozenset()))
-        # Mentioning an abbreviation in its definition does not create a
-        # second reference to the same document.
+        # Само объявление сокращения не создаёт отдельную ссылку.
         result = [law for law in laws if not any(d.start() <= law.start < d.end() for d in definitions)]
         tokens = list(WORD.finditer(text))
         normalized = [normalize_word(m[0]) for m in tokens]
@@ -548,8 +530,7 @@ class LawLinkExtractor:
                 active = [binding for binding in versions if binding[0] <= token.start()]
                 if active:
                     end = tokens[i + len(name) - 1].end()
-                    # An explicit short name overrides that same acronym,
-                    # but cannot replace a longer canonical document title.
+                    # Короткое имя заменяет такое же сокращение, но не полное название.
                     if any(law.start < end and token.start() < law.end
                            and not (token.start() <= law.start and law.end <= end) for law in result):
                         continue
@@ -575,7 +556,7 @@ class LawLinkExtractor:
 
     @staticmethod
     def _elided_norms(text: str, laws: list[LawMention], norms: list[Norm]) -> list[Norm]:
-        """Recover the repeated label in 'ст. 10 НК РФ и 20 ГК РФ'."""
+        """Восстанавливает пропуск в ссылке «ст. 10 НК РФ и 20 ГК РФ»."""
         result = list(norms)
         for previous, current in zip(laws, laws[1:]):
             gap = text[previous.end:current.start]
@@ -606,8 +587,7 @@ class LawLinkExtractor:
                 and text.strip(' .,:;«»"') != text[law.start:law.end]
                 and not re.search(r"(?:закон[а-я]*|фз|фкз|приказ[а-я]*|постановлени[а-я]*|стандарт[а-я]*)\s*$",
                                   text[max(0, law.start - 50):law.start])):
-            # 'дела о несостоятельности (банкротстве)' is a subject matter,
-            # while 'Закон «О несостоятельности (банкротстве)»' names an act.
+            # Упоминание темы банкротства само по себе не является ссылкой на закон.
             return False
         if (len(tokens) != 1 or len(tokens[0][0]) > 4
                 or any(law_id > 20 for law_id in law.candidates)):
@@ -616,8 +596,7 @@ class LawLinkExtractor:
             return True
         if re.match(r'\s*[«"]', text[law.end:]):
             return False
-        # Bare ЖК/УК/ТК/БК are common outside legal texts. A connected norm or
-        # an explicit РФ qualifier is stronger evidence than the acronym alone.
+        # Для коротких сокращений нужен контекст: статья, РФ или указание на закон.
         return bool(re.search(r"(?:согласно|в\s+соответствии\s+с|на\s+основании)\s*$",
                               text[max(0, law.start - 80):law.start]))
 
@@ -665,8 +644,7 @@ class LawLinkExtractor:
                 if next_label is None and (next_law is None or not is_connector(text[end:next_law.start])):
                     continue
             if kind in {"point", "subpoint"}:
-                # A contract clause is not a statutory citation. Stop the
-                # look-ahead at the next explicit citation component.
+                # Пункты договора исключаем; поиск ограничен следующей частью ссылки.
                 next_marker = LABEL.search(text, end)
                 after = bisect_left(law_starts, end)
                 boundary = min(len(text), end + 100, next_marker.start() if next_marker else len(text),
@@ -718,8 +696,7 @@ class LawLinkExtractor:
                 law_index = preceding
             else:
                 law_index = following if following is not None else preceding
-            # Shared trailing laws can apply to several citation groups:
-            # 'ст. 1; ст. 2 НК РФ'. Prefer a direct connection first.
+            # Закон в конце может относиться к нескольким ссылкам: ст. 1; ст. 2 НК РФ.
             if law_index is None:
                 law_index = after if after < len(laws) and is_connector(gap_without_norms(end, laws[after].start)) else None
             if law_index is None:

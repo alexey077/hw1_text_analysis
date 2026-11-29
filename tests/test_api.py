@@ -1,4 +1,4 @@
-"""HTTP contract checks against a real subprocess, without extra test packages."""
+"""Проверка API через запущенный сервис."""
 
 import http.client
 import json

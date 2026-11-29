@@ -1,4 +1,4 @@
-"""Wait for the HTTP service to become ready; useful after docker run."""
+"""Ожидание запуска сервиса."""
 
 import argparse
 import json
@@ -17,12 +17,12 @@ def main():
         try:
             with urlopen(args.url, timeout=1) as response:
                 if response.status == 200 and json.load(response).get("status") == "healthy":
-                    print("Service is ready")
+                    print("Сервис запущен")
                     return
         except (URLError, OSError, ValueError):
             pass
         time.sleep(0.1)
-    raise SystemExit(f"Service was not ready within {args.timeout:g} seconds")
+    raise SystemExit(f"Сервис не запустился за {args.timeout:g} секунд")
 
 
 if __name__ == "__main__":

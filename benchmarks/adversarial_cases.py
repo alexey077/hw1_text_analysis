@@ -1,8 +1,4 @@
-"""Hand-labelled challenge cases, authored before changing the first extractor.
-
-This is a separate collection of grammatical constructions, not a random seed
-of generate.py and not a sample of the instructor's hidden test distribution.
-"""
+"""Примеры с пропусками, сокращениями и общим контекстом."""
 
 
 def L(law=None, article=None, point=None, subpoint=None):

@@ -1,4 +1,4 @@
-"""Challenge regressions and safeguards for contextual inference."""
+"""Проверка контекста и сокращений."""
 
 from pathlib import Path
 import unittest

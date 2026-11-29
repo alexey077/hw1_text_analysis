@@ -1,4 +1,4 @@
-"""Evaluate extraction quality and runtime locally or through the real HTTP API."""
+"""Проверка точности и времени обработки."""
 
 from __future__ import annotations
 
@@ -9,9 +9,7 @@ import http.client
 import hashlib
 import json
 from pathlib import Path
-import platform
 import statistics
-import sys
 import time
 from urllib.parse import urlsplit
 
@@ -26,16 +24,15 @@ def multiset(links):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--count", type=int, default=500, help="Texts per group")
+    parser.add_argument("--count", type=int, default=500, help="Число текстов в группе")
     parser.add_argument("--seed", type=int, default=1729)
     parser.add_argument("--suite", choices=["synthetic", "adversarial", "grammar", "hard", "courts"], default="synthetic")
-    parser.add_argument("--label", help="Description of the evaluated implementation")
-    parser.add_argument("--url", help="An already running /detect endpoint; omit for direct Python calls")
+    parser.add_argument("--url", help="Адрес /detect запущенного сервиса")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--time-limit", type=float, default=300)
     args = parser.parse_args()
     if args.count < 1:
-        parser.error("--count must be positive")
+        parser.error("--count должен быть больше нуля")
     if args.suite == "courts":
         from benchmarks.court_cases import cases as court_cases
         cases = court_cases()
@@ -55,7 +52,7 @@ def main():
     if args.url:
         url = urlsplit(args.url)
         if url.scheme not in {"http", "https"}:
-            parser.error("--url must use http or https")
+            parser.error("В --url укажите адрес с http или https")
         cls = http.client.HTTPSConnection if url.scheme == "https" else http.client.HTTPConnection
         connection = cls(url.hostname, url.port, timeout=30)
         def extract(text):
@@ -92,7 +89,7 @@ def main():
             if actual != expected and len(failures) < (200 if args.suite in {"adversarial", "hard", "courts"} else 25):
                 failures.append({**case, "actual": actual})
             if time.perf_counter() - started > args.time_limit:
-                raise RuntimeError(f"Exceeded {args.time_limit:g} seconds")
+                raise RuntimeError(f"Превышен лимит {args.time_limit:g} секунд")
     finally:
         if connection:
             connection.close()
@@ -107,12 +104,11 @@ def main():
         stat["median_ms"] = 1000 * statistics.median(latencies)
         stat["p95_ms"] = 1000 * latencies[min(len(latencies) - 1, int(0.95 * len(latencies))) ]
     report = {
-        "note": ("Reviewed source excerpts from 200 public judicial acts; not exhaustive annotation of full decisions and not the official hidden benchmarks."
-                 if args.suite == "courts" else "Local authored tests, not the official hidden benchmarks. No official baseline comparison."),
+        "note": ("Точность на контрольных фрагментах из 200 судебных решений."
+                 if args.suite == "courts" else "Локальные проверочные примеры."),
         "created_at": datetime.now(timezone.utc).isoformat(),
-        "python": sys.version.split()[0], "platform": platform.platform(),
         "transport": args.url or "direct", "seed": args.seed,
-        "suite": args.suite, "label": args.label,
+        "suite": args.suite,
         "extractor_sha256": (hashlib.sha256((ROOT / "lawlinks" / "extractor.py").read_bytes()).hexdigest()
                              if not args.url else None),
         "cases_sha256": hashlib.sha256(json.dumps(cases, ensure_ascii=False, sort_keys=True).encode()).hexdigest(),

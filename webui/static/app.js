@@ -103,7 +103,7 @@ function emptyResult(title, description, mark = "§") {
 }
 function renderResults() {
   const container = $("result-content"); container.replaceChildren();
-  if (!state.analysis) { container.append(emptyResult("Каждая ссылка — на своём месте", "Проверьте текст, чтобы увидеть его структуру.")); return; }
+  if (!state.analysis) { container.append(emptyResult("Ссылки пока не найдены", "Проверьте текст, чтобы увидеть его структуру.")); return; }
   const links = state.analysis.data.links;
   if (state.view === "json") { const pre = el("pre", "json-output", JSON.stringify(state.analysis.data, null, 2)); pre.tabIndex = 0; container.append(pre); return; }
   if (!links.length) { container.append(emptyResult("Ссылки не найдены", "В этом тексте нет распознанных юридических ссылок.", "✓")); return; }

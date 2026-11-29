@@ -1,8 +1,4 @@
-"""Download a reproducible, quota-balanced sample of public judicial acts.
-
-Selection uses source links and document hashes, never extractor predictions.
-Only the decision body is retained; search snippets, navigation and ads are excluded.
-"""
+"""Сбор текстов судебных решений с СудАкт."""
 from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -63,21 +59,21 @@ class DecisionText(HTMLParser):
 def parse_decision(raw, url):
     title = re.search(r'<h1[^>]*>(.*?)</h1>', raw, re.S)
     if not title:
-        raise ValueError('Missing decision title: ' + url)
+        raise ValueError('Нет заголовка решения: ' + url)
     hr = re.search(r'<hr\b[^>]*class="hr-h1"[^>]*>', raw[title.end():])
     if not hr:
-        raise ValueError('Missing body boundary: ' + url)
+        raise ValueError('Не найдено начало текста: ' + url)
     start = title.end() + hr.end()
     end = re.search(r'<h3>\s*Суд:\s*</h3>', raw[start:])
     if not end:
-        raise ValueError('Missing court metadata boundary: ' + url)
+        raise ValueError('Не найдена граница данных о суде: ' + url)
     fragment = raw[start:start + end.start()]
     fragment = re.sub(r'<!--.*?-->|<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>', '', fragment, flags=re.S | re.I)
     parser = DecisionText(); parser.feed(fragment)
     text = ''.join(parser.parts)
-    # Retain exact text offsets for the independently supplied source anchors.
+    # Сохраняем позиции ссылок в исходном тексте.
     if len(text.strip()) < 500:
-        raise ValueError('Decision body too short: ' + url)
+        raise ValueError('Слишком короткий текст: ' + url)
     anchors = [{**a, 'text': text[a['start']:a['end']]} for a in parser.anchors]
     court = re.search(r'<meta property="og:author" content="([^"]+)"', raw)
     return {'url': url, 'title': unescape(re.sub('<[^>]+>', '', title[1])),
@@ -104,7 +100,7 @@ def main():
         try:
             return parse_decision(fetch(url), url)
         except Exception as exc:
-            print('SKIP', url, str(exc), flush=True)
+            print('Пропуск', url, str(exc), flush=True)
             return None
     records, seen_urls, seen_texts, listing_sources = [], set(), set(), []
     with ThreadPoolExecutor(max_workers=3) as executor:
@@ -113,7 +109,7 @@ def main():
             key, name, law_id, slug, article = group
             matches = re.findall(r'href="([^"]*/statia-' + re.escape(article) + r'(?:_\d+)?/)"', index)
             if not matches:
-                raise ValueError('Article index not found: ' + name + ' ' + article)
+                raise ValueError('Статья не найдена: ' + name + ' ' + article)
             practice_url = urljoin(BASE, matches[0])
             group_records = []
             for page in range(1, 13):
@@ -121,7 +117,7 @@ def main():
                 raw = fetch(listing); listing_sources.append(listing)
                 urls = list(dict.fromkeys(urljoin(BASE, u) for u in re.findall(r'href="(/(?:regular|arbitral|vsrf|mirms)/doc/[^"?]+/)[^\"]*"', raw)))
                 urls = [u for u in urls if u not in seen_urls]
-                print('LIST', name, page, 'candidates', len(urls), flush=True)
+                print('Список', name, page, 'кандидатов', len(urls), flush=True)
                 for doc in executor.map(safe_document, urls):
                     if doc is None or doc['url'] in seen_urls or doc['text_sha256'] in seen_texts:
                         continue
@@ -134,23 +130,23 @@ def main():
                     group_records.append(doc)
                     if len(group_records) == args.per_code:
                         break
-                print('COLLECTED', name, len(group_records), flush=True)
+                print('Собрано', name, len(group_records), flush=True)
                 if len(group_records) == args.per_code:
                     break
             if len(group_records) != args.per_code:
-                raise ValueError(f'Insufficient documents for {name}: {len(group_records)}')
+                raise ValueError(f'Недостаточно документов для {name}: {len(group_records)}')
             records.extend(group_records)
             checkpoint = args.output / 'collection_checkpoint.jsonl'
             checkpoint.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in records), encoding='utf-8')
     payload = ''.join(json.dumps(r, ensure_ascii=False, sort_keys=True) + '\n' for r in records).encode('utf-8')
     (args.output / 'corpus.jsonl.gz').write_bytes(gzip.compress(payload, mtime=0))
-    manifest = {'source': BASE, 'selection': 'First 20 distinct full judicial acts per code from article practice pages; source anchors required; no model predictions used.',
+    manifest = {'source': BASE, 'selection': 'По 20 разных судебных актов из списков практики по каждому кодексу.',
                 'documents': len(records), 'corpus_sha256': digest(payload), 'listings': listing_sources,
                 'groups': [{'id': g[0], 'name': g[1], 'target_law_id': g[2], 'count': args.per_code} for g in GROUPS],
                 'documents_index': [{k: r[k] for k in ['id', 'url', 'title', 'court', 'group', 'text_sha256', 'listing_url']} for r in records]}
     (args.output / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     checkpoint.unlink()
-    print('SAVED', len(records), 'documents,', len(payload), 'bytes', flush=True)
+    print('Сохранено', len(records), 'документов,', len(payload), 'байт', flush=True)
 
 if __name__ == '__main__':
     main()

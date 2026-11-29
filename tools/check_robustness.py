@@ -1,4 +1,4 @@
-"""Check long inputs and expansion limits without calling external services."""
+"""Проверка длинных текстов и больших диапазонов."""
 
 import argparse
 from datetime import datetime, timezone
@@ -22,15 +22,15 @@ def main():
     extractor = LawLinkExtractor.from_path(ROOT / 'law_aliases.json')
     startup = perf_counter() - started
     examples = [
-        ('1000 separate citations', ' '.join(f'п. 2 ст. {a} НК РФ.' for a in range(1, 1001)),
+        ('1000 отдельных ссылок', ' '.join(f'п. 2 ст. {a} НК РФ.' for a in range(1, 1001)),
          [{'law_id': 15, 'article': str(a), 'point_article': '2', 'subpoint_article': None} for a in range(1, 1001)]),
-        ('long prose without citations', 'Обстоятельства дела обсуждались на заседании. ' * 2500, []),
-        ('nested billion-object range', 'пп. 1-1000 п. 1-1000 ст. 1-1000 НК РФ',
+        ('Длинный текст без ссылок', 'Обстоятельства дела обсуждались на заседании. ' * 2500, []),
+        ('Большие вложенные диапазоны', 'пп. 1-1000 п. 1-1000 ст. 1-1000 НК РФ',
          [{'law_id': 15, 'article': str(a), 'point_article': '1-1000', 'subpoint_article': '1-1000'} for a in range(1, 1001)]),
-        ('8000 normal expanded references', 'пп. 1-20 п. 1-20 ст. 1-20 НК РФ',
+        ('8000 комбинаций', 'пп. 1-20 п. 1-20 ст. 1-20 НК РФ',
          [{'law_id': 15, 'article': str(a), 'point_article': str(p), 'subpoint_article': str(s)}
           for a in range(1, 21) for p in range(1, 21) for s in range(1, 21)]),
-        ('huge single range', 'ст. 1-5000000 НК РФ',
+        ('Большой одиночный диапазон', 'ст. 1-5000000 НК РФ',
          [{'law_id': 15, 'article': '1-5000000', 'point_article': None, 'subpoint_article': None}]),
     ]
     results = []
@@ -41,7 +41,7 @@ def main():
         assert actual == expected, name
         results.append({'name': name, 'characters': len(text), 'links': len(actual),
                         'exact_match': True, 'processing_seconds': seconds})
-    report = {'note': 'Local stress checks; machine-dependent timings, not official benchmarks.',
+    report = {'note': 'Проверка длинных текстов и диапазонов. Время зависит от машины.',
               'created_at': datetime.now(timezone.utc).isoformat(),
               'extractor_sha256': hashlib.sha256((ROOT / 'lawlinks/extractor.py').read_bytes()).hexdigest(),
               'startup_seconds': startup, 'checks': results}
