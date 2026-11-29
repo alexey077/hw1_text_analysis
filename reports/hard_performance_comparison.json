@@ -9,8 +9,8 @@
   "after": {
     "characters": 19892,
     "links": 1000,
-    "processing_seconds": 0.33634654999877966,
-    "extractor_sha256": "db827761529720204fe5462f1e245df603d243a03c5cd91899220c64d1014b5f"
+    "processing_seconds": 0.31642645399915637,
+    "extractor_sha256": "37ae8d4ab8b6bbcc941662174a6c22e785007ec3f1dbe1c38cdf39c84f4f0644"
   },
-  "speedup": 113.25253227106822
+  "speedup": 120.38215524199128
 }

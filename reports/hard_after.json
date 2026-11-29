@@ -1,17 +1,17 @@
 {
   "note": "Local authored tests, not the official hidden benchmarks. No official baseline comparison.",
-  "created_at": "2026-11-29T13:11:23.485940+00:00",
+  "created_at": "2026-11-29T13:15:49.478116+00:00",
   "python": "3.12.14",
   "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
   "transport": "direct",
   "seed": 1729,
   "suite": "hard",
   "label": "header-context-hardening",
-  "extractor_sha256": "db827761529720204fe5462f1e245df603d243a03c5cd91899220c64d1014b5f",
+  "extractor_sha256": "37ae8d4ab8b6bbcc941662174a6c22e785007ec3f1dbe1c38cdf39c84f4f0644",
   "cases_sha256": "d02a1ea1a0ed605ad04635d5f28a6b3a7dd9e3eb18dc0321e9c35041d58087cc",
   "texts": 64,
-  "startup_seconds": 1.3871621170001163,
-  "processing_seconds": 0.015589700999043998,
+  "startup_seconds": 1.3272607660001086,
+  "processing_seconds": 0.010339274000216392,
   "within_300_seconds": true,
   "groups": {
     "nested_scopes": {
@@ -24,8 +24,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.18276050013810163,
-      "p95_ms": 2.3123529990698444
+      "median_ms": 0.16689699896232923,
+      "p95_ms": 1.1426609999034554
     },
     "document_headers": {
       "texts": 12,
@@ -37,8 +37,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.14388700037670787,
-      "p95_ms": 0.29249099861772265
+      "median_ms": 0.11807249939010944,
+      "p95_ms": 0.29449400062731
     },
     "deep_context": {
       "texts": 12,
@@ -50,8 +50,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.1208969997605891,
-      "p95_ms": 0.23539399990113452
+      "median_ms": 0.11144799918838544,
+      "p95_ms": 0.24348699844267685
     },
     "identifiers": {
       "texts": 12,
@@ -63,8 +63,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.09532800049782963,
-      "p95_ms": 0.629999000011594
+      "median_ms": 0.08178349980880739,
+      "p95_ms": 0.15558500126644503
     },
     "scoped_aliases": {
       "texts": 8,
@@ -76,8 +76,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.3471429990895558,
-      "p95_ms": 1.8432659999234602
+      "median_ms": 0.2053540001725196,
+      "p95_ms": 0.35987200135423336
     },
     "precision_guards": {
       "texts": 12,
@@ -89,8 +89,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.10591899990686215,
-      "p95_ms": 0.1900669994938653
+      "median_ms": 0.09707100070954766,
+      "p95_ms": 0.1724399990052916
     }
   },
   "failure_examples": []

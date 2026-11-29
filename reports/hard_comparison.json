@@ -13,8 +13,8 @@
     "texts": 64,
     "exact_matches": 64,
     "f1": 1.0,
-    "extractor_sha256": "db827761529720204fe5462f1e245df603d243a03c5cd91899220c64d1014b5f",
-    "processing_seconds": 0.015589700999043998
+    "extractor_sha256": "37ae8d4ab8b6bbcc941662174a6c22e785007ec3f1dbe1c38cdf39c84f4f0644",
+    "processing_seconds": 0.010339274000216392
   },
   "groups": {
     "nested_scopes": {

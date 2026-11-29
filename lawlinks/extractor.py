@@ -668,7 +668,7 @@ class LawLinkExtractor:
             possessive = re.search(r"\b(?:ее|его|их)\s*$", text[max(0, start - 30):start])
             explicit_qualification = (following is not None and backward is not None
                                       and BACK_REFERENCE.match(text[end:laws[following].start]) is not None)
-            if (backward and not explicit_qualification) or (possessive and following is None):
+            if backward or (possessive and following is None):
                 target = backward["target"] if backward else ("пункта" if min(n.level for n in cluster) == 2
                                                              else "статьи" if min(n.level for n in cluster) == 1 else "закона")
                 context_end = previous_reference_end
@@ -677,17 +677,22 @@ class LawLinkExtractor:
                     context_end = laws[antecedent].end if antecedent is not None else None
                 close = (context_end is not None and start - context_end <= 500
                          and re.search(r"\n[ \t]*\n", text[context_end:start]) is None)
-                group, law_index, law_ids = (), None, [None]
+                if not explicit_qualification:
+                    group, law_index, law_ids = (), None, [None]
                 if close and target.startswith(("стать", "пункт", "част")):
                     inherited_fields = ("law_id", "article", "point_article") if target.startswith(("пункт", "част")) else ("law_id", "article")
                     antecedents = {tuple(x[field] for field in inherited_fields) for x in previous_links}
                     if len(antecedents) == 1:
                         inherited = dict(zip(inherited_fields, next(iter(antecedents))))
-                        if all(inherited[field] is not None for field in inherited_fields if field != "law_id"):
+                        same_document = (not explicit_qualification or
+                                         (len(law_ids) == 1 and law_ids[0] is not None and law_ids[0] == inherited["law_id"]))
+                        consistent = all(x[field] is None or x[field] == inherited[field]
+                                         for x in parsed_links for field in inherited_fields[1:])
+                        if same_document and consistent and all(inherited[field] is not None for field in inherited_fields if field != "law_id"):
                             law_ids = [inherited["law_id"]]
                             parsed_links = [{**x, **{field: x[field] or inherited[field] for field in inherited_fields[1:]}}
                                             for x in parsed_links]
-                elif close:
+                elif close and not explicit_qualification:
                     if previous_links:
                         candidates = {x["law_id"] for x in previous_links}
                     else:

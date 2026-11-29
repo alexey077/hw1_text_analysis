@@ -1,17 +1,17 @@
 {
   "note": "Local authored tests, not the official hidden benchmarks. No official baseline comparison.",
-  "created_at": "2026-11-29T13:12:41.044881+00:00",
+  "created_at": "2026-11-29T13:16:25.316949+00:00",
   "python": "3.12.14",
   "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
   "transport": "http://127.0.0.1:8978/detect",
   "seed": 1729,
   "suite": "hard",
-  "label": null,
+  "label": "header-context-hardening",
   "extractor_sha256": null,
   "cases_sha256": "d02a1ea1a0ed605ad04635d5f28a6b3a7dd9e3eb18dc0321e9c35041d58087cc",
   "texts": 64,
-  "startup_seconds": 6.109199966886081e-05,
-  "processing_seconds": 0.0623683269986941,
+  "startup_seconds": 3.714599915838335e-05,
+  "processing_seconds": 0.051659775999723934,
   "within_300_seconds": true,
   "groups": {
     "nested_scopes": {
@@ -24,8 +24,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.9030354995047674,
-      "p95_ms": 12.135958999351715
+      "median_ms": 0.8563399997001397,
+      "p95_ms": 2.9263880005601095
     },
     "document_headers": {
       "texts": 12,
@@ -37,8 +37,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.7331189990509301,
-      "p95_ms": 1.0244230015814537
+      "median_ms": 0.7517570002164575,
+      "p95_ms": 1.1300019996269839
     },
     "deep_context": {
       "texts": 12,
@@ -50,8 +50,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.7625634998476016,
-      "p95_ms": 1.2958119987160899
+      "median_ms": 0.7729544995527249,
+      "p95_ms": 0.8058340008574305
     },
     "identifiers": {
       "texts": 12,
@@ -63,8 +63,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.6569139995917794,
-      "p95_ms": 0.8929949999583187
+      "median_ms": 0.6896689992572647,
+      "p95_ms": 0.8984830001281807
     },
     "scoped_aliases": {
       "texts": 8,
@@ -76,8 +76,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.8756890010772622,
-      "p95_ms": 0.9557890007272363
+      "median_ms": 0.8316324992847512,
+      "p95_ms": 1.2386350008455338
     },
     "precision_guards": {
       "texts": 12,
@@ -89,8 +89,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.7049869991533342,
-      "p95_ms": 0.8962390002125176
+      "median_ms": 0.6210205001480062,
+      "p95_ms": 0.8269860009022523
     }
   },
   "failure_examples": []

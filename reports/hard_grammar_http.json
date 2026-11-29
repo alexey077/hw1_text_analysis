@@ -1,17 +1,17 @@
 {
   "note": "Local authored tests, not the official hidden benchmarks. No official baseline comparison.",
-  "created_at": "2026-11-29T13:12:46.079258+00:00",
+  "created_at": "2026-11-29T13:16:30.659009+00:00",
   "python": "3.12.14",
   "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
   "transport": "http://127.0.0.1:8978/detect",
   "seed": 90210,
   "suite": "grammar",
-  "label": null,
+  "label": "header-context-hardening",
   "extractor_sha256": null,
   "cases_sha256": "69750bb8c0e037e3b1842d7fe1396ec283e5a2dd783716d870305da8cbe1d2d7",
   "texts": 2000,
-  "startup_seconds": 6.160200064186938e-05,
-  "processing_seconds": 1.5102719210008217,
+  "startup_seconds": 8.805300058156718e-05,
+  "processing_seconds": 1.561902800000098,
   "within_300_seconds": true,
   "groups": {
     "omitted_marker": {
@@ -24,8 +24,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.6794085002184147,
-      "p95_ms": 0.8458240008621942
+      "median_ms": 0.8422635000897571,
+      "p95_ms": 1.09213499854377
     },
     "coordinated_laws": {
       "texts": 250,
@@ -37,8 +37,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.65145600001415,
-      "p95_ms": 0.8584229999542003
+      "median_ms": 0.6692629995086463,
+      "p95_ms": 0.8893899994291132
     },
     "mixed_direction": {
       "texts": 250,
@@ -50,8 +50,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.6625135001741,
-      "p95_ms": 0.9937169998011086
+      "median_ms": 0.7031889999780105,
+      "p95_ms": 0.9286989989050198
     },
     "explicit_anaphora": {
       "texts": 250,
@@ -63,8 +63,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.7054975003484287,
-      "p95_ms": 0.9446329986531055
+      "median_ms": 0.7081119993017637,
+      "p95_ms": 0.9421289996680571
     },
     "named_aliases": {
       "texts": 250,
@@ -76,8 +76,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.8664349998070975,
-      "p95_ms": 1.0930959997494938
+      "median_ms": 0.8283979996122071,
+      "p95_ms": 1.0364809986640466
     },
     "document_dates": {
       "texts": 250,
@@ -89,8 +89,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.7654730006834143,
-      "p95_ms": 1.0210380005446495
+      "median_ms": 0.7884324995757197,
+      "p95_ms": 0.8993749997898703
     },
     "precision": {
       "texts": 250,
@@ -102,8 +102,8 @@
       "recall": null,
       "f1": null,
       "exact_match": 1.0,
-      "median_ms": 0.6131785012257751,
-      "p95_ms": 0.8930149997468106
+      "median_ms": 0.6738400006724987,
+      "p95_ms": 0.7575509989692364
     },
     "unicode": {
       "texts": 250,
@@ -115,8 +115,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.698987499163195,
-      "p95_ms": 0.9206560007442022
+      "median_ms": 0.7932799990157946,
+      "p95_ms": 0.8905120012059342
     }
   },
   "failure_examples": []

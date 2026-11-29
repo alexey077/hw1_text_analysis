@@ -69,3 +69,15 @@ class HardSafeguards(unittest.TestCase):
         for date in ['27.07.2006', '11.11.2003', '01.01.2020']:
             with self.subTest(date=date):
                 self.assertEqual(self.extractor.extract(f'ст. 14 ФЗ №152-ФЗ (ред. от {date})'), [L(None, '14')])
+
+    def test_same_article_with_repeated_explicit_codex(self):
+        self.assertEqual(self.extractor.extract('ст. 10 НК РФ. п. 2 той же статьи НК РФ.'),
+                         [L(15, '10'), L(15, '10', '2')])
+
+    def test_same_point_with_repeated_explicit_codex(self):
+        self.assertEqual(self.extractor.extract('п. 2 ст. 10 НК РФ. подп. б того же пункта НК РФ.'),
+                         [L(15, '10', '2'), L(15, '10', '2', 'б')])
+
+    def test_explicit_different_codex_blocks_article_inheritance(self):
+        self.assertEqual(self.extractor.extract('ст. 10 НК РФ. п. 2 той же статьи ГК РФ.'),
+                         [L(15, '10'), L(5, None, '2')])
