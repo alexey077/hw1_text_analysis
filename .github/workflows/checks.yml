@@ -22,6 +22,10 @@ jobs:
         run: python -m pip install -r requirements.lock
       - name: Unit, dictionary and HTTP contract tests
         run: python -m unittest discover -v
+      - name: Browser script and Mac launcher syntax
+        run: |
+          node --check webui/static/app.js
+          bash -n start-ui.command
       - name: Synthetic validation (2000 texts)
         run: python -m benchmarks.run --seed 8128 --count 500
       - name: Hand-labelled challenge cases
@@ -45,6 +49,8 @@ jobs:
         run: docker run --detach --publish 8978:8978 --name law-links-container law-links-service
       - name: Wait for readiness
         run: python tools/wait_for_service.py
+      - name: Packaged UI and UI test suites
+        run: python tools/check_web_ui.py
       - name: HTTP validation (2000 texts, 300 second limit)
         run: python -m benchmarks.run --url http://127.0.0.1:8978/detect --seed 8128 --count 500 --time-limit 300
       - name: Hand-labelled cases through Docker

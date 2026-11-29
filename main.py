@@ -4,10 +4,12 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import uvicorn
 
 from lawlinks import LawLinkExtractor
+from webui.routes import STATIC, router as ui_router
 
 
 class LawLink(BaseModel):
@@ -32,6 +34,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Law Links Service", version="0.1.0", lifespan=lifespan)
+app.include_router(ui_router)
+app.mount("/ui", StaticFiles(directory=STATIC), name="ui")
 
 
 @app.post("/detect", response_model=LinksResponse)

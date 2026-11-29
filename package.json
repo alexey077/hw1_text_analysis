@@ -1,0 +1,7 @@
+{
+  "name": "law-links-preview",
+  "private": true,
+  "scripts": {
+    "dev": "python tools/preview_server.py"
+  }
+}

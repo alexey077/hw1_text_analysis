@@ -51,15 +51,20 @@ class ApiTests(unittest.TestCase):
         cls.log.close()
 
     @classmethod
-    def request(cls, method, path, payload=None, raw=None):
+    def request_raw(cls, method, path, payload=None, raw=None):
         connection = http.client.HTTPConnection("127.0.0.1", cls.port, timeout=5)
         try:
             body = json.dumps(payload, ensure_ascii=False).encode() if payload is not None else raw
             connection.request(method, path, body=body, headers={"Content-Type": "application/json"})
             response = connection.getresponse()
-            return response.status, json.loads(response.read())
+            return response.status, dict(response.getheaders()), response.read()
         finally:
             connection.close()
+
+    @classmethod
+    def request(cls, method, path, payload=None, raw=None):
+        status, _, body = cls.request_raw(method, path, payload, raw)
+        return status, json.loads(body)
 
     def test_health(self):
         self.assertEqual(self.request("GET", "/health"), (200, {"status": "healthy"}))
@@ -87,3 +92,40 @@ class ApiTests(unittest.TestCase):
         text = "ст. 1 НК РФ. ст. 2 АПК РФ. ст. 1 НК РФ."
         self.assertEqual(self.request("POST", "/detect", {"text": text}),
                          (200, {"links": [link(15, "1"), link(0, "2"), link(15, "1")]}))
+
+    def test_web_interface_is_served(self):
+        status, headers, body = self.request_raw("GET", "/")
+        self.assertEqual(status, 200)
+        self.assertIn("text/html", headers["content-type"])
+        self.assertIn(b'/ui/app.js', body)
+        self.assertIn(b'/ui/styles.css', body)
+
+    def test_interface_assets_are_available(self):
+        for path, content_type in [("/ui/app.js", "javascript"), ("/ui/styles.css", "text/css"),
+                                   ("/ui/icons.svg", "image/svg+xml")]:
+            with self.subTest(path=path):
+                status, headers, body = self.request_raw("GET", path)
+                self.assertEqual(status, 200)
+                self.assertIn(content_type, headers["content-type"])
+                self.assertGreater(len(body), 100)
+
+    def test_dictionary_metadata_preserves_zero_id(self):
+        status, data = self.request("GET", "/api/ui/meta")
+        self.assertEqual(status, 200)
+        self.assertEqual(data["law_count"], 1055)
+        self.assertIn("Арбитражный", data["laws"]["0"]["name"])
+        self.assertEqual(data["laws"]["249"]["display_name"], "О полиции")
+        self.assertEqual({x["id"]: x["count"] for x in data["suites"]},
+                         {"adversarial": 76, "synthetic": 2000, "grammar": 2000})
+
+    def test_ui_evaluation_compares_actual_and_expected(self):
+        status, data = self.request("POST", "/api/ui/evaluate", {"suite": "adversarial"})
+        self.assertEqual(status, 200)
+        self.assertEqual((data["total"], data["passed"], data["failed"]), (76, 76, 0))
+        self.assertEqual(data["f1"], 1)
+        self.assertEqual(len(data["cases"]), 76)
+        for case in data["cases"]:
+            self.assertEqual(case["passed"], case["actual"] == case["expected"])
+
+    def test_unknown_ui_suite_is_rejected(self):
+        self.assertEqual(self.request("POST", "/api/ui/evaluate", {"suite": "unknown"})[0], 422)

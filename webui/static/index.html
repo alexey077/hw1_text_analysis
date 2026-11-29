@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#245044">
+  <meta name="description" content="Проверяйте юридические ссылки в тексте: законы, статьи, пункты и подпункты в понятной таблице.">
+  <title>Норма — проверка юридических ссылок</title>
+  <link rel="icon" href="/ui/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/ui/styles.css">
+  <script src="/ui/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Норма, главная"><span class="brand-mark">§</span><span>норма<span class="brand-dot">.</span></span></a>
+    <nav class="main-tabs" role="tablist" aria-label="Режим проверки">
+      <button class="main-tab active" role="tab" id="tab-editor" aria-selected="true" aria-controls="panel-editor" data-tab="editor"><svg class="icon"><use href="/ui/icons.svg#file"/></svg>Проверка текста</button>
+      <button class="main-tab" role="tab" id="tab-tests" aria-selected="false" aria-controls="panel-tests" tabindex="-1" data-tab="tests"><svg class="icon"><use href="/ui/icons.svg#flask"/></svg>Наборы тестов</button>
+    </nav>
+    <span class="service-status" id="service-status"><span class="status-dot"></span><span>Подключение…</span></span>
+  </header>
+
+  <main class="workspace">
+    <section id="panel-editor" role="tabpanel" aria-labelledby="tab-editor">
+      <div class="page-intro">
+        <div><p class="eyebrow">ЛАБОРАТОРИЯ ЮРИДИЧЕСКИХ ССЫЛОК</p><h1>От текста <span>к норме.</span></h1><p class="intro-copy">Вставьте текст — найдём законы, статьи, пункты и подпункты.</p></div>
+        <div class="dictionary-note"><span class="dictionary-icon"><svg class="icon"><use href="/ui/icons.svg#book"/></svg></span><div><strong id="law-count">— законов</strong><span id="alias-count">в справочнике распознавания</span></div></div>
+      </div>
+
+      <div class="analysis-grid">
+        <section class="panel input-panel" id="drop-target" aria-labelledby="input-heading">
+          <div class="panel-heading"><div class="heading-label"><span class="step">01</span><h2 id="input-heading">Исходный текст</h2></div><button class="button button-quiet" id="upload-button"><svg class="icon"><use href="/ui/icons.svg#upload"/></svg>Загрузить .txt</button><input type="file" id="file-input" accept=".txt,.md,text/plain,text/markdown" hidden></div>
+          <label class="sr-only" for="text-input">Текст для поиска юридических ссылок</label>
+          <textarea id="text-input" spellcheck="false" placeholder="Например: пп. 1, 2 п. 3 ст. 374 НК РФ…"></textarea>
+          <div class="editor-meta"><span id="character-count">0 символов</span><span id="file-name"></span><button class="text-button" id="clear-button">Очистить</button></div>
+          <div class="examples"><span class="small-label">ПОПРОБУЙТЕ ПРИМЕР</span><div class="example-chips" id="example-chips"></div></div>
+          <div class="input-actions"><button class="button button-primary" id="analyze-button"><span>Проверить текст</span><svg class="icon"><use href="/ui/icons.svg#arrow"/></svg></button><span class="shortcut">Ctrl / ⌘ + Enter</span></div>
+          <div class="drop-overlay" aria-hidden="true"><svg class="icon"><use href="/ui/icons.svg#upload"/></svg><strong>Отпустите текстовый файл</strong><span>TXT или MD · UTF-8 · до 2 МБ</span></div>
+        </section>
+
+        <section class="panel result-panel" aria-labelledby="result-heading">
+          <div class="panel-heading"><div class="heading-label"><span class="step">02</span><h2 id="result-heading">Найденные ссылки</h2><span class="count-badge" id="result-count">0</span></div><span class="result-state" id="result-state">Ожидание</span></div>
+          <div class="result-toolbar"><div class="segmented" role="tablist" aria-label="Формат результата"><button class="active" id="view-table" role="tab" aria-selected="true" data-view="table">Таблица</button><button id="view-json" role="tab" aria-selected="false" tabindex="-1" data-view="json">JSON</button></div><div class="toolbar-actions"><button class="icon-button" id="copy-button" aria-label="Скопировать JSON" title="Скопировать JSON" disabled><svg class="icon"><use href="/ui/icons.svg#copy"/></svg></button><button class="icon-button" id="download-button" aria-label="Скачать JSON" title="Скачать JSON" disabled><svg class="icon"><use href="/ui/icons.svg#download"/></svg></button></div></div>
+          <div id="result-content" class="result-content" aria-live="polite"><div class="empty-state"><span class="empty-icon">§</span><h3>Каждая ссылка — на своём месте</h3><p>Проверьте текст, чтобы увидеть его структуру.</p></div></div>
+          <div class="result-footer"><span id="result-summary">Результат появится после проверки</span><span id="result-time"></span></div>
+        </section>
+      </div>
+      <div class="workspace-note"><span class="note-mark">i</span><p>Пустое поле означает, что часть ссылки не указана. Если закон не определён однозначно, мы сохраним найденные номера.</p></div>
+    </section>
+
+    <section id="panel-tests" role="tabpanel" aria-labelledby="tab-tests" hidden>
+      <div class="page-intro"><div><p class="eyebrow">ПРОВЕРКА КАЧЕСТВА</p><h1>Сложные случаи.<br><span>Прозрачный результат.</span></h1><p class="intro-copy">Запустите набор и сравните найденные ссылки с ожидаемыми.</p></div><div class="test-note">Наши проверочные примеры.<br>Это не скрытые тесты преподавателя.</div></div>
+      <div class="suite-grid" id="suite-grid"></div>
+      <div id="test-results" hidden>
+        <div class="test-overview"><div><p class="small-label" id="test-result-title">РЕЗУЛЬТАТ ПРОВЕРКИ</p><div class="score-line"><strong id="test-score">—</strong><span id="test-score-caption"></span></div></div><div class="metric"><span>Точное совпадение</span><strong id="test-exact">—</strong></div><div class="metric"><span>F1 по ссылкам</span><strong id="test-f1">—</strong></div><div class="metric"><span>Время обработки</span><strong id="test-time">—</strong></div><button class="button button-quiet" id="export-tests"><svg class="icon"><use href="/ui/icons.svg#download"/></svg>Отчёт</button></div>
+        <section class="panel test-panel" aria-label="Результаты примеров"><div class="test-table-toolbar"><div class="segmented" aria-label="Фильтр результатов"><button class="active" data-filter="all">Все примеры</button><button data-filter="failed">С ошибками <span id="failed-count">0</span></button></div><div class="test-filters"><div class="search-field"><svg class="icon"><use href="/ui/icons.svg#search"/></svg><input id="test-search" type="search" placeholder="Найти текст…" aria-label="Найти текст примера"></div><select id="test-group" aria-label="Группа примеров"><option value="">Все группы</option></select></div></div><div class="table-scroll"><table class="test-table"><thead><tr><th scope="col">№</th><th scope="col">Текст примера</th><th scope="col">Группа</th><th scope="col">Результат</th><th scope="col"><span class="sr-only">Открыть пример</span></th></tr></thead><tbody id="test-rows"></tbody></table></div><div class="pagination"><span id="pagination-label"></span><div><button class="icon-button previous" id="previous-page" aria-label="Предыдущая страница"><svg class="icon"><use href="/ui/icons.svg#chevron"/></svg></button><button class="icon-button" id="next-page" aria-label="Следующая страница"><svg class="icon"><use href="/ui/icons.svg#chevron"/></svg></button></div></div></section>
+      </div>
+      <div class="tests-placeholder" id="tests-placeholder"><svg class="icon"><use href="/ui/icons.svg#flask"/></svg><p>Выберите набор и нажмите «Запустить проверку».</p><span>Покажем каждый ответ и все несовпадения.</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>норма. <span class="footer-separator">/</span> Анализ текста без лишнего шума</span><a href="/docs" target="_blank" rel="noopener">Документация API <span aria-hidden="true">↗</span></a></footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="case-dialog" aria-labelledby="case-title"><div class="dialog-heading"><div><p class="eyebrow" id="case-group"></p><h2 id="case-title">Разбор примера</h2></div><button class="icon-button" id="close-dialog" aria-label="Закрыть"><svg class="icon"><use href="/ui/icons.svg#close"/></svg></button></div><div class="case-source"><span class="small-label">ИСХОДНЫЙ ТЕКСТ</span><p id="case-text"></p></div><div class="comparison-grid"><div><h3>Ожидаемый ответ</h3><pre id="case-expected"></pre></div><div><h3>Полученный ответ</h3><pre id="case-actual"></pre></div></div><div class="dialog-footer"><span id="case-verdict"></span><button class="button button-primary" id="case-open-editor">Открыть в редакторе<svg class="icon"><use href="/ui/icons.svg#arrow"/></svg></button></div></dialog>
+  <noscript><p class="noscript">Для интерактивной проверки включите JavaScript в браузере.</p></noscript>
+</body>
+</html>

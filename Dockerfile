@@ -11,6 +11,8 @@ RUN pip install --no-cache-dir -r requirements.lock
 COPY main.py .
 COPY law_aliases.json .
 COPY lawlinks ./lawlinks
+COPY webui ./webui
+COPY benchmarks ./benchmarks
 
 EXPOSE 8978
 
