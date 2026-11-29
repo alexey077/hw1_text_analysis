@@ -32,6 +32,8 @@ DOC_NOUNS = {
     "приказе": "приказ", "федерации": "федерация", "федерацией": "федерация",
     "президента": "президент", "президентом": "президент",
     "россии": "россия", "россией": "россия",
+    "производства": "производство", "производству": "производство",
+    "производством": "производство", "производстве": "производство", "производств": "производство",
 }
 HOMOGLYPHS = str.maketrans("aceopxykmtbh", "асеорхукмтвн")
 TRANSLATE = str.maketrans({"ё": "е", "–": "-", "—": "-", "−": "-", "‑": "-", "‐": "-", "\u200b": "", "\u200c": "", "\u200d": "", "\u00ad": "", "\ufeff": ""})
@@ -79,6 +81,7 @@ class Norm:
     end: int
     level: int
     values: tuple[str, ...]
+    kind: str = ""
 
 
 LABEL = re.compile(
@@ -90,7 +93,14 @@ LABEL = re.compile(
     r"стать(?:ями|ей|ям|ях|я|и|ю|е)|ст\.?\s*ст\.?|ст\.?"
     r")(?![а-яa-z_])", re.I,
 )
-ATOM = re.compile(r"[\"'«„“(]*\s*(?P<value>\d+(?:\s*\.\s*\d+)*(?:[а-яa-z](?!\w)(?!\.\s*\d))?|[а-яa-z](?!\w))\s*[\"'»“”)]*")
+ORDINAL_VALUES = {}
+for _number, _stem in enumerate("перв втор трет четверт пят шест седьм восьм девят десят одиннадцат двенадцат тринадцат четырнадцат пятнадцат шестнадцат семнадцат восемнадцат девятнадцат двадцат".split(), 1):
+    _endings = ("ий ья ье ьей ьего ью ьем ьему ьим ьи ьих ьими" if _stem == "трет"
+                else "ый ой ая ое ого ую ом ому ым ые ых ыми")
+    for _ending in _endings.split():
+        ORDINAL_VALUES[_stem + _ending] = str(_number)
+_ORDINAL_PATTERN = "|".join(sorted(ORDINAL_VALUES, key=len, reverse=True))
+ATOM = re.compile(r"[\"'«„“(]*\s*(?P<value>\d+(?:\s*\.\s*\d+)*(?:[а-яa-z](?!\w)(?!\.\s*\d))?|(?:" + _ORDINAL_PATTERN + r")(?!\w)|[а-яa-z](?!\w))\s*[\"'»“”)]*")
 LIST_SEPARATOR = re.compile(r"\s*(?:,\s*(?:(?:и|или|а\s+также)\s+)?|(?:и|или|а\s+также)\s+)")
 RANGE_SEPARATOR = re.compile(r"\s*(?:-|\bпо\b|\bдо\b)\s*")
 CONNECTOR_WORDS = {
@@ -212,11 +222,13 @@ def read_values(text: str, position: int) -> tuple[tuple[str, ...], int] | None:
     end = position
     while current is not None:
         value = re.sub(r"\s+", "", current["value"])
+        value = ORDINAL_VALUES.get(value, value)
         end = current.end()
         range_sep = RANGE_SEPARATOR.match(text, end)
         right = ATOM.match(text, range_sep.end()) if range_sep else None
         if right:
-            values.extend(expand_range(value, re.sub(r"\s+", "", right["value"])))
+            right_value = re.sub(r"\s+", "", right["value"])
+            values.extend(expand_range(value, ORDINAL_VALUES.get(right_value, right_value)))
             end = right.end()
         else:
             values.append(value)
@@ -256,6 +268,15 @@ def parse_norms(norms: list[Norm], text: str = "") -> list[dict[str, str | None]
     """
     if not norms:
         return [{field: None for field in FIELDS}]
+    # Once an article's scope is isolated, a point below a part occupies the
+    # remaining child field: п. «г» ч. 3 ст. 158 -> article 158 / part 3 / г.
+    if not any(n.level == 0 for n in norms) and {"part", "point"} <= {n.kind for n in norms}:
+        if any(n.kind == "subpoint" for n in norms):
+            # Four levels do not fit this assignment's three norm fields.
+            # Retain the more specific point and explicit subpoint.
+            norms = [n for n in norms if n.kind != "part"]
+        else:
+            norms = [Norm(n.start, n.end, 2 if n.kind == "point" else n.level, n.values, n.kind) for n in norms]
     level = min(n.level for n in norms)
     roots = [i for i, n in enumerate(norms) if n.level == level]
     postfix = roots[0] > 0
@@ -295,7 +316,7 @@ def parse_norms(norms: list[Norm], text: str = "") -> list[dict[str, str | None]
                     value = (f"{values[0]}-{values[-1]}" if expand_range(values[0], values[-1]) == list(values)
                              else ",".join(values))
                     values = (value,)
-                compact.append(Norm(norm.start, norm.end, norm.level, values))
+                compact.append(Norm(norm.start, norm.end, norm.level, values, norm.kind))
             return parse_norms(compact, text)
         for value, child in product(norms[index].values, children):
             result.append({**child, FIELDS[level]: value})
@@ -311,6 +332,7 @@ class LawLinkExtractor:
         self.kinds: dict[str, set[int]] = {}
         self.numbers: dict[str, set[int]] = {}
         self.dates: dict[tuple[int, int, int], set[int]] = {}
+        single_word_styles: dict[str, set[bool]] = {}
         for law_id, spellings in aliases.items():
             for spelling in spellings:
                 normalized = normalize_text(spelling)
@@ -328,9 +350,27 @@ class LawLinkExtractor:
                 tokens = [normalize_word(m[0]) for m in WORD.finditer(normalized)]
                 if not tokens:
                     continue
+                if len(tokens) == 1:
+                    single_word_styles.setdefault(tokens[0], set()).add(normalized.lstrip().startswith(('"', '«', '„', '“')))
                 node = self.trie
                 for token in tokens:
                     node = node.setdefault(token, {})
+                node.setdefault(None, set()).add(int(law_id))
+        self.quoted_single_tokens = {token for token, styles in single_word_styles.items() if styles == {True}}
+        # Conventional short titles can be derived without changing the
+        # supplied dictionary or adding identifiers outside it.
+        for law_id, spellings in aliases.items():
+            canonical = normalize_text(spellings[0])
+            extra = []
+            if canonical.startswith("кодекс административного судопроизводства"):
+                extra.extend(["кас", "кас рф"])
+            synonym = re.search(r'[«"]о\s+[а-я]+\s+\(([а-я]+)\)[»"]', canonical)
+            if synonym:
+                extra.append("закон о " + synonym[1])
+            for spelling in extra:
+                node = self.trie
+                for match in WORD.finditer(spelling):
+                    node = node.setdefault(normalize_word(match[0]), {})
                 node.setdefault(None, set()).add(int(law_id))
         # Typo recovery is restricted to full words in codex names. Never edit
         # short abbreviations such as ГК/НК, numbers, dates, or output values.
@@ -399,7 +439,10 @@ class LawLinkExtractor:
                     break
                 node = node[token]
                 if None in node:
-                    best = (j, frozenset(node[None]))
+                    quoted_word = j == i and tokens[i][0] in self.quoted_single_tokens
+                    opening_quote = text[max(0, tokens[i][1] - 1):tokens[i][1]] in {'"', '«', '„', '“'}
+                    if not quoted_word or opening_quote:
+                        best = (j, frozenset(node[None]))
                 j += 1
             if best:
                 j, candidates = best
@@ -552,12 +595,20 @@ class LawLinkExtractor:
                 quoted = text[start:end].lstrip().startswith(('"', "'", "«", "„", "“"))
                 if antecedent.values[0][0].isdigit() != values[0][0].isdigit() and not quoted:
                     continue
-                result.append(Norm(start, end, antecedent.level, values))
+                result.append(Norm(start, end, antecedent.level, values, antecedent.kind))
         return sorted(result, key=lambda norm: norm.start)
 
     @staticmethod
     def _standalone_is_legal(text: str, law: LawMention) -> bool:
         tokens = list(WORD.finditer(text[law.start:law.end]))
+        if (tokens and tokens[0][0] in {"о", "об"} and all(identifier > 20 for identifier in law.candidates)
+                and text[max(0, law.start - 1):law.start] not in {'"', '«', '„', '“'}
+                and text.strip(' .,:;«»"') != text[law.start:law.end]
+                and not re.search(r"(?:закон[а-я]*|фз|фкз|приказ[а-я]*|постановлени[а-я]*|стандарт[а-я]*)\s*$",
+                                  text[max(0, law.start - 50):law.start])):
+            # 'дела о несостоятельности (банкротстве)' is a subject matter,
+            # while 'Закон «О несостоятельности (банкротстве)»' names an act.
+            return False
         if (len(tokens) != 1 or len(tokens[0][0]) > 4
                 or any(law_id > 20 for law_id in law.candidates)):
             return True
@@ -603,11 +654,26 @@ class LawLinkExtractor:
             values, end = parsed
             label = re.sub(r"[.\s]", "", match["label"])
             level = 0 if label.startswith("ст") else (2 if label.startswith(("под", "пп")) else 1)
+            kind = "article" if level == 0 else "subpoint" if level == 2 else "part" if label.startswith("ч") else "point"
             if label == "ч" and re.match(r"\s*(?:мин(?:\.|ут[а-я]*\b)|м\.)", text[end:]):
                 continue
             if level == 0 and values == ("о",):
                 continue
-            norms.append(Norm(match.start(), end, level, values))
+            if kind == "part" and all(not value[0].isdigit() for value in values):
+                next_label = LABEL.match(text, end + re.match(r"\s*", text[end:]).end())
+                next_law = next((law for law in laws if end <= law.start <= end + 60), None)
+                if next_label is None and (next_law is None or not is_connector(text[end:next_law.start])):
+                    continue
+            if kind in {"point", "subpoint"}:
+                # A contract clause is not a statutory citation. Stop the
+                # look-ahead at the next explicit citation component.
+                next_marker = LABEL.search(text, end)
+                after = bisect_left(law_starts, end)
+                boundary = min(len(text), end + 100, next_marker.start() if next_marker else len(text),
+                               laws[after].start if after < len(laws) else len(text))
+                if re.search(r"\b(?:договор[а-я]*|контракт[а-я]*)\b", text[end:boundary]):
+                    continue
+            norms.append(Norm(match.start(), end, level, values, kind))
         norms = self._elided_norms(text, laws, norms)
 
         clusters: list[list[Norm]] = []
@@ -660,6 +726,13 @@ class LawLinkExtractor:
                 law_index = before if before >= 0 and is_connector(gap_without_norms(laws[before].end, start)) else None
             if (law_index is None and previous_law is not None and previous_cluster_end is not None
                     and is_connector(text[previous_cluster_end:start])):
+                law_index = previous_law
+            if (law_index is None and previous_law is not None and previous_reference_end is not None
+                    and start - previous_reference_end <= 500
+                    and min(n.level for n in cluster) == 0
+                    and re.search(r"за\s+исключением\s*$", text[previous_reference_end:start])
+                    and not re.search(r"\n[ \t]*\n", text[previous_reference_end:start])
+                    and not re.match(r"\s*(?:[а-я]+\s+){0,2}(?:кодекс[а-я]*|закон[а-я]*)\b", text[end:end + 70])):
                 law_index = previous_law
             group = law_groups[law_index] if law_index is not None else ()
             law_ids = [next(iter(laws[i].candidates)) if len(laws[i].candidates) == 1 else None for i in group] or [None]

@@ -28,7 +28,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--count", type=int, default=500, help="Texts per group")
     parser.add_argument("--seed", type=int, default=1729)
-    parser.add_argument("--suite", choices=["synthetic", "adversarial", "grammar", "hard"], default="synthetic")
+    parser.add_argument("--suite", choices=["synthetic", "adversarial", "grammar", "hard", "courts"], default="synthetic")
     parser.add_argument("--label", help="Description of the evaluated implementation")
     parser.add_argument("--url", help="An already running /detect endpoint; omit for direct Python calls")
     parser.add_argument("--output", type=Path)
@@ -36,7 +36,10 @@ def main():
     args = parser.parse_args()
     if args.count < 1:
         parser.error("--count must be positive")
-    if args.suite == "hard":
+    if args.suite == "courts":
+        from benchmarks.court_cases import cases as court_cases
+        cases = court_cases()
+    elif args.suite == "hard":
         from benchmarks.hard_cases import cases as hard_cases
         cases = hard_cases()
     elif args.suite == "adversarial":
@@ -86,7 +89,7 @@ def main():
             stat["fp"] += sum((a - e).values())
             stat["fn"] += sum((e - a).values())
             stat["latencies"].append(latency)
-            if actual != expected and len(failures) < (200 if args.suite in {"adversarial", "hard"} else 25):
+            if actual != expected and len(failures) < (200 if args.suite in {"adversarial", "hard", "courts"} else 25):
                 failures.append({**case, "actual": actual})
             if time.perf_counter() - started > args.time_limit:
                 raise RuntimeError(f"Exceeded {args.time_limit:g} seconds")
@@ -104,7 +107,8 @@ def main():
         stat["median_ms"] = 1000 * statistics.median(latencies)
         stat["p95_ms"] = 1000 * latencies[min(len(latencies) - 1, int(0.95 * len(latencies))) ]
     report = {
-        "note": "Local authored tests, not the official hidden benchmarks. No official baseline comparison.",
+        "note": ("Reviewed source excerpts from 200 public judicial acts; not exhaustive annotation of full decisions and not the official hidden benchmarks."
+                 if args.suite == "courts" else "Local authored tests, not the official hidden benchmarks. No official baseline comparison."),
         "created_at": datetime.now(timezone.utc).isoformat(),
         "python": sys.version.split()[0], "platform": platform.platform(),
         "transport": args.url or "direct", "seed": args.seed,

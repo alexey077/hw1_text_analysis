@@ -13,6 +13,7 @@ COPY law_aliases.json .
 COPY lawlinks ./lawlinks
 COPY webui ./webui
 COPY benchmarks ./benchmarks
+COPY data/courts ./data/courts
 
 EXPOSE 8978
 

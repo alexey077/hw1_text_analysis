@@ -116,7 +116,15 @@ class ApiTests(unittest.TestCase):
         self.assertIn("Арбитражный", data["laws"]["0"]["name"])
         self.assertEqual(data["laws"]["249"]["display_name"], "О полиции")
         self.assertEqual({x["id"]: x["count"] for x in data["suites"]},
-                         {"hard": 64, "adversarial": 76, "synthetic": 2000, "grammar": 2000})
+                         {"courts": 200, "hard": 64, "adversarial": 76, "synthetic": 2000, "grammar": 2000})
+
+    def test_real_court_suite_reports_sources_and_known_difference(self):
+        status, data = self.request("POST", "/api/ui/evaluate", {"suite": "courts"})
+        self.assertEqual(status, 200)
+        self.assertEqual((data["total"], data["passed"], data["failed"]), (200, 199, 1))
+        self.assertEqual(len(data["cases"]), 200)
+        self.assertTrue(all(case["source_url"].startswith("https://sudact.ru/") for case in data["cases"]))
+        self.assertEqual([case["id"] for case in data["cases"] if not case["passed"]], ["SK-03"])
 
     def test_hard_suite_is_available_in_ui(self):
         status, data = self.request("POST", "/api/ui/evaluate", {"suite": "hard"})

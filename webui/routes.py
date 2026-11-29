@@ -15,6 +15,8 @@ from pydantic import BaseModel
 STATIC = Path(__file__).with_name("static")
 router = APIRouter()
 SUITES = [
+    {"id": "courts", "name": "Реальные решения", "count": 200,
+     "description": "Размеченные фрагменты из 200 судебных актов. В каждом примере есть ссылка на источник."},
     {"id": "hard", "name": "Запутанные ссылки", "count": 64,
      "description": "Даты редакций, вложенные перечисления, опечатки, ссылки на тот же пункт и переопределённые сокращения."},
     {"id": "adversarial", "name": "Сложные примеры", "count": 76,
@@ -36,11 +38,13 @@ GROUP_NAMES = {
     "nested_scopes": "Вложенные перечисления", "document_headers": "Реквизиты и даты редакций",
     "deep_context": "Связи между фразами", "identifiers": "Опечатки и номера",
     "scoped_aliases": "Переопределённые сокращения", "precision_guards": "Защита от ложных ссылок",
+    "GK": "ГК РФ", "GPK": "ГПК РФ", "APK": "АПК РФ", "UK": "УК РФ", "UPK": "УПК РФ",
+    "KOAP": "КоАП РФ", "NK": "НК РФ", "TK": "ТК РФ", "SK": "СК РФ", "ZHK": "ЖК РФ",
 }
 
 
 class EvaluationRequest(BaseModel):
-    suite: Literal["hard", "adversarial", "synthetic", "grammar"] = "adversarial"
+    suite: Literal["courts", "hard", "adversarial", "synthetic", "grammar"] = "adversarial"
 
 
 @router.get("/", include_in_schema=False)
@@ -63,8 +67,11 @@ def metadata(request: Request):
             "alias_count": sum(len(v) for v in aliases.values()), "suites": SUITES}
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=5)
 def suite_cases(suite):
+    if suite == "courts":
+        from benchmarks.court_cases import cases
+        return cases()
     if suite == "hard":
         from benchmarks.hard_cases import cases
         return cases()
@@ -107,7 +114,8 @@ def evaluate(data: EvaluationRequest, request: Request):
         group["passed"] += matched
         results.append({"id": case["id"], "group": case["group"], "group_name": group["name"],
                         "text": case["text"], "expected": expected, "actual": actual,
-                        "passed": matched, "duration_ms": round(duration * 1000, 3)})
+                        "passed": matched, "duration_ms": round(duration * 1000, 3),
+                        **({"source_url": case["source_url"], "scope": case["scope"]} if "source_url" in case else {})})
     elapsed = perf_counter() - started
     denominator = 2 * total_tp + total_fp + total_fn
     return {"suite": data.suite, "total": len(cases), "passed": exact, "failed": len(cases) - exact,

@@ -285,7 +285,13 @@ function openCase(item) {
   $("case-text").textContent = item.text;
   $("case-expected").textContent = JSON.stringify({ links: item.expected }, null, 2);
   $("case-actual").textContent = JSON.stringify({ links: item.actual }, null, 2);
-  $("case-verdict").replaceChildren(badge(item.passed)); $("case-dialog").showModal();
+  $("case-verdict").replaceChildren(badge(item.passed));
+  if (item.source_url?.startsWith("https://sudact.ru/")) {
+    const source = el("a", "button button-quiet", "Источник решения ↗");
+    source.href = item.source_url; source.target = "_blank"; source.rel = "noopener noreferrer";
+    $("case-verdict").append(source);
+  }
+  $("case-dialog").showModal();
 }
 $("close-dialog").addEventListener("click", () => $("case-dialog").close());
 $("case-dialog").addEventListener("click", (event) => { if (event.target === $("case-dialog")) { const box = event.target.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) event.target.close(); } });

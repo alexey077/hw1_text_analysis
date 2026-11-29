@@ -36,6 +36,8 @@ jobs:
         run: python -m benchmarks.run --suite hard
       - name: Long inputs and nested range limits
         run: python tools/check_robustness.py
+      - name: Real judicial corpus (200 full acts and reviewed excerpts)
+        run: python -m benchmarks.courts --allow-mismatches --output /tmp/courts-report.json
 
   docker:
     runs-on: ubuntu-latest
@@ -63,6 +65,8 @@ jobs:
         run: python -m benchmarks.run --url http://127.0.0.1:8978/detect --suite grammar --seed 90210 --count 250 --time-limit 300
       - name: Difficult cases through Docker
         run: python -m benchmarks.run --url http://127.0.0.1:8978/detect --suite hard
+      - name: Real judicial corpus through Docker
+        run: python -m benchmarks.courts --url http://127.0.0.1:8978/detect --allow-mismatches --output /tmp/courts-http.json
       - name: Container logs
         if: always()
         run: docker logs law-links-container

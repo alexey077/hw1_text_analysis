@@ -1,0 +1,272 @@
+{
+  "note": "Same 200 real full texts before and after; accuracy metrics apply only to 200 separately reviewed source excerpts. This is development-set error correction, not an unseen evaluation. Full-document accuracy is unmeasured.",
+  "corpus_sha256": "ca3d71073e2fe50394d80d1c236e7866eb7b2a7f7e8a3ec43e22382f58b44f50",
+  "audit_sha256": "ba58fad43801334934a3892a1a7b623a2a421de0c76b396f6393526b73d76c4a",
+  "full_documents": 200,
+  "full_characters": 5243160,
+  "full_document_accuracy": null,
+  "before": {
+    "extractor_sha256": "37ae8d4ab8b6bbcc941662174a6c22e785007ec3f1dbe1c38cdf39c84f4f0644",
+    "full_processing_seconds": 9.131274412000494,
+    "full_links": 10802,
+    "reviewed_paragraphs": {
+      "texts": 200,
+      "exact_matches": 174,
+      "tp": 402,
+      "fp": 63,
+      "fn": 35,
+      "precision": 0.864516129032258,
+      "recall": 0.919908466819222,
+      "f1": 0.8913525498891353,
+      "groups": {
+        "GK": {
+          "texts": 20,
+          "exact_matches": 19,
+          "tp": 29,
+          "fp": 1,
+          "fn": 0
+        },
+        "GPK": {
+          "texts": 20,
+          "exact_matches": 18,
+          "tp": 29,
+          "fp": 5,
+          "fn": 3
+        },
+        "APK": {
+          "texts": 20,
+          "exact_matches": 18,
+          "tp": 55,
+          "fp": 7,
+          "fn": 5
+        },
+        "UK": {
+          "texts": 20,
+          "exact_matches": 12,
+          "tp": 24,
+          "fp": 27,
+          "fn": 14
+        },
+        "UPK": {
+          "texts": 20,
+          "exact_matches": 18,
+          "tp": 38,
+          "fp": 4,
+          "fn": 2
+        },
+        "KOAP": {
+          "texts": 20,
+          "exact_matches": 17,
+          "tp": 34,
+          "fp": 3,
+          "fn": 2
+        },
+        "NK": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 41,
+          "fp": 0,
+          "fn": 0
+        },
+        "TK": {
+          "texts": 20,
+          "exact_matches": 17,
+          "tp": 32,
+          "fp": 3,
+          "fn": 1
+        },
+        "SK": {
+          "texts": 20,
+          "exact_matches": 16,
+          "tp": 87,
+          "fp": 7,
+          "fn": 4
+        },
+        "ZHK": {
+          "texts": 20,
+          "exact_matches": 19,
+          "tp": 33,
+          "fp": 6,
+          "fn": 4
+        }
+      }
+    }
+  },
+  "after": {
+    "extractor_sha256": "a0db9290b878d271af476392f8616ff9337fb548c51c57f362edd6105a159cec",
+    "full_processing_seconds": 9.565246879999904,
+    "full_links": 10036,
+    "reviewed_paragraphs": {
+      "texts": 200,
+      "exact_matches": 199,
+      "tp": 436,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.9977116704805492,
+      "recall": 0.9977116704805492,
+      "f1": 0.9977116704805492,
+      "groups": {
+        "GK": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 29,
+          "fp": 0,
+          "fn": 0
+        },
+        "GPK": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 32,
+          "fp": 0,
+          "fn": 0
+        },
+        "APK": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 60,
+          "fp": 0,
+          "fn": 0
+        },
+        "UK": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 38,
+          "fp": 0,
+          "fn": 0
+        },
+        "UPK": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0
+        },
+        "KOAP": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 36,
+          "fp": 0,
+          "fn": 0
+        },
+        "NK": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 41,
+          "fp": 0,
+          "fn": 0
+        },
+        "TK": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 33,
+          "fp": 0,
+          "fn": 0
+        },
+        "SK": {
+          "texts": 20,
+          "exact_matches": 19,
+          "tp": 90,
+          "fp": 1,
+          "fn": 1
+        },
+        "ZHK": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 37,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    }
+  },
+  "remaining_mismatch_ids": [
+    "SK-03"
+  ],
+  "http": {
+    "transport": "http://127.0.0.1:8978/detect",
+    "full_documents": 200,
+    "full_processing_seconds": 10.964332097999431,
+    "reviewed_paragraphs": {
+      "texts": 200,
+      "exact_matches": 199,
+      "tp": 436,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.9977116704805492,
+      "recall": 0.9977116704805492,
+      "f1": 0.9977116704805492,
+      "groups": {
+        "GK": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 29,
+          "fp": 0,
+          "fn": 0
+        },
+        "GPK": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 32,
+          "fp": 0,
+          "fn": 0
+        },
+        "APK": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 60,
+          "fp": 0,
+          "fn": 0
+        },
+        "UK": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 38,
+          "fp": 0,
+          "fn": 0
+        },
+        "UPK": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0
+        },
+        "KOAP": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 36,
+          "fp": 0,
+          "fn": 0
+        },
+        "NK": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 41,
+          "fp": 0,
+          "fn": 0
+        },
+        "TK": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 33,
+          "fp": 0,
+          "fn": 0
+        },
+        "SK": {
+          "texts": 20,
+          "exact_matches": 19,
+          "tp": 90,
+          "fp": 1,
+          "fn": 1
+        },
+        "ZHK": {
+          "texts": 20,
+          "exact_matches": 20,
+          "tp": 37,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    }
+  }
+}

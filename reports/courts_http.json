@@ -1,0 +1,3026 @@
+{
+  "note": "Full texts are real judicial acts. No exhaustive full-document gold exists here. Accuracy metrics below concern only independently reviewed source paragraphs, not all citations in all 200 acts. Hyperlink coverage is a weak diagnostic, not recall or precision.",
+  "created_at": "2026-11-29T13:58:31.411530+00:00",
+  "label": "real-court-hardening-http",
+  "transport": "http://127.0.0.1:8978/detect",
+  "extractor_sha256": null,
+  "corpus_sha256": "ca3d71073e2fe50394d80d1c236e7866eb7b2a7f7e8a3ec43e22382f58b44f50",
+  "audit_sha256": "ba58fad43801334934a3892a1a7b623a2a421de0c76b396f6393526b73d76c4a",
+  "full_documents": 200,
+  "full_characters": 5243160,
+  "full_links": 10036,
+  "startup_seconds": 8.581899965065531e-05,
+  "full_processing_seconds": 10.964332097999431,
+  "within_300_seconds": true,
+  "full_document_accuracy": null,
+  "source_hyperlink_diagnostic": {
+    "distinct_pairs_per_document": 3648,
+    "present": 3500,
+    "coverage": 0.9594298245614035
+  },
+  "reviewed_paragraphs": {
+    "texts": 200,
+    "exact_matches": 199,
+    "tp": 436,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.9977116704805492,
+    "recall": 0.9977116704805492,
+    "f1": 0.9977116704805492,
+    "groups": {
+      "GK": {
+        "texts": 20,
+        "exact_matches": 20,
+        "tp": 29,
+        "fp": 0,
+        "fn": 0
+      },
+      "GPK": {
+        "texts": 20,
+        "exact_matches": 20,
+        "tp": 32,
+        "fp": 0,
+        "fn": 0
+      },
+      "APK": {
+        "texts": 20,
+        "exact_matches": 20,
+        "tp": 60,
+        "fp": 0,
+        "fn": 0
+      },
+      "UK": {
+        "texts": 20,
+        "exact_matches": 20,
+        "tp": 38,
+        "fp": 0,
+        "fn": 0
+      },
+      "UPK": {
+        "texts": 20,
+        "exact_matches": 20,
+        "tp": 40,
+        "fp": 0,
+        "fn": 0
+      },
+      "KOAP": {
+        "texts": 20,
+        "exact_matches": 20,
+        "tp": 36,
+        "fp": 0,
+        "fn": 0
+      },
+      "NK": {
+        "texts": 20,
+        "exact_matches": 20,
+        "tp": 41,
+        "fp": 0,
+        "fn": 0
+      },
+      "TK": {
+        "texts": 20,
+        "exact_matches": 20,
+        "tp": 33,
+        "fp": 0,
+        "fn": 0
+      },
+      "SK": {
+        "texts": 20,
+        "exact_matches": 19,
+        "tp": 90,
+        "fp": 1,
+        "fn": 1
+      },
+      "ZHK": {
+        "texts": 20,
+        "exact_matches": 20,
+        "tp": 37,
+        "fp": 0,
+        "fn": 0
+      }
+    }
+  },
+  "full_results": [
+    {
+      "id": "GK-01",
+      "source_url": "https://sudact.ru/regular/doc/St7I8cECbmdE/",
+      "group": "GK",
+      "characters": 18480,
+      "links": 49,
+      "seconds": 0.028390859999490203,
+      "source_anchor_pairs": 21,
+      "anchor_pairs_present": 20,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "13.11.2"
+        ]
+      ]
+    },
+    {
+      "id": "GK-02",
+      "source_url": "https://sudact.ru/regular/doc/3DxY995VbUrP/",
+      "group": "GK",
+      "characters": 37235,
+      "links": 113,
+      "seconds": 0.06416206600079022,
+      "source_anchor_pairs": 28,
+      "anchor_pairs_present": 27,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ]
+      ]
+    },
+    {
+      "id": "GK-03",
+      "source_url": "https://sudact.ru/regular/doc/MgNLjVopiimW/",
+      "group": "GK",
+      "characters": 4140,
+      "links": 11,
+      "seconds": 0.005388865998611436,
+      "source_anchor_pairs": 5,
+      "anchor_pairs_present": 5,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GK-04",
+      "source_url": "https://sudact.ru/regular/doc/6EfKOpCtLX5W/",
+      "group": "GK",
+      "characters": 19687,
+      "links": 49,
+      "seconds": 0.029242642998724477,
+      "source_anchor_pairs": 20,
+      "anchor_pairs_present": 19,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ]
+      ]
+    },
+    {
+      "id": "GK-05",
+      "source_url": "https://sudact.ru/regular/doc/s8V6ttDRuQxC/",
+      "group": "GK",
+      "characters": 47973,
+      "links": 116,
+      "seconds": 0.09958215200094855,
+      "source_anchor_pairs": 19,
+      "anchor_pairs_present": 19,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GK-06",
+      "source_url": "https://sudact.ru/regular/doc/TVevZEqFMTNK/",
+      "group": "GK",
+      "characters": 9588,
+      "links": 22,
+      "seconds": 0.017090209999878425,
+      "source_anchor_pairs": 14,
+      "anchor_pairs_present": 14,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GK-07",
+      "source_url": "https://sudact.ru/regular/doc/K8KKJyzp3rxR/",
+      "group": "GK",
+      "characters": 23513,
+      "links": 59,
+      "seconds": 0.06052407700008189,
+      "source_anchor_pairs": 22,
+      "anchor_pairs_present": 22,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GK-08",
+      "source_url": "https://sudact.ru/regular/doc/LZmdAyXshZQC/",
+      "group": "GK",
+      "characters": 23992,
+      "links": 51,
+      "seconds": 0.05803496800035646,
+      "source_anchor_pairs": 16,
+      "anchor_pairs_present": 16,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GK-09",
+      "source_url": "https://sudact.ru/regular/doc/iavAlqhkC1o1/",
+      "group": "GK",
+      "characters": 22820,
+      "links": 24,
+      "seconds": 0.04140372800065961,
+      "source_anchor_pairs": 15,
+      "anchor_pairs_present": 14,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ]
+      ]
+    },
+    {
+      "id": "GK-10",
+      "source_url": "https://sudact.ru/regular/doc/wM8bylcMk1ll/",
+      "group": "GK",
+      "characters": 43710,
+      "links": 71,
+      "seconds": 0.09616214299967396,
+      "source_anchor_pairs": 23,
+      "anchor_pairs_present": 22,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ]
+      ]
+    },
+    {
+      "id": "GK-11",
+      "source_url": "https://sudact.ru/regular/doc/CFzx3pTvcHQj/",
+      "group": "GK",
+      "characters": 10933,
+      "links": 27,
+      "seconds": 0.015163698000833392,
+      "source_anchor_pairs": 6,
+      "anchor_pairs_present": 5,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "13.11.2"
+        ]
+      ]
+    },
+    {
+      "id": "GK-12",
+      "source_url": "https://sudact.ru/regular/doc/z6rtgJnpVSN1/",
+      "group": "GK",
+      "characters": 17949,
+      "links": 50,
+      "seconds": 0.0304704230002244,
+      "source_anchor_pairs": 27,
+      "anchor_pairs_present": 27,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GK-13",
+      "source_url": "https://sudact.ru/regular/doc/NbgVO8JGmCd4/",
+      "group": "GK",
+      "characters": 17528,
+      "links": 65,
+      "seconds": 0.027596369000093546,
+      "source_anchor_pairs": 27,
+      "anchor_pairs_present": 25,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ],
+        [
+          17,
+          "13.11.2"
+        ]
+      ]
+    },
+    {
+      "id": "GK-14",
+      "source_url": "https://sudact.ru/regular/doc/Ht4y0gAobVUd/",
+      "group": "GK",
+      "characters": 15822,
+      "links": 40,
+      "seconds": 0.020279754000512185,
+      "source_anchor_pairs": 26,
+      "anchor_pairs_present": 24,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ],
+        [
+          17,
+          "2.5"
+        ]
+      ]
+    },
+    {
+      "id": "GK-15",
+      "source_url": "https://sudact.ru/regular/doc/2iXPoKeKKJQ9/",
+      "group": "GK",
+      "characters": 24255,
+      "links": 70,
+      "seconds": 0.05223982999996224,
+      "source_anchor_pairs": 32,
+      "anchor_pairs_present": 31,
+      "missing_anchor_pairs": [
+        [
+          5,
+          "5"
+        ]
+      ]
+    },
+    {
+      "id": "GK-16",
+      "source_url": "https://sudact.ru/regular/doc/kAeMENKeggV4/",
+      "group": "GK",
+      "characters": 14940,
+      "links": 52,
+      "seconds": 0.0313702879993798,
+      "source_anchor_pairs": 24,
+      "anchor_pairs_present": 23,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "2.5"
+        ]
+      ]
+    },
+    {
+      "id": "GK-17",
+      "source_url": "https://sudact.ru/regular/doc/Od8kADQvkdWV/",
+      "group": "GK",
+      "characters": 26333,
+      "links": 63,
+      "seconds": 0.04162676499981899,
+      "source_anchor_pairs": 22,
+      "anchor_pairs_present": 21,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ]
+      ]
+    },
+    {
+      "id": "GK-18",
+      "source_url": "https://sudact.ru/regular/doc/mPr5TmRLTgQg/",
+      "group": "GK",
+      "characters": 19813,
+      "links": 31,
+      "seconds": 0.02696504300001834,
+      "source_anchor_pairs": 11,
+      "anchor_pairs_present": 11,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GK-19",
+      "source_url": "https://sudact.ru/regular/doc/kHt9eaYMUPrn/",
+      "group": "GK",
+      "characters": 39313,
+      "links": 91,
+      "seconds": 0.09399301499979629,
+      "source_anchor_pairs": 29,
+      "anchor_pairs_present": 29,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GK-20",
+      "source_url": "https://sudact.ru/regular/doc/9aWszesQMDJ8/",
+      "group": "GK",
+      "characters": 16896,
+      "links": 39,
+      "seconds": 0.025662730999101768,
+      "source_anchor_pairs": 14,
+      "anchor_pairs_present": 14,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GPK-01",
+      "source_url": "https://sudact.ru/regular/doc/zymkhEhp0bgT/",
+      "group": "GPK",
+      "characters": 7983,
+      "links": 18,
+      "seconds": 0.011821133999546873,
+      "source_anchor_pairs": 12,
+      "anchor_pairs_present": 12,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GPK-02",
+      "source_url": "https://sudact.ru/regular/doc/YmkFNlvR3jgP/",
+      "group": "GPK",
+      "characters": 7801,
+      "links": 20,
+      "seconds": 0.012357632000203012,
+      "source_anchor_pairs": 13,
+      "anchor_pairs_present": 13,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GPK-03",
+      "source_url": "https://sudact.ru/regular/doc/CBu2aP7wwhmX/",
+      "group": "GPK",
+      "characters": 16220,
+      "links": 40,
+      "seconds": 0.02949581400025636,
+      "source_anchor_pairs": 18,
+      "anchor_pairs_present": 18,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GPK-04",
+      "source_url": "https://sudact.ru/regular/doc/wP8miYQNsIQO/",
+      "group": "GPK",
+      "characters": 17698,
+      "links": 38,
+      "seconds": 0.02511878099903697,
+      "source_anchor_pairs": 18,
+      "anchor_pairs_present": 18,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GPK-05",
+      "source_url": "https://sudact.ru/regular/doc/Kt2PhnWCKUmB/",
+      "group": "GPK",
+      "characters": 23886,
+      "links": 48,
+      "seconds": 0.04701496099914948,
+      "source_anchor_pairs": 20,
+      "anchor_pairs_present": 19,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ]
+      ]
+    },
+    {
+      "id": "GPK-06",
+      "source_url": "https://sudact.ru/regular/doc/1JBiIWTc3Um/",
+      "group": "GPK",
+      "characters": 17675,
+      "links": 38,
+      "seconds": 0.02694472199982556,
+      "source_anchor_pairs": 14,
+      "anchor_pairs_present": 14,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GPK-07",
+      "source_url": "https://sudact.ru/regular/doc/mzk73s9pqylT/",
+      "group": "GPK",
+      "characters": 53137,
+      "links": 58,
+      "seconds": 0.11586246399929223,
+      "source_anchor_pairs": 23,
+      "anchor_pairs_present": 23,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GPK-08",
+      "source_url": "https://sudact.ru/regular/doc/nTNrRj5qqY5/",
+      "group": "GPK",
+      "characters": 17328,
+      "links": 30,
+      "seconds": 0.0251996639999561,
+      "source_anchor_pairs": 9,
+      "anchor_pairs_present": 9,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GPK-09",
+      "source_url": "https://sudact.ru/regular/doc/g7qT7eJ3wyUs/",
+      "group": "GPK",
+      "characters": 18037,
+      "links": 29,
+      "seconds": 0.03138155499982531,
+      "source_anchor_pairs": 15,
+      "anchor_pairs_present": 15,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GPK-10",
+      "source_url": "https://sudact.ru/regular/doc/ierPS2S7oFQQ/",
+      "group": "GPK",
+      "characters": 41858,
+      "links": 53,
+      "seconds": 0.06876806300169847,
+      "source_anchor_pairs": 20,
+      "anchor_pairs_present": 19,
+      "missing_anchor_pairs": [
+        [
+          5,
+          "8.1"
+        ]
+      ]
+    },
+    {
+      "id": "GPK-11",
+      "source_url": "https://sudact.ru/regular/doc/eQnhtLE2dR6x/",
+      "group": "GPK",
+      "characters": 14548,
+      "links": 40,
+      "seconds": 0.02460325599895441,
+      "source_anchor_pairs": 16,
+      "anchor_pairs_present": 14,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ],
+        [
+          17,
+          "3.10"
+        ]
+      ]
+    },
+    {
+      "id": "GPK-12",
+      "source_url": "https://sudact.ru/regular/doc/CcDzarG73XYv/",
+      "group": "GPK",
+      "characters": 14603,
+      "links": 28,
+      "seconds": 0.02130706000025384,
+      "source_anchor_pairs": 6,
+      "anchor_pairs_present": 6,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GPK-13",
+      "source_url": "https://sudact.ru/regular/doc/OeV7NFaGHhxM/",
+      "group": "GPK",
+      "characters": 21380,
+      "links": 29,
+      "seconds": 0.03206478399988555,
+      "source_anchor_pairs": 5,
+      "anchor_pairs_present": 5,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GPK-14",
+      "source_url": "https://sudact.ru/regular/doc/EJJ87r7uDLUv/",
+      "group": "GPK",
+      "characters": 13037,
+      "links": 47,
+      "seconds": 0.017424833999029943,
+      "source_anchor_pairs": 22,
+      "anchor_pairs_present": 21,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ]
+      ]
+    },
+    {
+      "id": "GPK-15",
+      "source_url": "https://sudact.ru/regular/doc/IxnloK8Sz6Lm/",
+      "group": "GPK",
+      "characters": 35394,
+      "links": 69,
+      "seconds": 0.07374247599909722,
+      "source_anchor_pairs": 37,
+      "anchor_pairs_present": 36,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ]
+      ]
+    },
+    {
+      "id": "GPK-16",
+      "source_url": "https://sudact.ru/regular/doc/sTvD00JHEbZW/",
+      "group": "GPK",
+      "characters": 19915,
+      "links": 41,
+      "seconds": 0.04390510600023845,
+      "source_anchor_pairs": 16,
+      "anchor_pairs_present": 16,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GPK-17",
+      "source_url": "https://sudact.ru/regular/doc/uHagjqAxEGVA/",
+      "group": "GPK",
+      "characters": 22424,
+      "links": 57,
+      "seconds": 0.042257213999619125,
+      "source_anchor_pairs": 19,
+      "anchor_pairs_present": 19,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GPK-18",
+      "source_url": "https://sudact.ru/regular/doc/RNoWDeWXE1WZ/",
+      "group": "GPK",
+      "characters": 9152,
+      "links": 29,
+      "seconds": 0.013645922999785398,
+      "source_anchor_pairs": 10,
+      "anchor_pairs_present": 9,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ]
+      ]
+    },
+    {
+      "id": "GPK-19",
+      "source_url": "https://sudact.ru/regular/doc/zCSNG8AYDHr5/",
+      "group": "GPK",
+      "characters": 10796,
+      "links": 16,
+      "seconds": 0.01154994599892234,
+      "source_anchor_pairs": 11,
+      "anchor_pairs_present": 11,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "GPK-20",
+      "source_url": "https://sudact.ru/regular/doc/pqQx8vMdUdxd/",
+      "group": "GPK",
+      "characters": 9609,
+      "links": 27,
+      "seconds": 0.01310239200029173,
+      "source_anchor_pairs": 15,
+      "anchor_pairs_present": 15,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "APK-01",
+      "source_url": "https://sudact.ru/arbitral/doc/MpnQC3mpBJL1/",
+      "group": "APK",
+      "characters": 44808,
+      "links": 73,
+      "seconds": 0.10322151600121288,
+      "source_anchor_pairs": 36,
+      "anchor_pairs_present": 36,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "APK-02",
+      "source_url": "https://sudact.ru/arbitral/doc/Yk3ro0jiA0oU/",
+      "group": "APK",
+      "characters": 66240,
+      "links": 84,
+      "seconds": 0.15594319000047108,
+      "source_anchor_pairs": 28,
+      "anchor_pairs_present": 28,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "APK-03",
+      "source_url": "https://sudact.ru/regular/doc/SkEG8FlXiELY/",
+      "group": "APK",
+      "characters": 22022,
+      "links": 47,
+      "seconds": 0.029591839000204345,
+      "source_anchor_pairs": 23,
+      "anchor_pairs_present": 22,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ]
+      ]
+    },
+    {
+      "id": "APK-04",
+      "source_url": "https://sudact.ru/regular/doc/PXrcNnVfghUQ/",
+      "group": "APK",
+      "characters": 43475,
+      "links": 117,
+      "seconds": 0.13902860500093084,
+      "source_anchor_pairs": 19,
+      "anchor_pairs_present": 19,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "APK-05",
+      "source_url": "https://sudact.ru/arbitral/doc/iubk1RY6IXrt/",
+      "group": "APK",
+      "characters": 46403,
+      "links": 84,
+      "seconds": 0.1083457519998774,
+      "source_anchor_pairs": 20,
+      "anchor_pairs_present": 20,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "APK-06",
+      "source_url": "https://sudact.ru/regular/doc/7rhkcSTYexHL/",
+      "group": "APK",
+      "characters": 42017,
+      "links": 62,
+      "seconds": 0.06963600600101927,
+      "source_anchor_pairs": 14,
+      "anchor_pairs_present": 14,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "APK-07",
+      "source_url": "https://sudact.ru/regular/doc/XHP0PKgHwb5C/",
+      "group": "APK",
+      "characters": 41594,
+      "links": 57,
+      "seconds": 0.10966064300009748,
+      "source_anchor_pairs": 22,
+      "anchor_pairs_present": 22,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "APK-08",
+      "source_url": "https://sudact.ru/regular/doc/LK7T6h300OUS/",
+      "group": "APK",
+      "characters": 30496,
+      "links": 63,
+      "seconds": 0.06609213399860892,
+      "source_anchor_pairs": 27,
+      "anchor_pairs_present": 27,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "APK-09",
+      "source_url": "https://sudact.ru/arbitral/doc/RTvqmNaExLQg/",
+      "group": "APK",
+      "characters": 33871,
+      "links": 91,
+      "seconds": 0.07499600899973302,
+      "source_anchor_pairs": 33,
+      "anchor_pairs_present": 33,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "APK-10",
+      "source_url": "https://sudact.ru/regular/doc/N2wuHLwCDBUC/",
+      "group": "APK",
+      "characters": 22125,
+      "links": 52,
+      "seconds": 0.03655293800147774,
+      "source_anchor_pairs": 22,
+      "anchor_pairs_present": 21,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "3.10"
+        ]
+      ]
+    },
+    {
+      "id": "APK-11",
+      "source_url": "https://sudact.ru/regular/doc/Js0zTMdDjqo1/",
+      "group": "APK",
+      "characters": 31916,
+      "links": 73,
+      "seconds": 0.05890908000037598,
+      "source_anchor_pairs": 19,
+      "anchor_pairs_present": 19,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "APK-12",
+      "source_url": "https://sudact.ru/regular/doc/zePmOtz5w3bY/",
+      "group": "APK",
+      "characters": 24795,
+      "links": 60,
+      "seconds": 0.05435231199953705,
+      "source_anchor_pairs": 25,
+      "anchor_pairs_present": 24,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ]
+      ]
+    },
+    {
+      "id": "APK-13",
+      "source_url": "https://sudact.ru/arbitral/doc/hzAPooxDUtmj/",
+      "group": "APK",
+      "characters": 32218,
+      "links": 56,
+      "seconds": 0.07727240300118865,
+      "source_anchor_pairs": 20,
+      "anchor_pairs_present": 20,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "APK-14",
+      "source_url": "https://sudact.ru/arbitral/doc/71t6XnqR8Mdl/",
+      "group": "APK",
+      "characters": 30639,
+      "links": 79,
+      "seconds": 0.08483995999995386,
+      "source_anchor_pairs": 32,
+      "anchor_pairs_present": 32,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "APK-15",
+      "source_url": "https://sudact.ru/arbitral/doc/8KsOgVVFE1Z4/",
+      "group": "APK",
+      "characters": 29284,
+      "links": 46,
+      "seconds": 0.07506879299944558,
+      "source_anchor_pairs": 22,
+      "anchor_pairs_present": 22,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "APK-16",
+      "source_url": "https://sudact.ru/arbitral/doc/6bXhT9TbVk6p/",
+      "group": "APK",
+      "characters": 39090,
+      "links": 70,
+      "seconds": 0.06650606199946196,
+      "source_anchor_pairs": 22,
+      "anchor_pairs_present": 22,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "APK-17",
+      "source_url": "https://sudact.ru/arbitral/doc/D6g1X0iOqurK/",
+      "group": "APK",
+      "characters": 36626,
+      "links": 51,
+      "seconds": 0.0965295670011983,
+      "source_anchor_pairs": 24,
+      "anchor_pairs_present": 24,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "APK-18",
+      "source_url": "https://sudact.ru/arbitral/doc/CQEPUMcLO21V/",
+      "group": "APK",
+      "characters": 20780,
+      "links": 39,
+      "seconds": 0.035894482000003336,
+      "source_anchor_pairs": 13,
+      "anchor_pairs_present": 13,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "APK-19",
+      "source_url": "https://sudact.ru/arbitral/doc/rdcuSFzHnGlO/",
+      "group": "APK",
+      "characters": 20342,
+      "links": 38,
+      "seconds": 0.04313832700063358,
+      "source_anchor_pairs": 17,
+      "anchor_pairs_present": 17,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "APK-20",
+      "source_url": "https://sudact.ru/arbitral/doc/Y1ahHaEWoc5T/",
+      "group": "APK",
+      "characters": 19909,
+      "links": 32,
+      "seconds": 0.03398331300013524,
+      "source_anchor_pairs": 16,
+      "anchor_pairs_present": 15,
+      "missing_anchor_pairs": [
+        [
+          0,
+          "289"
+        ]
+      ]
+    },
+    {
+      "id": "UK-01",
+      "source_url": "https://sudact.ru/regular/doc/DwyRqspVSWdj/",
+      "group": "UK",
+      "characters": 15773,
+      "links": 41,
+      "seconds": 0.029222864000985282,
+      "source_anchor_pairs": 18,
+      "anchor_pairs_present": 17,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ]
+      ]
+    },
+    {
+      "id": "UK-02",
+      "source_url": "https://sudact.ru/regular/doc/Qog4TeAH1U1T/",
+      "group": "UK",
+      "characters": 11116,
+      "links": 37,
+      "seconds": 0.01417548999961582,
+      "source_anchor_pairs": 8,
+      "anchor_pairs_present": 8,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UK-03",
+      "source_url": "https://sudact.ru/regular/doc/4hVjwdP6zubu/",
+      "group": "UK",
+      "characters": 37910,
+      "links": 79,
+      "seconds": 0.07216708299893071,
+      "source_anchor_pairs": 21,
+      "anchor_pairs_present": 21,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UK-04",
+      "source_url": "https://sudact.ru/regular/doc/qiifHHMn4ZWy/",
+      "group": "UK",
+      "characters": 56346,
+      "links": 38,
+      "seconds": 0.10350841699982993,
+      "source_anchor_pairs": 13,
+      "anchor_pairs_present": 13,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UK-05",
+      "source_url": "https://sudact.ru/regular/doc/5Ud4koHkAA1j/",
+      "group": "UK",
+      "characters": 13073,
+      "links": 33,
+      "seconds": 0.02417285699993954,
+      "source_anchor_pairs": 18,
+      "anchor_pairs_present": 18,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UK-06",
+      "source_url": "https://sudact.ru/regular/doc/0vairNvr5V6T/",
+      "group": "UK",
+      "characters": 229811,
+      "links": 78,
+      "seconds": 0.8368952359996911,
+      "source_anchor_pairs": 25,
+      "anchor_pairs_present": 25,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UK-07",
+      "source_url": "https://sudact.ru/regular/doc/ObhF8ozTXSUP/",
+      "group": "UK",
+      "characters": 22139,
+      "links": 41,
+      "seconds": 0.032292415999108925,
+      "source_anchor_pairs": 21,
+      "anchor_pairs_present": 21,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UK-08",
+      "source_url": "https://sudact.ru/regular/doc/mAOuvdHQfHUU/",
+      "group": "UK",
+      "characters": 25596,
+      "links": 39,
+      "seconds": 0.03962727900034224,
+      "source_anchor_pairs": 32,
+      "anchor_pairs_present": 0,
+      "missing_anchor_pairs": [
+        [
+          5,
+          "43"
+        ],
+        [
+          5,
+          "44"
+        ],
+        [
+          12,
+          "170"
+        ],
+        [
+          12,
+          "171"
+        ],
+        [
+          12,
+          "172"
+        ],
+        [
+          12,
+          "173"
+        ],
+        [
+          12,
+          "49"
+        ],
+        [
+          12,
+          "70"
+        ],
+        [
+          13,
+          "140"
+        ],
+        [
+          13,
+          "145"
+        ],
+        [
+          13,
+          "146"
+        ],
+        [
+          13,
+          "148"
+        ],
+        [
+          13,
+          "150"
+        ],
+        [
+          13,
+          "151"
+        ],
+        [
+          13,
+          "153"
+        ],
+        [
+          13,
+          "155"
+        ],
+        [
+          13,
+          "156"
+        ],
+        [
+          13,
+          "157"
+        ],
+        [
+          13,
+          "158"
+        ],
+        [
+          13,
+          "159"
+        ],
+        [
+          13,
+          "161"
+        ],
+        [
+          13,
+          "164"
+        ],
+        [
+          13,
+          "166"
+        ],
+        [
+          13,
+          "167"
+        ],
+        [
+          13,
+          "169"
+        ],
+        [
+          13,
+          "175"
+        ],
+        [
+          13,
+          "177"
+        ],
+        [
+          13,
+          "179"
+        ],
+        [
+          13,
+          "92"
+        ],
+        [
+          13,
+          "95"
+        ],
+        [
+          13,
+          "99"
+        ],
+        [
+          17,
+          "23.4"
+        ]
+      ]
+    },
+    {
+      "id": "UK-09",
+      "source_url": "https://sudact.ru/regular/doc/kkZdLhsAga10/",
+      "group": "UK",
+      "characters": 35100,
+      "links": 31,
+      "seconds": 0.05223497800034238,
+      "source_anchor_pairs": 14,
+      "anchor_pairs_present": 14,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UK-10",
+      "source_url": "https://sudact.ru/regular/doc/RS53xlTvfnYP/",
+      "group": "UK",
+      "characters": 6428,
+      "links": 25,
+      "seconds": 0.01046632799989311,
+      "source_anchor_pairs": 7,
+      "anchor_pairs_present": 7,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UK-11",
+      "source_url": "https://sudact.ru/regular/doc/iAU39GY5Lhxe/",
+      "group": "UK",
+      "characters": 26516,
+      "links": 37,
+      "seconds": 0.038106884001535946,
+      "source_anchor_pairs": 22,
+      "anchor_pairs_present": 22,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UK-12",
+      "source_url": "https://sudact.ru/regular/doc/gUo3trvzh0Ys/",
+      "group": "UK",
+      "characters": 8463,
+      "links": 17,
+      "seconds": 0.011226098000406637,
+      "source_anchor_pairs": 7,
+      "anchor_pairs_present": 7,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UK-13",
+      "source_url": "https://sudact.ru/regular/doc/ur82P9DsCIT/",
+      "group": "UK",
+      "characters": 5669,
+      "links": 27,
+      "seconds": 0.007418442999551189,
+      "source_anchor_pairs": 7,
+      "anchor_pairs_present": 7,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UK-14",
+      "source_url": "https://sudact.ru/regular/doc/tgg3tjG7e7ml/",
+      "group": "UK",
+      "characters": 33071,
+      "links": 38,
+      "seconds": 0.05649917000118876,
+      "source_anchor_pairs": 19,
+      "anchor_pairs_present": 19,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UK-15",
+      "source_url": "https://sudact.ru/regular/doc/shwx3q5VWgc/",
+      "group": "UK",
+      "characters": 38898,
+      "links": 103,
+      "seconds": 0.08758751900131756,
+      "source_anchor_pairs": 33,
+      "anchor_pairs_present": 33,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UK-16",
+      "source_url": "https://sudact.ru/regular/doc/neH63mprzJn/",
+      "group": "UK",
+      "characters": 102354,
+      "links": 106,
+      "seconds": 0.25383022599999094,
+      "source_anchor_pairs": 18,
+      "anchor_pairs_present": 18,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UK-17",
+      "source_url": "https://sudact.ru/regular/doc/7YIvjvg0QGoW/",
+      "group": "UK",
+      "characters": 23912,
+      "links": 70,
+      "seconds": 0.05298065600072732,
+      "source_anchor_pairs": 30,
+      "anchor_pairs_present": 30,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UK-18",
+      "source_url": "https://sudact.ru/regular/doc/BtgGB32d3Od8/",
+      "group": "UK",
+      "characters": 40555,
+      "links": 89,
+      "seconds": 0.06897799900070822,
+      "source_anchor_pairs": 28,
+      "anchor_pairs_present": 27,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "19.3"
+        ]
+      ]
+    },
+    {
+      "id": "UK-19",
+      "source_url": "https://sudact.ru/regular/doc/PWULuniun1rm/",
+      "group": "UK",
+      "characters": 13521,
+      "links": 37,
+      "seconds": 0.021035421999840764,
+      "source_anchor_pairs": 15,
+      "anchor_pairs_present": 15,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UK-20",
+      "source_url": "https://sudact.ru/regular/doc/NCPkhNqMl3ou/",
+      "group": "UK",
+      "characters": 8050,
+      "links": 21,
+      "seconds": 0.010794749001433956,
+      "source_anchor_pairs": 11,
+      "anchor_pairs_present": 11,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UPK-01",
+      "source_url": "https://sudact.ru/regular/doc/aQEESkpIrwrX/",
+      "group": "UPK",
+      "characters": 10180,
+      "links": 29,
+      "seconds": 0.012953920999279944,
+      "source_anchor_pairs": 13,
+      "anchor_pairs_present": 11,
+      "missing_anchor_pairs": [
+        [
+          13,
+          "228.2"
+        ],
+        [
+          17,
+          "20.22"
+        ]
+      ]
+    },
+    {
+      "id": "UPK-02",
+      "source_url": "https://sudact.ru/regular/doc/PGytfQ658udJ/",
+      "group": "UPK",
+      "characters": 6945,
+      "links": 16,
+      "seconds": 0.008093178999843076,
+      "source_anchor_pairs": 9,
+      "anchor_pairs_present": 9,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UPK-03",
+      "source_url": "https://sudact.ru/regular/doc/gd4I8TCyxQlm/",
+      "group": "UPK",
+      "characters": 20608,
+      "links": 52,
+      "seconds": 0.03279476300122042,
+      "source_anchor_pairs": 23,
+      "anchor_pairs_present": 23,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UPK-04",
+      "source_url": "https://sudact.ru/regular/doc/trZqMd8sdBZ1/",
+      "group": "UPK",
+      "characters": 25072,
+      "links": 32,
+      "seconds": 0.035847151000780286,
+      "source_anchor_pairs": 18,
+      "anchor_pairs_present": 17,
+      "missing_anchor_pairs": [
+        [
+          13,
+          "327.2"
+        ]
+      ]
+    },
+    {
+      "id": "UPK-05",
+      "source_url": "https://sudact.ru/regular/doc/eHiZoYuSyYZN/",
+      "group": "UPK",
+      "characters": 7742,
+      "links": 18,
+      "seconds": 0.009354128000268247,
+      "source_anchor_pairs": 10,
+      "anchor_pairs_present": 10,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UPK-06",
+      "source_url": "https://sudact.ru/regular/doc/5jONJDWEljrw/",
+      "group": "UPK",
+      "characters": 15354,
+      "links": 43,
+      "seconds": 0.032755578999058343,
+      "source_anchor_pairs": 19,
+      "anchor_pairs_present": 18,
+      "missing_anchor_pairs": [
+        [
+          13,
+          "327.2"
+        ]
+      ]
+    },
+    {
+      "id": "UPK-07",
+      "source_url": "https://sudact.ru/regular/doc/FYhAwElnPxgq/",
+      "group": "UPK",
+      "characters": 33926,
+      "links": 29,
+      "seconds": 0.06912264699894877,
+      "source_anchor_pairs": 15,
+      "anchor_pairs_present": 15,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UPK-08",
+      "source_url": "https://sudact.ru/regular/doc/NRrk89Kx8amw/",
+      "group": "UPK",
+      "characters": 10883,
+      "links": 21,
+      "seconds": 0.016344757999831927,
+      "source_anchor_pairs": 11,
+      "anchor_pairs_present": 10,
+      "missing_anchor_pairs": [
+        [
+          13,
+          "327.2"
+        ]
+      ]
+    },
+    {
+      "id": "UPK-09",
+      "source_url": "https://sudact.ru/regular/doc/TEQk5HhdiomR/",
+      "group": "UPK",
+      "characters": 11974,
+      "links": 25,
+      "seconds": 0.016517071000635042,
+      "source_anchor_pairs": 10,
+      "anchor_pairs_present": 10,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UPK-10",
+      "source_url": "https://sudact.ru/regular/doc/ogXKpYzAu2HT/",
+      "group": "UPK",
+      "characters": 9956,
+      "links": 27,
+      "seconds": 0.014631526999437483,
+      "source_anchor_pairs": 16,
+      "anchor_pairs_present": 13,
+      "missing_anchor_pairs": [
+        [
+          13,
+          "228.1"
+        ],
+        [
+          13,
+          "228.2"
+        ],
+        [
+          17,
+          "19.3"
+        ]
+      ]
+    },
+    {
+      "id": "UPK-11",
+      "source_url": "https://sudact.ru/regular/doc/3GwUxmURrIYS/",
+      "group": "UPK",
+      "characters": 41118,
+      "links": 135,
+      "seconds": 0.10071741299907444,
+      "source_anchor_pairs": 22,
+      "anchor_pairs_present": 21,
+      "missing_anchor_pairs": [
+        [
+          13,
+          "327.2"
+        ]
+      ]
+    },
+    {
+      "id": "UPK-12",
+      "source_url": "https://sudact.ru/regular/doc/OXU2QvqLYcYp/",
+      "group": "UPK",
+      "characters": 21453,
+      "links": 100,
+      "seconds": 0.037869206000323175,
+      "source_anchor_pairs": 22,
+      "anchor_pairs_present": 21,
+      "missing_anchor_pairs": [
+        [
+          13,
+          "228.2"
+        ]
+      ]
+    },
+    {
+      "id": "UPK-13",
+      "source_url": "https://sudact.ru/regular/doc/Vr5T2PiA791C/",
+      "group": "UPK",
+      "characters": 14866,
+      "links": 29,
+      "seconds": 0.016720261999580543,
+      "source_anchor_pairs": 12,
+      "anchor_pairs_present": 12,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UPK-14",
+      "source_url": "https://sudact.ru/regular/doc/tU1gHpaA0Y1v/",
+      "group": "UPK",
+      "characters": 9053,
+      "links": 34,
+      "seconds": 0.01111134500024491,
+      "source_anchor_pairs": 16,
+      "anchor_pairs_present": 14,
+      "missing_anchor_pairs": [
+        [
+          12,
+          "15"
+        ],
+        [
+          12,
+          "389.17"
+        ]
+      ]
+    },
+    {
+      "id": "UPK-15",
+      "source_url": "https://sudact.ru/regular/doc/P2JwUIO6wjxK/",
+      "group": "UPK",
+      "characters": 20627,
+      "links": 79,
+      "seconds": 0.031635536999601754,
+      "source_anchor_pairs": 25,
+      "anchor_pairs_present": 25,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UPK-16",
+      "source_url": "https://sudact.ru/regular/doc/Dtowkr5PWU/",
+      "group": "UPK",
+      "characters": 12511,
+      "links": 32,
+      "seconds": 0.015993828999853577,
+      "source_anchor_pairs": 18,
+      "anchor_pairs_present": 17,
+      "missing_anchor_pairs": [
+        [
+          13,
+          "228.2"
+        ]
+      ]
+    },
+    {
+      "id": "UPK-17",
+      "source_url": "https://sudact.ru/regular/doc/ijFtoMFoRgop/",
+      "group": "UPK",
+      "characters": 14922,
+      "links": 27,
+      "seconds": 0.017585255998710636,
+      "source_anchor_pairs": 15,
+      "anchor_pairs_present": 15,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UPK-18",
+      "source_url": "https://sudact.ru/regular/doc/GfuzYimyjSLa/",
+      "group": "UPK",
+      "characters": 11098,
+      "links": 43,
+      "seconds": 0.013614014000268071,
+      "source_anchor_pairs": 18,
+      "anchor_pairs_present": 18,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UPK-19",
+      "source_url": "https://sudact.ru/regular/doc/yS752iBnckUR/",
+      "group": "UPK",
+      "characters": 8027,
+      "links": 16,
+      "seconds": 0.009863706000032835,
+      "source_anchor_pairs": 6,
+      "anchor_pairs_present": 6,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "UPK-20",
+      "source_url": "https://sudact.ru/regular/doc/Rjasw7KrXGHT/",
+      "group": "UPK",
+      "characters": 16193,
+      "links": 48,
+      "seconds": 0.023520720000306028,
+      "source_anchor_pairs": 22,
+      "anchor_pairs_present": 22,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "KOAP-01",
+      "source_url": "https://sudact.ru/regular/doc/AjiACGWiaBdQ/",
+      "group": "KOAP",
+      "characters": 18637,
+      "links": 48,
+      "seconds": 0.03204425300100411,
+      "source_anchor_pairs": 26,
+      "anchor_pairs_present": 25,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ]
+      ]
+    },
+    {
+      "id": "KOAP-02",
+      "source_url": "https://sudact.ru/regular/doc/yio666SF8pWw/",
+      "group": "KOAP",
+      "characters": 5056,
+      "links": 19,
+      "seconds": 0.007357230999332387,
+      "source_anchor_pairs": 7,
+      "anchor_pairs_present": 7,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "KOAP-03",
+      "source_url": "https://sudact.ru/regular/doc/3aHZ5cjbMFrJ/",
+      "group": "KOAP",
+      "characters": 27596,
+      "links": 31,
+      "seconds": 0.033237300000109826,
+      "source_anchor_pairs": 9,
+      "anchor_pairs_present": 9,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "KOAP-04",
+      "source_url": "https://sudact.ru/regular/doc/h6GbD74062Jp/",
+      "group": "KOAP",
+      "characters": 21463,
+      "links": 46,
+      "seconds": 0.03262900399931823,
+      "source_anchor_pairs": 13,
+      "anchor_pairs_present": 13,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "KOAP-05",
+      "source_url": "https://sudact.ru/regular/doc/jEDYNPG31SNd/",
+      "group": "KOAP",
+      "characters": 26524,
+      "links": 59,
+      "seconds": 0.04126931599967065,
+      "source_anchor_pairs": 14,
+      "anchor_pairs_present": 13,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "27.13.1"
+        ]
+      ]
+    },
+    {
+      "id": "KOAP-06",
+      "source_url": "https://sudact.ru/regular/doc/PBpsUXoo7y1/",
+      "group": "KOAP",
+      "characters": 9733,
+      "links": 29,
+      "seconds": 0.015427536000061082,
+      "source_anchor_pairs": 11,
+      "anchor_pairs_present": 11,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "KOAP-07",
+      "source_url": "https://sudact.ru/regular/doc/IIJyWlFCRRV4/",
+      "group": "KOAP",
+      "characters": 6996,
+      "links": 22,
+      "seconds": 0.009400382999956491,
+      "source_anchor_pairs": 11,
+      "anchor_pairs_present": 11,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "KOAP-08",
+      "source_url": "https://sudact.ru/regular/doc/V0ssI1mOcymN/",
+      "group": "KOAP",
+      "characters": 24323,
+      "links": 44,
+      "seconds": 0.040499011000065366,
+      "source_anchor_pairs": 22,
+      "anchor_pairs_present": 22,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "KOAP-09",
+      "source_url": "https://sudact.ru/regular/doc/dPvQ5ZPXjvHE/",
+      "group": "KOAP",
+      "characters": 8027,
+      "links": 25,
+      "seconds": 0.010810081999807153,
+      "source_anchor_pairs": 10,
+      "anchor_pairs_present": 7,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "11.5"
+        ],
+        [
+          17,
+          "11.9"
+        ],
+        [
+          17,
+          "12.8"
+        ]
+      ]
+    },
+    {
+      "id": "KOAP-10",
+      "source_url": "https://sudact.ru/regular/doc/5uGF5hXyNsZD/",
+      "group": "KOAP",
+      "characters": 11232,
+      "links": 27,
+      "seconds": 0.01380361999872548,
+      "source_anchor_pairs": 15,
+      "anchor_pairs_present": 15,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "KOAP-11",
+      "source_url": "https://sudact.ru/regular/doc/8rQd7sWEzUgw/",
+      "group": "KOAP",
+      "characters": 15759,
+      "links": 47,
+      "seconds": 0.022455330999946455,
+      "source_anchor_pairs": 18,
+      "anchor_pairs_present": 18,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "KOAP-12",
+      "source_url": "https://sudact.ru/regular/doc/256xH0GC6YWw/",
+      "group": "KOAP",
+      "characters": 9008,
+      "links": 23,
+      "seconds": 0.01893047199882858,
+      "source_anchor_pairs": 12,
+      "anchor_pairs_present": 12,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "KOAP-13",
+      "source_url": "https://sudact.ru/regular/doc/powvMwpOjZZT/",
+      "group": "KOAP",
+      "characters": 23561,
+      "links": 51,
+      "seconds": 0.041530335000061314,
+      "source_anchor_pairs": 4,
+      "anchor_pairs_present": 4,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "KOAP-14",
+      "source_url": "https://sudact.ru/regular/doc/sPvg22RMIEJX/",
+      "group": "KOAP",
+      "characters": 23229,
+      "links": 57,
+      "seconds": 0.033335887999783154,
+      "source_anchor_pairs": 7,
+      "anchor_pairs_present": 7,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "KOAP-15",
+      "source_url": "https://sudact.ru/regular/doc/181DKCQsZ4gX/",
+      "group": "KOAP",
+      "characters": 14515,
+      "links": 36,
+      "seconds": 0.018607190000693663,
+      "source_anchor_pairs": 16,
+      "anchor_pairs_present": 16,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "KOAP-16",
+      "source_url": "https://sudact.ru/regular/doc/XvadHiXuY6dg/",
+      "group": "KOAP",
+      "characters": 18389,
+      "links": 87,
+      "seconds": 0.025173519999952987,
+      "source_anchor_pairs": 34,
+      "anchor_pairs_present": 24,
+      "missing_anchor_pairs": [
+        [
+          13,
+          "111"
+        ],
+        [
+          13,
+          "117"
+        ],
+        [
+          13,
+          "150"
+        ],
+        [
+          13,
+          "205"
+        ],
+        [
+          13,
+          "205.5"
+        ],
+        [
+          13,
+          "282"
+        ],
+        [
+          13,
+          "282.3"
+        ],
+        [
+          17,
+          "11.5"
+        ],
+        [
+          17,
+          "11.9"
+        ],
+        [
+          17,
+          "12.8"
+        ]
+      ]
+    },
+    {
+      "id": "KOAP-17",
+      "source_url": "https://sudact.ru/regular/doc/N8Rt5qU4LpHR/",
+      "group": "KOAP",
+      "characters": 10692,
+      "links": 29,
+      "seconds": 0.012191451998660341,
+      "source_anchor_pairs": 8,
+      "anchor_pairs_present": 8,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "KOAP-18",
+      "source_url": "https://sudact.ru/regular/doc/miIUXzYTMexG/",
+      "group": "KOAP",
+      "characters": 23289,
+      "links": 57,
+      "seconds": 0.037554862999968464,
+      "source_anchor_pairs": 19,
+      "anchor_pairs_present": 19,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "KOAP-19",
+      "source_url": "https://sudact.ru/regular/doc/LhQiRy1UjtK/",
+      "group": "KOAP",
+      "characters": 15006,
+      "links": 41,
+      "seconds": 0.020403010001246003,
+      "source_anchor_pairs": 18,
+      "anchor_pairs_present": 18,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "KOAP-20",
+      "source_url": "https://sudact.ru/regular/doc/ZOW0RTGyG3J4/",
+      "group": "KOAP",
+      "characters": 11141,
+      "links": 32,
+      "seconds": 0.01563675100078399,
+      "source_anchor_pairs": 20,
+      "anchor_pairs_present": 20,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "NK-01",
+      "source_url": "https://sudact.ru/regular/doc/plKo3sEwwNoW/",
+      "group": "NK",
+      "characters": 17081,
+      "links": 27,
+      "seconds": 0.02109161699991091,
+      "source_anchor_pairs": 7,
+      "anchor_pairs_present": 5,
+      "missing_anchor_pairs": [
+        [
+          15,
+          "54.1"
+        ],
+        [
+          17,
+          "19.5.1"
+        ]
+      ]
+    },
+    {
+      "id": "NK-02",
+      "source_url": "https://sudact.ru/regular/doc/22Rvx2zpBwb8/",
+      "group": "NK",
+      "characters": 60816,
+      "links": 95,
+      "seconds": 0.12145972399957827,
+      "source_anchor_pairs": 16,
+      "anchor_pairs_present": 13,
+      "missing_anchor_pairs": [
+        [
+          15,
+          "54.1"
+        ],
+        [
+          15,
+          "7"
+        ],
+        [
+          17,
+          "19.5.1"
+        ]
+      ]
+    },
+    {
+      "id": "NK-03",
+      "source_url": "https://sudact.ru/arbitral/doc/biUVKW4zuVZl/",
+      "group": "NK",
+      "characters": 41924,
+      "links": 66,
+      "seconds": 0.11885097399863298,
+      "source_anchor_pairs": 23,
+      "anchor_pairs_present": 22,
+      "missing_anchor_pairs": [
+        [
+          15,
+          "122.1"
+        ]
+      ]
+    },
+    {
+      "id": "NK-04",
+      "source_url": "https://sudact.ru/arbitral/doc/zeKIV11CMAU1/",
+      "group": "NK",
+      "characters": 19365,
+      "links": 46,
+      "seconds": 0.042139657998632174,
+      "source_anchor_pairs": 22,
+      "anchor_pairs_present": 21,
+      "missing_anchor_pairs": [
+        [
+          15,
+          "122.1"
+        ]
+      ]
+    },
+    {
+      "id": "NK-05",
+      "source_url": "https://sudact.ru/regular/doc/EawPKOzYVGJO/",
+      "group": "NK",
+      "characters": 40227,
+      "links": 116,
+      "seconds": 0.09347491500011529,
+      "source_anchor_pairs": 43,
+      "anchor_pairs_present": 41,
+      "missing_anchor_pairs": [
+        [
+          15,
+          "119.1"
+        ],
+        [
+          15,
+          "122.1"
+        ]
+      ]
+    },
+    {
+      "id": "NK-06",
+      "source_url": "https://sudact.ru/arbitral/doc/rmdi1soOzN6/",
+      "group": "NK",
+      "characters": 28440,
+      "links": 53,
+      "seconds": 0.05844998300017323,
+      "source_anchor_pairs": 14,
+      "anchor_pairs_present": 13,
+      "missing_anchor_pairs": [
+        [
+          15,
+          "122.1"
+        ]
+      ]
+    },
+    {
+      "id": "NK-07",
+      "source_url": "https://sudact.ru/arbitral/doc/5sNNFsQgbNNj/",
+      "group": "NK",
+      "characters": 26659,
+      "links": 55,
+      "seconds": 0.05823269599932246,
+      "source_anchor_pairs": 29,
+      "anchor_pairs_present": 28,
+      "missing_anchor_pairs": [
+        [
+          15,
+          "122.1"
+        ]
+      ]
+    },
+    {
+      "id": "NK-08",
+      "source_url": "https://sudact.ru/arbitral/doc/bSD0bHAk0nJO/",
+      "group": "NK",
+      "characters": 112005,
+      "links": 108,
+      "seconds": 0.3799330679994455,
+      "source_anchor_pairs": 42,
+      "anchor_pairs_present": 40,
+      "missing_anchor_pairs": [
+        [
+          13,
+          "199.1"
+        ],
+        [
+          15,
+          "122.1"
+        ]
+      ]
+    },
+    {
+      "id": "NK-09",
+      "source_url": "https://sudact.ru/arbitral/doc/86Aahep3xBQ1/",
+      "group": "NK",
+      "characters": 47573,
+      "links": 56,
+      "seconds": 0.2374431349999213,
+      "source_anchor_pairs": 22,
+      "anchor_pairs_present": 21,
+      "missing_anchor_pairs": [
+        [
+          15,
+          "122.1"
+        ]
+      ]
+    },
+    {
+      "id": "NK-10",
+      "source_url": "https://sudact.ru/regular/doc/CX6j2iu3Zqot/",
+      "group": "NK",
+      "characters": 28892,
+      "links": 28,
+      "seconds": 0.03730401500070002,
+      "source_anchor_pairs": 8,
+      "anchor_pairs_present": 7,
+      "missing_anchor_pairs": [
+        [
+          15,
+          "54.1"
+        ]
+      ]
+    },
+    {
+      "id": "NK-11",
+      "source_url": "https://sudact.ru/arbitral/doc/le8gc2McCK1u/",
+      "group": "NK",
+      "characters": 50794,
+      "links": 75,
+      "seconds": 0.11361609599953226,
+      "source_anchor_pairs": 46,
+      "anchor_pairs_present": 45,
+      "missing_anchor_pairs": [
+        [
+          15,
+          "122.1"
+        ]
+      ]
+    },
+    {
+      "id": "NK-12",
+      "source_url": "https://sudact.ru/arbitral/doc/Dn0QYZPi0VNr/",
+      "group": "NK",
+      "characters": 9840,
+      "links": 24,
+      "seconds": 0.02581412000108685,
+      "source_anchor_pairs": 11,
+      "anchor_pairs_present": 10,
+      "missing_anchor_pairs": [
+        [
+          15,
+          "122.1"
+        ]
+      ]
+    },
+    {
+      "id": "NK-13",
+      "source_url": "https://sudact.ru/arbitral/doc/TpKAMeDT4XY8/",
+      "group": "NK",
+      "characters": 64752,
+      "links": 98,
+      "seconds": 0.1433630980009184,
+      "source_anchor_pairs": 41,
+      "anchor_pairs_present": 41,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "NK-14",
+      "source_url": "https://sudact.ru/regular/doc/k9XycEtfZ4JR/",
+      "group": "NK",
+      "characters": 21240,
+      "links": 65,
+      "seconds": 0.03308803999971133,
+      "source_anchor_pairs": 4,
+      "anchor_pairs_present": 2,
+      "missing_anchor_pairs": [
+        [
+          15,
+          "54.1"
+        ],
+        [
+          15,
+          "9"
+        ]
+      ]
+    },
+    {
+      "id": "NK-15",
+      "source_url": "https://sudact.ru/arbitral/doc/O4YRGOO94pb5/",
+      "group": "NK",
+      "characters": 77262,
+      "links": 130,
+      "seconds": 0.33744635800030665,
+      "source_anchor_pairs": 31,
+      "anchor_pairs_present": 30,
+      "missing_anchor_pairs": [
+        [
+          15,
+          "122.1"
+        ]
+      ]
+    },
+    {
+      "id": "NK-16",
+      "source_url": "https://sudact.ru/arbitral/doc/4UvF9DoF09xK/",
+      "group": "NK",
+      "characters": 58054,
+      "links": 81,
+      "seconds": 0.1072701329994743,
+      "source_anchor_pairs": 20,
+      "anchor_pairs_present": 19,
+      "missing_anchor_pairs": [
+        [
+          15,
+          "122.1"
+        ]
+      ]
+    },
+    {
+      "id": "NK-17",
+      "source_url": "https://sudact.ru/arbitral/doc/VWEyeBoHRurm/",
+      "group": "NK",
+      "characters": 24356,
+      "links": 40,
+      "seconds": 0.04261486399991554,
+      "source_anchor_pairs": 22,
+      "anchor_pairs_present": 21,
+      "missing_anchor_pairs": [
+        [
+          15,
+          "122.1"
+        ]
+      ]
+    },
+    {
+      "id": "NK-18",
+      "source_url": "https://sudact.ru/arbitral/doc/5DYuoo5dT2mZ/",
+      "group": "NK",
+      "characters": 72831,
+      "links": 160,
+      "seconds": 0.18410461500025121,
+      "source_anchor_pairs": 45,
+      "anchor_pairs_present": 41,
+      "missing_anchor_pairs": [
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "8"
+        ],
+        [
+          0,
+          "9"
+        ],
+        [
+          15,
+          "122.1"
+        ]
+      ]
+    },
+    {
+      "id": "NK-19",
+      "source_url": "https://sudact.ru/arbitral/doc/90AccheT74xx/",
+      "group": "NK",
+      "characters": 37398,
+      "links": 35,
+      "seconds": 0.05655560999912268,
+      "source_anchor_pairs": 14,
+      "anchor_pairs_present": 12,
+      "missing_anchor_pairs": [
+        [
+          15,
+          "122.1"
+        ],
+        [
+          15,
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "NK-20",
+      "source_url": "https://sudact.ru/arbitral/doc/EiuGr8qBw6NK/",
+      "group": "NK",
+      "characters": 28172,
+      "links": 48,
+      "seconds": 0.06664994299899263,
+      "source_anchor_pairs": 17,
+      "anchor_pairs_present": 17,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "TK-01",
+      "source_url": "https://sudact.ru/vsrf/doc/KM28dIIRQS1r/",
+      "group": "TK",
+      "characters": 41898,
+      "links": 112,
+      "seconds": 0.07884801500040339,
+      "source_anchor_pairs": 18,
+      "anchor_pairs_present": 17,
+      "missing_anchor_pairs": [
+        [
+          6,
+          "7"
+        ]
+      ]
+    },
+    {
+      "id": "TK-02",
+      "source_url": "https://sudact.ru/regular/doc/WWYqeBVjkCUC/",
+      "group": "TK",
+      "characters": 22210,
+      "links": 39,
+      "seconds": 0.04383374899953196,
+      "source_anchor_pairs": 8,
+      "anchor_pairs_present": 7,
+      "missing_anchor_pairs": [
+        [
+          10,
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "TK-03",
+      "source_url": "https://sudact.ru/regular/doc/LF6BirVZUOLp/",
+      "group": "TK",
+      "characters": 35182,
+      "links": 32,
+      "seconds": 0.05403180899884319,
+      "source_anchor_pairs": 18,
+      "anchor_pairs_present": 18,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "TK-04",
+      "source_url": "https://sudact.ru/regular/doc/wDrnqB8iPYmA/",
+      "group": "TK",
+      "characters": 19168,
+      "links": 47,
+      "seconds": 0.03622957600055088,
+      "source_anchor_pairs": 31,
+      "anchor_pairs_present": 31,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "TK-05",
+      "source_url": "https://sudact.ru/regular/doc/KmUC7j1JD8xp/",
+      "group": "TK",
+      "characters": 12464,
+      "links": 22,
+      "seconds": 0.01569208499859087,
+      "source_anchor_pairs": 13,
+      "anchor_pairs_present": 13,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "TK-06",
+      "source_url": "https://sudact.ru/regular/doc/hE6h09FCmBlT/",
+      "group": "TK",
+      "characters": 42607,
+      "links": 69,
+      "seconds": 0.0887745760010148,
+      "source_anchor_pairs": 32,
+      "anchor_pairs_present": 29,
+      "missing_anchor_pairs": [
+        [
+          6,
+          "67"
+        ],
+        [
+          6,
+          "71"
+        ],
+        [
+          17,
+          "2.5"
+        ]
+      ]
+    },
+    {
+      "id": "TK-07",
+      "source_url": "https://sudact.ru/regular/doc/tqBFKiq0sVQY/",
+      "group": "TK",
+      "characters": 37929,
+      "links": 48,
+      "seconds": 0.08462794099978055,
+      "source_anchor_pairs": 6,
+      "anchor_pairs_present": 6,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "TK-08",
+      "source_url": "https://sudact.ru/regular/doc/ag6tKgQApFLR/",
+      "group": "TK",
+      "characters": 54257,
+      "links": 77,
+      "seconds": 0.11378225100088457,
+      "source_anchor_pairs": 10,
+      "anchor_pairs_present": 9,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ]
+      ]
+    },
+    {
+      "id": "TK-09",
+      "source_url": "https://sudact.ru/regular/doc/bIOmBmKGJkWn/",
+      "group": "TK",
+      "characters": 85933,
+      "links": 87,
+      "seconds": 0.1819697700011602,
+      "source_anchor_pairs": 34,
+      "anchor_pairs_present": 34,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "TK-10",
+      "source_url": "https://sudact.ru/regular/doc/wM7JtyCTJ518/",
+      "group": "TK",
+      "characters": 39855,
+      "links": 81,
+      "seconds": 0.05622017400128243,
+      "source_anchor_pairs": 25,
+      "anchor_pairs_present": 24,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "11.17"
+        ]
+      ]
+    },
+    {
+      "id": "TK-11",
+      "source_url": "https://sudact.ru/regular/doc/4pLiNNgAWPYN/",
+      "group": "TK",
+      "characters": 19387,
+      "links": 15,
+      "seconds": 0.022873460000482737,
+      "source_anchor_pairs": 7,
+      "anchor_pairs_present": 7,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "TK-12",
+      "source_url": "https://sudact.ru/regular/doc/92VQ26aKeX5u/",
+      "group": "TK",
+      "characters": 16592,
+      "links": 25,
+      "seconds": 0.026920305001112865,
+      "source_anchor_pairs": 12,
+      "anchor_pairs_present": 12,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "TK-13",
+      "source_url": "https://sudact.ru/regular/doc/Ro1FdY2SY8NW/",
+      "group": "TK",
+      "characters": 53608,
+      "links": 188,
+      "seconds": 0.12496233899946674,
+      "source_anchor_pairs": 38,
+      "anchor_pairs_present": 38,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "TK-14",
+      "source_url": "https://sudact.ru/regular/doc/yLymyjEEVAV5/",
+      "group": "TK",
+      "characters": 10359,
+      "links": 24,
+      "seconds": 0.015155797000261373,
+      "source_anchor_pairs": 7,
+      "anchor_pairs_present": 7,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "TK-15",
+      "source_url": "https://sudact.ru/regular/doc/GIGUd6jhcBxL/",
+      "group": "TK",
+      "characters": 16977,
+      "links": 24,
+      "seconds": 0.019744047000131104,
+      "source_anchor_pairs": 13,
+      "anchor_pairs_present": 13,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "TK-16",
+      "source_url": "https://sudact.ru/regular/doc/0z22EnjSCHd1/",
+      "group": "TK",
+      "characters": 31834,
+      "links": 51,
+      "seconds": 0.062285690000862814,
+      "source_anchor_pairs": 21,
+      "anchor_pairs_present": 21,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "TK-17",
+      "source_url": "https://sudact.ru/regular/doc/e6D96yLSxSmu/",
+      "group": "TK",
+      "characters": 29209,
+      "links": 73,
+      "seconds": 0.047286599001381546,
+      "source_anchor_pairs": 30,
+      "anchor_pairs_present": 30,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "TK-18",
+      "source_url": "https://sudact.ru/regular/doc/MHCCqXZfd45C/",
+      "group": "TK",
+      "characters": 28811,
+      "links": 57,
+      "seconds": 0.04638317900025868,
+      "source_anchor_pairs": 14,
+      "anchor_pairs_present": 13,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "13.11.2"
+        ]
+      ]
+    },
+    {
+      "id": "TK-19",
+      "source_url": "https://sudact.ru/regular/doc/j21S9yYQFddK/",
+      "group": "TK",
+      "characters": 37693,
+      "links": 56,
+      "seconds": 0.059283128000970464,
+      "source_anchor_pairs": 21,
+      "anchor_pairs_present": 18,
+      "missing_anchor_pairs": [
+        [
+          6,
+          "56"
+        ],
+        [
+          6,
+          "71"
+        ],
+        [
+          17,
+          "2.5"
+        ]
+      ]
+    },
+    {
+      "id": "TK-20",
+      "source_url": "https://sudact.ru/regular/doc/f8vtyhYGjWoO/",
+      "group": "TK",
+      "characters": 29324,
+      "links": 40,
+      "seconds": 0.04051089499989757,
+      "source_anchor_pairs": 17,
+      "anchor_pairs_present": 17,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "SK-01",
+      "source_url": "https://sudact.ru/regular/doc/3yfrYFP7Nv5x/",
+      "group": "SK",
+      "characters": 9147,
+      "links": 14,
+      "seconds": 0.011311156000374467,
+      "source_anchor_pairs": 9,
+      "anchor_pairs_present": 9,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "SK-02",
+      "source_url": "https://sudact.ru/regular/doc/ow9sVBG53vQN/",
+      "group": "SK",
+      "characters": 16850,
+      "links": 21,
+      "seconds": 0.020796542001335183,
+      "source_anchor_pairs": 9,
+      "anchor_pairs_present": 9,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "SK-03",
+      "source_url": "https://sudact.ru/regular/doc/L4kSptDgbFU4/",
+      "group": "SK",
+      "characters": 22679,
+      "links": 64,
+      "seconds": 0.035223761999077396,
+      "source_anchor_pairs": 18,
+      "anchor_pairs_present": 17,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ]
+      ]
+    },
+    {
+      "id": "SK-04",
+      "source_url": "https://sudact.ru/regular/doc/Pf6LYpxM9L1j/",
+      "group": "SK",
+      "characters": 15214,
+      "links": 37,
+      "seconds": 0.020374857000206248,
+      "source_anchor_pairs": 18,
+      "anchor_pairs_present": 18,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "SK-05",
+      "source_url": "https://sudact.ru/regular/doc/3EZvPWRCbXJJ/",
+      "group": "SK",
+      "characters": 42399,
+      "links": 65,
+      "seconds": 0.07414501200037193,
+      "source_anchor_pairs": 9,
+      "anchor_pairs_present": 5,
+      "missing_anchor_pairs": [
+        [
+          0,
+          "102"
+        ],
+        [
+          0,
+          "14"
+        ],
+        [
+          0,
+          "2"
+        ],
+        [
+          0,
+          "47"
+        ]
+      ]
+    },
+    {
+      "id": "SK-06",
+      "source_url": "https://sudact.ru/regular/doc/DrEYwL6kHHgT/",
+      "group": "SK",
+      "characters": 15978,
+      "links": 43,
+      "seconds": 0.035250761999122915,
+      "source_anchor_pairs": 27,
+      "anchor_pairs_present": 27,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "SK-07",
+      "source_url": "https://sudact.ru/regular/doc/7QBx4iEj9NQn/",
+      "group": "SK",
+      "characters": 21835,
+      "links": 45,
+      "seconds": 0.035661049998452654,
+      "source_anchor_pairs": 5,
+      "anchor_pairs_present": 3,
+      "missing_anchor_pairs": [
+        [
+          0,
+          "21"
+        ],
+        [
+          0,
+          "4"
+        ]
+      ]
+    },
+    {
+      "id": "SK-08",
+      "source_url": "https://sudact.ru/regular/doc/EwWogxqviKYb/",
+      "group": "SK",
+      "characters": 22702,
+      "links": 36,
+      "seconds": 0.036613845000829315,
+      "source_anchor_pairs": 19,
+      "anchor_pairs_present": 18,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "20.20"
+        ]
+      ]
+    },
+    {
+      "id": "SK-09",
+      "source_url": "https://sudact.ru/regular/doc/h2PxcTuN21WP/",
+      "group": "SK",
+      "characters": 7039,
+      "links": 34,
+      "seconds": 0.010995680999258184,
+      "source_anchor_pairs": 10,
+      "anchor_pairs_present": 10,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "SK-10",
+      "source_url": "https://sudact.ru/regular/doc/516t9Znjr2Lx/",
+      "group": "SK",
+      "characters": 25049,
+      "links": 32,
+      "seconds": 0.038742199998523574,
+      "source_anchor_pairs": 6,
+      "anchor_pairs_present": 6,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "SK-11",
+      "source_url": "https://sudact.ru/regular/doc/6QIv7sS8U4ox/",
+      "group": "SK",
+      "characters": 11579,
+      "links": 23,
+      "seconds": 0.016084015000160434,
+      "source_anchor_pairs": 12,
+      "anchor_pairs_present": 11,
+      "missing_anchor_pairs": [
+        [
+          0,
+          "112"
+        ]
+      ]
+    },
+    {
+      "id": "SK-12",
+      "source_url": "https://sudact.ru/regular/doc/zxNfCm1NyvgQ/",
+      "group": "SK",
+      "characters": 5483,
+      "links": 10,
+      "seconds": 0.008504118999553612,
+      "source_anchor_pairs": 4,
+      "anchor_pairs_present": 4,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "SK-13",
+      "source_url": "https://sudact.ru/regular/doc/jMLEefaQ5arj/",
+      "group": "SK",
+      "characters": 51564,
+      "links": 64,
+      "seconds": 0.11268106200077455,
+      "source_anchor_pairs": 8,
+      "anchor_pairs_present": 8,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "SK-14",
+      "source_url": "https://sudact.ru/regular/doc/YhDWyV9ByT1C/",
+      "group": "SK",
+      "characters": 22248,
+      "links": 40,
+      "seconds": 0.029375514001003467,
+      "source_anchor_pairs": 2,
+      "anchor_pairs_present": 2,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "SK-15",
+      "source_url": "https://sudact.ru/regular/doc/4XNz00b4mMrR/",
+      "group": "SK",
+      "characters": 27832,
+      "links": 64,
+      "seconds": 0.053287528000510065,
+      "source_anchor_pairs": 7,
+      "anchor_pairs_present": 7,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "SK-16",
+      "source_url": "https://sudact.ru/regular/doc/7o7kVD8dGkNO/",
+      "group": "SK",
+      "characters": 40179,
+      "links": 160,
+      "seconds": 0.2448901059997297,
+      "source_anchor_pairs": 42,
+      "anchor_pairs_present": 34,
+      "missing_anchor_pairs": [
+        [
+          12,
+          "389.13"
+        ],
+        [
+          12,
+          "389.17"
+        ],
+        [
+          12,
+          "389.20"
+        ],
+        [
+          12,
+          "389.22"
+        ],
+        [
+          12,
+          "389.28"
+        ],
+        [
+          12,
+          "389.33"
+        ],
+        [
+          13,
+          "158.1"
+        ],
+        [
+          13,
+          "228.2"
+        ]
+      ]
+    },
+    {
+      "id": "SK-17",
+      "source_url": "https://sudact.ru/regular/doc/Goahl7EI6pUa/",
+      "group": "SK",
+      "characters": 11875,
+      "links": 32,
+      "seconds": 0.026589616998535348,
+      "source_anchor_pairs": 17,
+      "anchor_pairs_present": 16,
+      "missing_anchor_pairs": [
+        [
+          15,
+          "50"
+        ]
+      ]
+    },
+    {
+      "id": "SK-18",
+      "source_url": "https://sudact.ru/regular/doc/FcxaRXE799rK/",
+      "group": "SK",
+      "characters": 16588,
+      "links": 36,
+      "seconds": 0.023976280999704613,
+      "source_anchor_pairs": 17,
+      "anchor_pairs_present": 16,
+      "missing_anchor_pairs": [
+        [
+          8,
+          "38"
+        ]
+      ]
+    },
+    {
+      "id": "SK-19",
+      "source_url": "https://sudact.ru/regular/doc/KaVyPBLPvnZN/",
+      "group": "SK",
+      "characters": 8649,
+      "links": 28,
+      "seconds": 0.012352023999483208,
+      "source_anchor_pairs": 16,
+      "anchor_pairs_present": 16,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "SK-20",
+      "source_url": "https://sudact.ru/regular/doc/AqDRucntoFVl/",
+      "group": "SK",
+      "characters": 8677,
+      "links": 18,
+      "seconds": 0.012372754999887547,
+      "source_anchor_pairs": 11,
+      "anchor_pairs_present": 11,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "ZHK-01",
+      "source_url": "https://sudact.ru/regular/doc/VRziqLjvwXbc/",
+      "group": "ZHK",
+      "characters": 27118,
+      "links": 38,
+      "seconds": 0.045332547000725754,
+      "source_anchor_pairs": 15,
+      "anchor_pairs_present": 15,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "ZHK-02",
+      "source_url": "https://sudact.ru/regular/doc/sCQKXg6PYToW/",
+      "group": "ZHK",
+      "characters": 20103,
+      "links": 55,
+      "seconds": 0.037356963999627624,
+      "source_anchor_pairs": 24,
+      "anchor_pairs_present": 24,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "ZHK-03",
+      "source_url": "https://sudact.ru/regular/doc/vQxxqXHZE2lc/",
+      "group": "ZHK",
+      "characters": 13456,
+      "links": 38,
+      "seconds": 0.020489829999860376,
+      "source_anchor_pairs": 22,
+      "anchor_pairs_present": 21,
+      "missing_anchor_pairs": [
+        [
+          15,
+          "339"
+        ]
+      ]
+    },
+    {
+      "id": "ZHK-04",
+      "source_url": "https://sudact.ru/regular/doc/fd0kdocAPwgP/",
+      "group": "ZHK",
+      "characters": 17550,
+      "links": 31,
+      "seconds": 0.02125374000024749,
+      "source_anchor_pairs": 16,
+      "anchor_pairs_present": 15,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "3.10"
+        ]
+      ]
+    },
+    {
+      "id": "ZHK-05",
+      "source_url": "https://sudact.ru/regular/doc/4FCnHfXyr7ox/",
+      "group": "ZHK",
+      "characters": 14008,
+      "links": 36,
+      "seconds": 0.022290011000222876,
+      "source_anchor_pairs": 22,
+      "anchor_pairs_present": 22,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "ZHK-06",
+      "source_url": "https://sudact.ru/regular/doc/xrPWnMD0EhQN/",
+      "group": "ZHK",
+      "characters": 13397,
+      "links": 30,
+      "seconds": 0.017479064999861293,
+      "source_anchor_pairs": 16,
+      "anchor_pairs_present": 15,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ]
+      ]
+    },
+    {
+      "id": "ZHK-07",
+      "source_url": "https://sudact.ru/arbitral/doc/f9U1HboWtyx4/",
+      "group": "ZHK",
+      "characters": 15891,
+      "links": 39,
+      "seconds": 0.02972639099971275,
+      "source_anchor_pairs": 18,
+      "anchor_pairs_present": 18,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "ZHK-08",
+      "source_url": "https://sudact.ru/regular/doc/tZMg1JGJIG1v/",
+      "group": "ZHK",
+      "characters": 49162,
+      "links": 74,
+      "seconds": 0.08701465500053018,
+      "source_anchor_pairs": 34,
+      "anchor_pairs_present": 34,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "ZHK-09",
+      "source_url": "https://sudact.ru/regular/doc/HStmeo1ga31s/",
+      "group": "ZHK",
+      "characters": 30853,
+      "links": 55,
+      "seconds": 0.05297600799895008,
+      "source_anchor_pairs": 10,
+      "anchor_pairs_present": 9,
+      "missing_anchor_pairs": [
+        [
+          17,
+          "12.37"
+        ]
+      ]
+    },
+    {
+      "id": "ZHK-10",
+      "source_url": "https://sudact.ru/regular/doc/BenqZ2rDAugk/",
+      "group": "ZHK",
+      "characters": 14376,
+      "links": 39,
+      "seconds": 0.028794347001166898,
+      "source_anchor_pairs": 23,
+      "anchor_pairs_present": 23,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "ZHK-11",
+      "source_url": "https://sudact.ru/regular/doc/448NyyHS95Hx/",
+      "group": "ZHK",
+      "characters": 21659,
+      "links": 48,
+      "seconds": 0.041681347000121605,
+      "source_anchor_pairs": 16,
+      "anchor_pairs_present": 16,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "ZHK-12",
+      "source_url": "https://sudact.ru/regular/doc/1P6R85oX1FYc/",
+      "group": "ZHK",
+      "characters": 16419,
+      "links": 31,
+      "seconds": 0.035036459999901126,
+      "source_anchor_pairs": 13,
+      "anchor_pairs_present": 13,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "ZHK-13",
+      "source_url": "https://sudact.ru/regular/doc/cbXQkYjwXo5W/",
+      "group": "ZHK",
+      "characters": 13156,
+      "links": 23,
+      "seconds": 0.026601184999890393,
+      "source_anchor_pairs": 16,
+      "anchor_pairs_present": 16,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "ZHK-14",
+      "source_url": "https://sudact.ru/regular/doc/GLexUfiq8mLK/",
+      "group": "ZHK",
+      "characters": 15622,
+      "links": 17,
+      "seconds": 0.03217101399968669,
+      "source_anchor_pairs": 9,
+      "anchor_pairs_present": 9,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "ZHK-15",
+      "source_url": "https://sudact.ru/regular/doc/yzfv6Y0SBhHw/",
+      "group": "ZHK",
+      "characters": 16216,
+      "links": 34,
+      "seconds": 0.023165820999565767,
+      "source_anchor_pairs": 16,
+      "anchor_pairs_present": 16,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "ZHK-16",
+      "source_url": "https://sudact.ru/regular/doc/8lhDiFqlqu6x/",
+      "group": "ZHK",
+      "characters": 6828,
+      "links": 17,
+      "seconds": 0.010209926998868468,
+      "source_anchor_pairs": 12,
+      "anchor_pairs_present": 12,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "ZHK-17",
+      "source_url": "https://sudact.ru/arbitral/doc/kUv42RC9vuWv/",
+      "group": "ZHK",
+      "characters": 30133,
+      "links": 116,
+      "seconds": 0.08759274600015488,
+      "source_anchor_pairs": 42,
+      "anchor_pairs_present": 42,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "ZHK-18",
+      "source_url": "https://sudact.ru/regular/doc/YhcNivgfwxYX/",
+      "group": "ZHK",
+      "characters": 18434,
+      "links": 37,
+      "seconds": 0.0286572109998815,
+      "source_anchor_pairs": 16,
+      "anchor_pairs_present": 16,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "ZHK-19",
+      "source_url": "https://sudact.ru/regular/doc/o7XX2bFrO0lK/",
+      "group": "ZHK",
+      "characters": 13118,
+      "links": 40,
+      "seconds": 0.02096732000063639,
+      "source_anchor_pairs": 17,
+      "anchor_pairs_present": 17,
+      "missing_anchor_pairs": []
+    },
+    {
+      "id": "ZHK-20",
+      "source_url": "https://sudact.ru/regular/doc/p1vWNEwpVjoh/",
+      "group": "ZHK",
+      "characters": 12081,
+      "links": 45,
+      "seconds": 0.018810140998539282,
+      "source_anchor_pairs": 18,
+      "anchor_pairs_present": 18,
+      "missing_anchor_pairs": []
+    }
+  ],
+  "audit_failures": [
+    {
+      "expected": [
+        {
+          "article": "81",
+          "law_id": 8,
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "article": "83",
+          "law_id": 8,
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "article": null,
+          "law_id": null,
+          "point_article": "18",
+          "subpoint_article": null
+        }
+      ],
+      "group": "SK",
+      "id": "SK-03",
+      "scope": "reviewed_source_excerpt",
+      "source_end": 11852,
+      "source_start": 11387,
+      "source_url": "https://sudact.ru/regular/doc/L4kSptDgbFU4/",
+      "text": "Требование о взыскании алиментов на несовершеннолетнего ребенка подлежит удовлетворению судом независимо от трудоспособности родителей, а также нуждаемости ребенка в алиментах. Алименты на несовершеннолетних детей взыскиваются в долевом отношении к заработку и (или) иному доходу родителей (статья 81 СК РФ) либо могут быть взысканы в твердой денежной сумме или одновременно в долях и в твердой денежной сумме в случаях, предусмотренных статьей 83 СК РФ (пункт 18).",
+      "actual": [
+        {
+          "law_id": 8,
+          "article": "81",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 8,
+          "article": "83",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 8,
+          "article": null,
+          "point_article": "18",
+          "subpoint_article": null
+        }
+      ],
+      "passed": false,
+      "tp": 2,
+      "fp": 1,
+      "fn": 1
+    }
+  ]
+}
