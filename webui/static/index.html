@@ -41,11 +41,11 @@
         <section class="panel result-panel" aria-labelledby="result-heading">
           <div class="panel-heading"><div class="heading-label"><span class="step">02</span><h2 id="result-heading">Найденные ссылки</h2><span class="count-badge" id="result-count">0</span></div><span class="result-state" id="result-state">Ожидание</span></div>
           <div class="result-toolbar"><div class="segmented" role="tablist" aria-label="Формат результата"><button class="active" id="view-table" role="tab" aria-selected="true" data-view="table">Таблица</button><button id="view-json" role="tab" aria-selected="false" tabindex="-1" data-view="json">JSON</button></div><div class="toolbar-actions"><button class="icon-button" id="copy-button" aria-label="Скопировать JSON" title="Скопировать JSON" disabled><svg class="icon"><use href="/ui/icons.svg#copy"/></svg></button><button class="icon-button" id="download-button" aria-label="Скачать JSON" title="Скачать JSON" disabled><svg class="icon"><use href="/ui/icons.svg#download"/></svg></button></div></div>
-          <div id="result-content" class="result-content" aria-live="polite"><div class="empty-state"><span class="empty-icon">§</span><h3>Ссылки пока не найдены</h3><p>Проверьте текст, чтобы увидеть его структуру.</p></div></div>
+          <div id="result-content" class="result-content" aria-live="polite"><div class="empty-state"><span class="empty-icon">§</span><h3>Здесь появятся найденные ссылки</h3><p>Вставьте текст и нажмите «Проверить текст».</p></div></div>
           <div class="result-footer"><span id="result-summary">Результат появится после проверки</span><span id="result-time"></span></div>
         </section>
       </div>
-      <div class="workspace-note"><span class="note-mark">i</span><p>Пустое поле означает, что часть ссылки не указана. Если закон не определён однозначно, мы сохраним найденные номера.</p></div>
+      <div class="workspace-note"><span class="note-mark">i</span><p>Поле пустое, если эта часть ссылки не указана в тексте. Если закон определить не удалось, найденные номера всё равно показываются.</p></div>
     </section>
 
     <section id="panel-tests" role="tabpanel" aria-labelledby="tab-tests" hidden>

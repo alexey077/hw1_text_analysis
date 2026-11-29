@@ -310,7 +310,7 @@ def parse_norms(norms: list[Norm], text: str = "") -> list[dict[str, str | None]
 
 
 class LawLinkExtractor:
-    """Словарный индекс, который создаётся при запуске сервиса."""
+    """Справочник для поиска законов. Создаётся один раз при запуске."""
 
     def __init__(self, aliases: dict[str, list[str]]):
         self.aliases = aliases
@@ -492,7 +492,7 @@ class LawLinkExtractor:
             constraints.extend(set(law.candidates) for law in relevant)
             candidates = set.intersection(*constraints)
             mentions.append(LawMention(start, end, frozenset(candidates)))
-        # При пересечении выбираем полное название с реквизитами.
+        # Если найдено несколько названий на одном месте, выбираем самое полное.
         mentions.sort(key=lambda law: (law.start, -law.end, len(law.candidates)))
         result = []
         for law in mentions:
@@ -512,7 +512,7 @@ class LawLinkExtractor:
                                and is_connector(text[law.end:definition.start()])), None)
             name = tuple(normalize_word(m[0]) for m in WORD.finditer(definition["alias"]))
             if name:
-                # Новое определение заменяет старое, даже если документ неизвестен.
+                # При повторном «далее — Закон» используем последнее название.
                 bindings.setdefault(name, []).append((definition.end(), antecedent.candidates if antecedent else frozenset()))
         # Само объявление сокращения не создаёт отдельную ссылку.
         result = [law for law in laws if not any(d.start() <= law.start < d.end() for d in definitions)]

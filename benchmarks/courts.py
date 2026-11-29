@@ -1,4 +1,4 @@
-"""Прогон полных решений и проверка размеченных фрагментов."""
+"""Проверка скорости на полных решениях и точности на фрагментах."""
 from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
@@ -24,7 +24,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--url')
-    p.add_argument('--allow-mismatches', action='store_true', help='Сохранить отчёт при различиях; проверки данных и времени остаются обязательными')
+    p.add_argument('--allow-mismatches', action='store_true', help='Завершить команду успешно, даже если ответы не совпали с разметкой.')
     args = p.parse_args()
     docs, audit = corpus(), cases()
     assert len(docs) == len(audit) == 200

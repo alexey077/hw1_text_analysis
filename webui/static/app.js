@@ -103,7 +103,7 @@ function emptyResult(title, description, mark = "§") {
 }
 function renderResults() {
   const container = $("result-content"); container.replaceChildren();
-  if (!state.analysis) { container.append(emptyResult("Ссылки пока не найдены", "Проверьте текст, чтобы увидеть его структуру.")); return; }
+  if (!state.analysis) { container.append(emptyResult("Здесь появятся найденные ссылки", "Вставьте текст и нажмите «Проверить текст».")); return; }
   const links = state.analysis.data.links;
   if (state.view === "json") { const pre = el("pre", "json-output", JSON.stringify(state.analysis.data, null, 2)); pre.tabIndex = 0; container.append(pre); return; }
   if (!links.length) { container.append(emptyResult("Ссылки не найдены", "В этом тексте нет распознанных юридических ссылок.", "✓")); return; }
@@ -235,7 +235,7 @@ async function runSuite(suite) {
     const name = state.meta.suites.find((item) => item.id === suite)?.name || "Проверка";
     $("test-result-title").textContent = name.toUpperCase();
     $("test-score").textContent = `${number(report.passed)} / ${number(report.total)}`;
-    $("test-score-caption").textContent = "ответов совпали";
+    $("test-score-caption").textContent = "совпадений";
     $("test-exact").textContent = `${number(report.passed / report.total * 100)} %`;
     $("test-f1").textContent = report.f1 === null ? "—" : report.f1.toLocaleString("ru-RU", { minimumFractionDigits: 3, maximumFractionDigits: 4 });
     $("test-time").textContent = time(report.duration_ms);
