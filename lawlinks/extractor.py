@@ -7,6 +7,7 @@ reference, including deliberately invented article and paragraph numbers.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from bisect import bisect_left, bisect_right
 from functools import lru_cache
 from itertools import product
 import json
@@ -43,9 +44,14 @@ def normalize_text(text: str) -> str:
     # NFKC otherwise turns the number sign into Latin 'No'.
     text = "№".join(unicodedata.normalize("NFKC", part) for part in text.split("№"))
     text = text.lower().translate(TRANSLATE)
+    text = re.sub(r"(?<=\d)\^(?=\d)", ".", text)
     # Dotted abbreviations: Н.К. РФ -> нк рф; avoid changing ст./п.
     text = re.sub(r"(?<!\w)(?:[а-яa-z]\.){2,}", lambda m: m[0].replace(".", ""), text)
     text = re.sub(r"(?<!\w)(?:no|n[°º]?|номер)\s*(?=\d)", "№", text)
+    # Repair OCR lookalikes only in actual structural words; identifiers such
+    # as a/b/c retain their original alphabet.
+    text = re.sub(r"[а-яa-z]+", lambda m: (m[0].translate(HOMOGLYPHS)
+                  if LABEL.fullmatch(m[0].translate(HOMOGLYPHS)) else m[0]), text)
     return text
 
 
@@ -84,16 +90,17 @@ LABEL = re.compile(
     r"стать(?:ями|ей|ям|ях|я|и|ю|е)|ст\.?\s*ст\.?|ст\.?"
     r")(?![а-яa-z_])", re.I,
 )
-ATOM = re.compile(r"[\"'«„“(]*\s*(?P<value>\d+(?:\s*\.\s*\d+)*|[а-яa-z](?!\w))\s*[\"'»“”)]*")
+ATOM = re.compile(r"[\"'«„“(]*\s*(?P<value>\d+(?:\s*\.\s*\d+)*(?:[а-яa-z](?!\w)(?!\.\s*\d))?|[а-яa-z](?!\w))\s*[\"'»“”)]*")
 LIST_SEPARATOR = re.compile(r"\s*(?:,\s*(?:(?:и|или|а\s+также)\s+)?|(?:и|или|а\s+также)\s+)")
-RANGE_SEPARATOR = re.compile(r"\s*-\s*")
+RANGE_SEPARATOR = re.compile(r"\s*(?:-|\bпо\b|\bдо\b)\s*")
 CONNECTOR_WORDS = {
     "и", "или", "а", "также", "в", "во", "на", "по", "с", "со", "к", "ко", "из",
     "закон", "федеральн", "российск", "федерация", "россия", "рф",
 }
 MAX_RANGE_EXPANSION = 1000
+MAX_REFERENCE_EXPANSION = 10_000
 DOCUMENT = re.compile(
-    r"(?<!\w)(?:федеральн[а-я]*\s+(?:конституционн[а-я]*\s+)?закон[а-я]*|"
+    r"(?<![\w-])(?:федеральн[а-я]*\s+(?:конституционн[а-я]*\s+)?закон[а-я]*|"
     r"закон[а-я]*|фкз|фз|указ(?:а|у|ом|е)?|распоряжени[а-я]*|"
     r"постановлени[а-я]*|приказ(?:а|у|ом|е)?)(?!\w)"
 )
@@ -106,10 +113,18 @@ MONTHS = {name: i for i, name in enumerate(
 VERBAL_DATE = re.compile(r"\b(\d{1,2})\s+(" + "|".join(MONTHS) + r")\s+(\d{4})\b")
 COORDINATION = re.compile(r"\s*(?:,\s*(?:(?:и|или|а\s+также)\s*)?|(?:и|или|а\s+также)\s+)\Z")
 COORDINATION_START = re.compile(r"\s*(?:,\s*(?:(?:и|или|а\s+также)\s+)?|(?:и|или|а\s+также)\s+)")
-DEFINITION = re.compile(r'\(\s*далее(?:\s+по\s+тексту)?\s*[-:]\s*[«"]?(?P<alias>[^)»"]{1,60})[»"]?\s*\)')
+DEFINITION = re.compile(r'\(\s*далее(?:\s+(?:по\s+тексту|именуем[а-я]+))?(?:\s*[-:]\s*|\s+)[«"]?(?P<alias>[^)»"]{1,60})[»"]?\s*\)')
 BACK_REFERENCE = re.compile(
-    r"\s*(?:той\s+же|того\s+же|этой|этого|данной|данного|указанной|указанного|настоящей|настоящего)"
-    r"\s+(?P<target>стать[еяию]|кодекс[ауе]?|закон[ауе]?)\b")
+    r"\s*(?:той\s+же|того\s+же|этой|этого|данной|данного|указанной|указанного|настоящей|настоящего|"
+    r"упомянутой|упомянутого|названной|названного|вышеуказанной|вышеуказанного)"
+    r"\s+(?P<target>стать[еяию]|кодекс[ауе]?|закон[ауе]?|пункт[ауе]?|част[ьи])\b")
+EDITION = re.compile(r"(?:\(\s*)?(?:в\s+)?(?:ред\.|редакци[а-я]*|с\s+изм(?:\.|енени[а-я]*))")
+FULL_MARKERS = {
+    "ст.": "статья статьи статью статье статей статьям статьями статьях статьей".split(),
+    "п.": "пункт пункта пункту пунктом пункте пункты пунктов пунктам пунктами пунктах".split(),
+    "пп.": "подпункт подпункта подпункту подпунктом подпункте подпункты подпунктов подпунктам подпунктами подпунктах".split(),
+    "ч.": "часть части частью частей частям частями частях".split(),
+}
 
 
 def document_kind(label: str) -> str:
@@ -174,13 +189,19 @@ def expand_range(left: str, right: str) -> list[str]:
         first, last = int(a[-1]), int(b[-1])
         if 0 <= last - first < MAX_RANGE_EXPANSION:
             prefix = ".".join(a[:-1])
-            return [(prefix + "." if prefix else "") + str(n) for n in range(first, last + 1)]
+            width = len(a[-1]) if len(a[-1]) == len(b[-1]) and a[-1].startswith("0") else 0
+            return [(prefix + "." if prefix else "") + str(n).zfill(width) for n in range(first, last + 1)]
+    for alphabet in ("абвгдежзийклмнопрстуфхцчшщъыьэюя", "abcdefghijklmnopqrstuvwxyz"):
+        if len(left) == len(right) == 1 and left in alphabet and right in alphabet:
+            first, last = alphabet.index(left), alphabet.index(right)
+            if first <= last:
+                return list(alphabet[first:last + 1])
     # The statement does not specify how to expand e.g. 43.2-6.
     return [f"{left}-{right}"]
 
 
 def read_values(text: str, position: int) -> tuple[tuple[str, ...], int] | None:
-    position = re.match(r"\s*[:№]?\s*", text[position:]).end() + position
+    position = re.match(r"\s*[.:№]?\s*(?:(?:с|со|от)\s+(?=[\"«'\s]*\d))?", text[position:]).end() + position
     if LABEL.match(text, position):
         return None
     first = ATOM.match(text, position)
@@ -208,6 +229,14 @@ def read_values(text: str, position: int) -> tuple[tuple[str, ...], int] | None:
                 and not text[current.start():current.start("value")].strip().startswith(('"', "'", "«", "„", "“"))):
             current = None
     return tuple(dict.fromkeys(values)), end
+
+
+@lru_cache(maxsize=4096)
+def repair_marker(word: str) -> str | None:
+    if not 5 <= len(word) <= 12 or word[0] not in "псч" or word in {"часто", "стать"}:
+        return None
+    matches = {label for label, variants in FULL_MARKERS.items() if any(one_typo(word, v) for v in variants)}
+    return next(iter(matches)) if len(matches) == 1 else None
 
 
 def is_connector(text: str) -> bool:
@@ -254,7 +283,21 @@ def parse_norms(norms: list[Norm], text: str = "") -> list[dict[str, str | None]
             scopes[j + 1 if postfix else j].extend(middle)
     result = []
     for j, index in enumerate(roots):
-        for value, child in product(norms[index].values, parse_norms(sorted(scopes[j], key=lambda n: n.start), text)):
+        children = parse_norms(sorted(scopes[j], key=lambda n: n.start), text)
+        if len(norms[index].values) * len(children) > MAX_REFERENCE_EXPANSION:
+            # Three individually short ranges can still produce a billion
+            # objects. Preserve their identifiers compactly instead of
+            # truncating the response or exhausting memory.
+            compact = []
+            for norm in norms:
+                values = norm.values
+                if len(values) > 1:
+                    value = (f"{values[0]}-{values[-1]}" if expand_range(values[0], values[-1]) == list(values)
+                             else ",".join(values))
+                    values = (value,)
+                compact.append(Norm(norm.start, norm.end, norm.level, values))
+            return parse_norms(compact, text)
+        for value, child in product(norms[index].values, children):
             result.append({**child, FIELDS[level]: value})
     return result
 
@@ -373,21 +416,33 @@ class LawLinkExtractor:
     def _laws(self, text: str) -> list[LawMention]:
         aliases = self._alias_mentions(text)
         mentions = list(aliases)
-        for document in DOCUMENT.finditer(text):
+        number_spans = [match.span() for match in DOC_NUMBER.finditer(text)]
+        documents = [match for match in DOCUMENT.finditer(text)
+                     if not any(left <= match.start() < right for left, right in number_spans)]
+        for document_index, document in enumerate(documents):
             start = document.start()
             if any(law.start < start < law.end for law in aliases):
                 continue
             # A document header precedes a quoted title or a following citation.
-            window = text[document.end():document.end() + 180]
-            boundary = re.search('[«"„“;!?\n]', window)
+            window = text[document.end():document.end() + 240]
+            boundary = re.search('[«"„“;!?]|\n[ \t]*\n', window)
             marker = LABEL.search(window)
+            edition = EDITION.search(window)
+            next_document = documents[document_index + 1] if document_index + 1 < len(documents) else None
+            next_alias = next((law.start - document.end() for law in aliases
+                               if document.end() <= law.start < document.end() + len(window)
+                               and not any(left <= law.start < right for left, right in number_spans)), None)
             limit = min([len(window)] + ([boundary.start()] if boundary else [])
-                        + ([marker.start()] if marker else []))
+                        + ([marker.start()] if marker else []) + ([edition.start()] if edition else [])
+                        + ([next_document.start() - document.end()] if next_document else [])
+                        + ([next_alias] if next_alias is not None else []))
             header_end = document.end() + limit
             header = text[document.end():header_end]
             number, date = DOC_NUMBER.search(header), find_document_date(header)
+            quoted_title = boundary is not None and boundary.start() == limit and window[limit] in '«"„“'
             relevant = [law for law in aliases if law.start == start or
-                        (document.end() <= law.start <= header_end + 2
+                        (number and document.end() + number.start() <= law.start < document.end() + number.end()) or
+                        (quoted_title and header_end <= law.start <= header_end + 2
                          and not text[header_end:law.start].strip(' \t«"„“'))]
             if not number and not date and not relevant:
                 continue
@@ -429,25 +484,35 @@ class LawLinkExtractor:
             antecedent = next((law for law in reversed(laws) if law.end <= definition.start()
                                and is_connector(text[law.end:definition.start()])), None)
             name = tuple(normalize_word(m[0]) for m in WORD.finditer(definition["alias"]))
-            if antecedent and name:
-                bindings.setdefault(name, []).append((definition.end(), antecedent.candidates))
+            if name:
+                # A new declaration also shadows an older binding when its
+                # document is unknown. Never reuse the old document silently.
+                bindings.setdefault(name, []).append((definition.end(), antecedent.candidates if antecedent else frozenset()))
         # Mentioning an abbreviation in its definition does not create a
         # second reference to the same document.
         result = [law for law in laws if not any(d.start() <= law.start < d.end() for d in definitions)]
         tokens = list(WORD.finditer(text))
         normalized = [normalize_word(m[0]) for m in tokens]
+        local = []
         for i, token in enumerate(tokens):
             if any(d.start() <= token.start() < d.end() for d in definitions):
                 continue
-            if any(law.start <= token.start() < law.end for law in result):
+            if local and token.start() < local[-1].end:
                 continue
-            for name, versions in bindings.items():
+            for name, versions in sorted(bindings.items(), key=lambda item: -len(item[0])):
                 if tuple(normalized[i:i + len(name)]) != name:
                     continue
                 active = [binding for binding in versions if binding[0] <= token.start()]
                 if active:
                     end = tokens[i + len(name) - 1].end()
-                    result.append(LawMention(token.start(), end, active[-1][1]))
+                    # An explicit short name overrides that same acronym,
+                    # but cannot replace a longer canonical document title.
+                    if any(law.start < end and token.start() < law.end
+                           and not (token.start() <= law.start and law.end <= end) for law in result):
+                        continue
+                    local.append(LawMention(token.start(), end, active[-1][1]))
+                    break
+        result = [law for law in result if not any(alias.start <= law.start and law.end <= alias.end for alias in local)] + local
         result.sort(key=lambda law: (law.start, -law.end))
         nonoverlapping = []
         for law in result:
@@ -498,6 +563,8 @@ class LawLinkExtractor:
             return True
         if text.strip(' .,:;«»"') == text[law.start:law.end]:
             return True
+        if re.match(r'\s*[«"]', text[law.end:]):
+            return False
         # Bare ЖК/УК/ТК/БК are common outside legal texts. A connected norm or
         # an explicit РФ qualifier is stronger evidence than the acronym alone.
         return bool(re.search(r"(?:согласно|в\s+соответствии\s+с|на\s+основании)\s*$",
@@ -505,8 +572,24 @@ class LawLinkExtractor:
 
     def extract(self, source: str) -> list[dict[str, int | str | None]]:
         text = normalize_text(source)
-        laws = self._local_aliases(text, self._laws(text))
+        laws = self._laws(text)
+        replacements = []
+        for word in WORD.finditer(text):
+            if LABEL.fullmatch(word[0]) or any(law.start <= word.start() < law.end for law in laws):
+                continue
+            if not re.match(r'\s*[.:]?\s*(?:\d|[«"\']\s*[а-яa-z][»"\'])', text[word.end():]):
+                continue
+            corrected = repair_marker(word[0])
+            if corrected:
+                replacements.append((word.start(), word.end(), corrected))
+        if replacements:
+            for start, end, corrected in reversed(replacements):
+                text = text[:start] + corrected + text[end:]
+            laws = self._laws(text)
+        laws = self._local_aliases(text, laws)
         law_groups = self._law_groups(text, laws)
+        law_starts = [law.start for law in laws]
+        law_ends = [law.end for law in laws]
         norms = []
         law_position = 0
         for match in LABEL.finditer(text):
@@ -520,9 +603,9 @@ class LawLinkExtractor:
             values, end = parsed
             label = re.sub(r"[.\s]", "", match["label"])
             level = 0 if label.startswith("ст") else (2 if label.startswith(("под", "пп")) else 1)
-            if label == "ч" and re.match(r"\s*мин(?:\.|ут[а-я]*\b)", text[end:]):
+            if label == "ч" and re.match(r"\s*(?:мин(?:\.|ут[а-я]*\b)|м\.)", text[end:]):
                 continue
-            if label.startswith("стать") and values == ("о",):
+            if level == 0 and values == ("о",):
                 continue
             norms.append(Norm(match.start(), end, level, values))
         norms = self._elided_norms(text, laws, norms)
@@ -530,7 +613,8 @@ class LawLinkExtractor:
         clusters: list[list[Norm]] = []
         for norm in norms:
             gap = text[clusters[-1][-1].end:norm.start] if clusters else ""
-            if clusters and ";" not in gap and is_connector(gap):
+            intervening_law = clusters and any(clusters[-1][-1].end <= law.start and law.end <= norm.start for law in laws)
+            if clusters and not intervening_law and ";" not in gap and is_connector(gap):
                 clusters[-1].append(norm)
             else:
                 clusters.append([norm])
@@ -560,9 +644,10 @@ class LawLinkExtractor:
 
         for cluster in clusters:
             start, end = cluster[0].start, cluster[-1].end
-            following = next((i for i, law in enumerate(laws) if law.start >= end and following_connector(text[end:law.start])), None)
-            preceding = next((i for i in range(len(laws) - 1, -1, -1)
-                              if laws[i].end <= start and is_connector(text[laws[i].end:start])), None)
+            after = bisect_left(law_starts, end)
+            before = bisect_right(law_ends, start) - 1
+            following = after if after < len(laws) and following_connector(text[end:laws[after].start]) else None
+            preceding = before if before >= 0 and is_connector(text[laws[before].end:start]) else None
             if preceding is not None and ":" in text[laws[preceding].end:start]:
                 law_index = preceding
             else:
@@ -570,11 +655,9 @@ class LawLinkExtractor:
             # Shared trailing laws can apply to several citation groups:
             # 'ст. 1; ст. 2 НК РФ'. Prefer a direct connection first.
             if law_index is None:
-                law_index = next((i for i, law in enumerate(laws)
-                                  if law.start >= end and is_connector(gap_without_norms(end, law.start))), None)
+                law_index = after if after < len(laws) and is_connector(gap_without_norms(end, laws[after].start)) else None
             if law_index is None:
-                law_index = next((i for i in range(len(laws) - 1, -1, -1)
-                                  if laws[i].end <= start and is_connector(gap_without_norms(laws[i].end, start))), None)
+                law_index = before if before >= 0 and is_connector(gap_without_norms(laws[before].end, start)) else None
             if (law_index is None and previous_law is not None and previous_cluster_end is not None
                     and is_connector(text[previous_cluster_end:start])):
                 law_index = previous_law
@@ -582,10 +665,12 @@ class LawLinkExtractor:
             law_ids = [next(iter(laws[i].candidates)) if len(laws[i].candidates) == 1 else None for i in group] or [None]
             parsed_links = parse_norms(cluster, text)
             backward = BACK_REFERENCE.match(text[end:end + 120])
+            possessive = re.search(r"\b(?:ее|его|их)\s*$", text[max(0, start - 30):start])
             explicit_qualification = (following is not None and backward is not None
                                       and BACK_REFERENCE.match(text[end:laws[following].start]) is not None)
-            if backward and not explicit_qualification:
-                target = backward["target"]
+            if (backward and not explicit_qualification) or (possessive and following is None):
+                target = backward["target"] if backward else ("пункта" if min(n.level for n in cluster) == 2
+                                                             else "статьи" if min(n.level for n in cluster) == 1 else "закона")
                 context_end = previous_reference_end
                 if context_end is None and laws:
                     antecedent = next((i for i in range(len(laws) - 1, -1, -1) if laws[i].end <= start), None)
@@ -593,13 +678,15 @@ class LawLinkExtractor:
                 close = (context_end is not None and start - context_end <= 500
                          and re.search(r"\n[ \t]*\n", text[context_end:start]) is None)
                 group, law_index, law_ids = (), None, [None]
-                if close and target.startswith("стать"):
-                    antecedents = {(x["law_id"], x["article"]) for x in previous_links}
+                if close and target.startswith(("стать", "пункт", "част")):
+                    inherited_fields = ("law_id", "article", "point_article") if target.startswith(("пункт", "част")) else ("law_id", "article")
+                    antecedents = {tuple(x[field] for field in inherited_fields) for x in previous_links}
                     if len(antecedents) == 1:
-                        law_id, article = next(iter(antecedents))
-                        if article is not None:
-                            law_ids = [law_id]
-                            parsed_links = [{**x, "article": x["article"] or article} for x in parsed_links]
+                        inherited = dict(zip(inherited_fields, next(iter(antecedents))))
+                        if all(inherited[field] is not None for field in inherited_fields if field != "law_id"):
+                            law_ids = [inherited["law_id"]]
+                            parsed_links = [{**x, **{field: x[field] or inherited[field] for field in inherited_fields[1:]}}
+                                            for x in parsed_links]
                 elif close:
                     if previous_links:
                         candidates = {x["law_id"] for x in previous_links}
@@ -620,7 +707,8 @@ class LawLinkExtractor:
             previous_law, previous_cluster_end = law_index, end
 
         for i, law in enumerate(laws):
-            if i not in used_laws and len(law.candidates) == 1 and self._standalone_is_legal(text, law):
-                items.append((law.start, {"law_id": next(iter(law.candidates)), **{f: None for f in FIELDS}}))
+            if i not in used_laws and law.candidates and self._standalone_is_legal(text, law):
+                identifier = next(iter(law.candidates)) if len(law.candidates) == 1 else None
+                items.append((law.start, {"law_id": identifier, **{f: None for f in FIELDS}}))
         items.sort(key=lambda item: item[0])
         return [item for _, item in items]

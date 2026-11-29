@@ -28,7 +28,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--count", type=int, default=500, help="Texts per group")
     parser.add_argument("--seed", type=int, default=1729)
-    parser.add_argument("--suite", choices=["synthetic", "adversarial", "grammar"], default="synthetic")
+    parser.add_argument("--suite", choices=["synthetic", "adversarial", "grammar", "hard"], default="synthetic")
     parser.add_argument("--label", help="Description of the evaluated implementation")
     parser.add_argument("--url", help="An already running /detect endpoint; omit for direct Python calls")
     parser.add_argument("--output", type=Path)
@@ -36,7 +36,10 @@ def main():
     args = parser.parse_args()
     if args.count < 1:
         parser.error("--count must be positive")
-    if args.suite == "adversarial":
+    if args.suite == "hard":
+        from benchmarks.hard_cases import cases as hard_cases
+        cases = hard_cases()
+    elif args.suite == "adversarial":
         from benchmarks.adversarial_cases import cases as challenge_cases
         cases = challenge_cases()
     elif args.suite == "grammar":
@@ -83,7 +86,7 @@ def main():
             stat["fp"] += sum((a - e).values())
             stat["fn"] += sum((e - a).values())
             stat["latencies"].append(latency)
-            if actual != expected and len(failures) < (200 if args.suite == "adversarial" else 25):
+            if actual != expected and len(failures) < (200 if args.suite in {"adversarial", "hard"} else 25):
                 failures.append({**case, "actual": actual})
             if time.perf_counter() - started > args.time_limit:
                 raise RuntimeError(f"Exceeded {args.time_limit:g} seconds")

@@ -15,6 +15,8 @@ from pydantic import BaseModel
 STATIC = Path(__file__).with_name("static")
 router = APIRouter()
 SUITES = [
+    {"id": "hard", "name": "Запутанные ссылки", "count": 64,
+     "description": "Даты редакций, вложенные перечисления, опечатки, ссылки на тот же пункт и переопределённые сокращения."},
     {"id": "adversarial", "name": "Сложные примеры", "count": 76,
      "description": "Вручную размеченные ссылки: пропуски, общий закон и связь с предыдущим текстом."},
     {"id": "synthetic", "name": "Основная проверка", "count": 2000,
@@ -31,11 +33,14 @@ GROUP_NAMES = {
     "coordinated_laws": "Общие ссылки", "mixed_direction": "Порядок элементов",
     "explicit_anaphora": "Предыдущий контекст", "named_aliases": "Сокращения",
     "document_dates": "Номера и даты", "precision": "Тексты без ссылок", "unicode": "Символы и пробелы",
+    "nested_scopes": "Вложенные перечисления", "document_headers": "Реквизиты и даты редакций",
+    "deep_context": "Связи между фразами", "identifiers": "Опечатки и номера",
+    "scoped_aliases": "Переопределённые сокращения", "precision_guards": "Защита от ложных ссылок",
 }
 
 
 class EvaluationRequest(BaseModel):
-    suite: Literal["adversarial", "synthetic", "grammar"] = "adversarial"
+    suite: Literal["hard", "adversarial", "synthetic", "grammar"] = "adversarial"
 
 
 @router.get("/", include_in_schema=False)
@@ -58,8 +63,11 @@ def metadata(request: Request):
             "alias_count": sum(len(v) for v in aliases.values()), "suites": SUITES}
 
 
-@lru_cache(maxsize=3)
+@lru_cache(maxsize=4)
 def suite_cases(suite):
+    if suite == "hard":
+        from benchmarks.hard_cases import cases
+        return cases()
     if suite == "adversarial":
         from benchmarks.adversarial_cases import cases
         return cases()

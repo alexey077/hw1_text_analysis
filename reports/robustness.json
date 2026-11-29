@@ -1,0 +1,43 @@
+{
+  "note": "Local stress checks; machine-dependent timings, not official benchmarks.",
+  "created_at": "2026-11-29T13:12:11.953120+00:00",
+  "extractor_sha256": "db827761529720204fe5462f1e245df603d243a03c5cd91899220c64d1014b5f",
+  "startup_seconds": 1.0741973370004416,
+  "checks": [
+    {
+      "name": "1000 separate citations",
+      "characters": 19892,
+      "links": 1000,
+      "exact_match": true,
+      "processing_seconds": 0.33634654999877966
+    },
+    {
+      "name": "long prose without citations",
+      "characters": 115000,
+      "links": 0,
+      "exact_match": true,
+      "processing_seconds": 0.15838604800046596
+    },
+    {
+      "name": "nested billion-object range",
+      "characters": 37,
+      "links": 1000,
+      "exact_match": true,
+      "processing_seconds": 0.0016439150003861869
+    },
+    {
+      "name": "8000 normal expanded references",
+      "characters": 31,
+      "links": 8000,
+      "exact_match": true,
+      "processing_seconds": 0.005419863000497571
+    },
+    {
+      "name": "huge single range",
+      "characters": 19,
+      "links": 1,
+      "exact_match": true,
+      "processing_seconds": 0.0002786089989967877
+    }
+  ]
+}

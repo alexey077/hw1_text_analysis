@@ -32,6 +32,10 @@ jobs:
         run: python -m benchmarks.run --suite adversarial
       - name: Challenge grammar (2000 texts)
         run: python -m benchmarks.run --suite grammar --seed 90210 --count 250
+      - name: Difficult headers, context and aliases
+        run: python -m benchmarks.run --suite hard
+      - name: Long inputs and nested range limits
+        run: python tools/check_robustness.py
 
   docker:
     runs-on: ubuntu-latest
@@ -57,6 +61,8 @@ jobs:
         run: python -m benchmarks.run --url http://127.0.0.1:8978/detect --suite adversarial
       - name: Challenge grammar through Docker (2000 texts)
         run: python -m benchmarks.run --url http://127.0.0.1:8978/detect --suite grammar --seed 90210 --count 250 --time-limit 300
+      - name: Difficult cases through Docker
+        run: python -m benchmarks.run --url http://127.0.0.1:8978/detect --suite hard
       - name: Container logs
         if: always()
         run: docker logs law-links-container

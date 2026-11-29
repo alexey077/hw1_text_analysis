@@ -116,7 +116,13 @@ class ApiTests(unittest.TestCase):
         self.assertIn("Арбитражный", data["laws"]["0"]["name"])
         self.assertEqual(data["laws"]["249"]["display_name"], "О полиции")
         self.assertEqual({x["id"]: x["count"] for x in data["suites"]},
-                         {"adversarial": 76, "synthetic": 2000, "grammar": 2000})
+                         {"hard": 64, "adversarial": 76, "synthetic": 2000, "grammar": 2000})
+
+    def test_hard_suite_is_available_in_ui(self):
+        status, data = self.request("POST", "/api/ui/evaluate", {"suite": "hard"})
+        self.assertEqual(status, 200)
+        self.assertEqual((data["total"], data["passed"], data["failed"]), (64, 64, 0))
+        self.assertEqual(len(data["groups"]), 6)
 
     def test_ui_evaluation_compares_actual_and_expected(self):
         status, data = self.request("POST", "/api/ui/evaluate", {"suite": "adversarial"})

@@ -1,0 +1,15 @@
+{
+  "note": "Seven initially authored labels were reviewed against the unchanged dictionary. №152-ФЗ alone identifies both 330 (2006) and 367 (2003); those IDs must remain null. Both comparison reports were rerun with the reviewed labels.",
+  "initial_cases_sha256": "b6d894163d55dc5d817942532733a358dac74b2087af9ede0704dcb2c9145780",
+  "initial_exact_matches": 25,
+  "reviewed_cases_sha256": "d02a1ea1a0ed605ad04635d5f28a6b3a7dd9e3eb18dc0321e9c35041d58087cc",
+  "corrected_cases": [
+    "edition_date_only",
+    "edition_long_word",
+    "number_and_coordinated_codex",
+    "number_and_coordinated_heading",
+    "document_then_unrelated_codex",
+    "two_document_headers",
+    "two_laws_without_norm"
+  ]
+}

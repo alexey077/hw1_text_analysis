@@ -1,0 +1,52 @@
+{
+  "note": "Authored development cases; all were known while fixing. Reviewed labels are identical before and after. These are not official hidden benchmarks.",
+  "cases_sha256": "d02a1ea1a0ed605ad04635d5f28a6b3a7dd9e3eb18dc0321e9c35041d58087cc",
+  "before_source_commit": "a722a42f428d311eda96966363e26800b6f6e712",
+  "before": {
+    "texts": 64,
+    "exact_matches": 28,
+    "f1": 0.6666666666666666,
+    "extractor_sha256": "759ebd8cc1c9bd90e5ff33d87688969689a7ec4104cf7c0428840677a015de42",
+    "processing_seconds": 0.00860325599933276
+  },
+  "after": {
+    "texts": 64,
+    "exact_matches": 64,
+    "f1": 1.0,
+    "extractor_sha256": "db827761529720204fe5462f1e245df603d243a03c5cd91899220c64d1014b5f",
+    "processing_seconds": 0.015589700999043998
+  },
+  "groups": {
+    "nested_scopes": {
+      "texts": 8,
+      "before_exact": 8,
+      "after_exact": 8
+    },
+    "document_headers": {
+      "texts": 12,
+      "before_exact": 6,
+      "after_exact": 12
+    },
+    "deep_context": {
+      "texts": 12,
+      "before_exact": 3,
+      "after_exact": 12
+    },
+    "identifiers": {
+      "texts": 12,
+      "before_exact": 1,
+      "after_exact": 12
+    },
+    "scoped_aliases": {
+      "texts": 8,
+      "before_exact": 2,
+      "after_exact": 8
+    },
+    "precision_guards": {
+      "texts": 12,
+      "before_exact": 8,
+      "after_exact": 12
+    }
+  },
+  "annotation_review": "hard_annotation_review.json"
+}
