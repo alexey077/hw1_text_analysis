@@ -1,0 +1,1438 @@
+{
+  "note": "Local synthetic tests, not the official hidden benchmarks. No official baseline comparison.",
+  "created_at": "2026-11-29T11:30:25.406973+00:00",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "transport": "direct",
+  "seed": 1729,
+  "suite": "adversarial",
+  "label": "before-49fc570",
+  "texts": 76,
+  "startup_seconds": 0.8512174480001704,
+  "processing_seconds": 0.007720490999872709,
+  "within_300_seconds": true,
+  "groups": {
+    "ellipsis": {
+      "texts": 9,
+      "exact_matches": 3,
+      "tp": 13,
+      "fp": 7,
+      "fn": 8,
+      "precision": 0.65,
+      "recall": 0.6190476190476191,
+      "f1": 0.6341463414634146,
+      "exact_match": 0.3333333333333333,
+      "median_ms": 0.0719590002518089,
+      "p95_ms": 0.6919819998074672
+    },
+    "shared_law": {
+      "texts": 8,
+      "exact_matches": 2,
+      "tp": 12,
+      "fp": 6,
+      "fn": 7,
+      "precision": 0.6666666666666666,
+      "recall": 0.631578947368421,
+      "f1": 0.6486486486486487,
+      "exact_match": 0.25,
+      "median_ms": 0.05928449991188245,
+      "p95_ms": 1.0795050002343487
+    },
+    "direction": {
+      "texts": 8,
+      "exact_matches": 4,
+      "tp": 13,
+      "fp": 8,
+      "fn": 4,
+      "precision": 0.6190476190476191,
+      "recall": 0.7647058823529411,
+      "f1": 0.6842105263157895,
+      "exact_match": 0.5,
+      "median_ms": 0.07189300004029064,
+      "p95_ms": 0.14818299996477435
+    },
+    "coreference": {
+      "texts": 10,
+      "exact_matches": 4,
+      "tp": 18,
+      "fp": 6,
+      "fn": 6,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75,
+      "exact_match": 0.4,
+      "median_ms": 0.06315500013442943,
+      "p95_ms": 0.39045799985615304
+    },
+    "metadata": {
+      "texts": 12,
+      "exact_matches": 6,
+      "tp": 6,
+      "fp": 6,
+      "fn": 6,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "exact_match": 0.5,
+      "median_ms": 0.06668049991276348,
+      "p95_ms": 0.13241000033303862
+    },
+    "punctuation": {
+      "texts": 11,
+      "exact_matches": 7,
+      "tp": 17,
+      "fp": 4,
+      "fn": 1,
+      "precision": 0.8095238095238095,
+      "recall": 0.9444444444444444,
+      "f1": 0.8717948717948718,
+      "exact_match": 0.6363636363636364,
+      "median_ms": 0.0511769999320677,
+      "p95_ms": 0.13485299996318645
+    },
+    "definitions": {
+      "texts": 5,
+      "exact_matches": 2,
+      "tp": 8,
+      "fp": 3,
+      "fn": 2,
+      "precision": 0.7272727272727273,
+      "recall": 0.8,
+      "f1": 0.7619047619047619,
+      "exact_match": 0.4,
+      "median_ms": 0.07822799989298801,
+      "p95_ms": 0.10033099988504546
+    },
+    "negative": {
+      "texts": 13,
+      "exact_matches": 5,
+      "tp": 6,
+      "fp": 8,
+      "fn": 0,
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "f1": 0.6,
+      "exact_match": 0.38461538461538464,
+      "median_ms": 0.04626000009011477,
+      "p95_ms": 0.06517800011351937
+    }
+  },
+  "failure_examples": [
+    {
+      "id": "omitted_article_marker",
+      "group": "ellipsis",
+      "text": "ст. 10 НК РФ и 20 ГК РФ",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "omitted_marker_list",
+      "group": "ellipsis",
+      "text": "ст. 10 НК РФ и 20, 21 ГК РФ",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": "21",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "omitted_marker_three_laws",
+      "group": "ellipsis",
+      "text": "ст. 10 НК РФ, 20 ГК РФ и 30 УК РФ",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 13,
+          "article": "30",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 13,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "omitted_point_marker",
+      "group": "ellipsis",
+      "text": "п. 1 НК РФ и 2 ГК РФ",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": null,
+          "point_article": "1",
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": null,
+          "point_article": "2",
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": null,
+          "point_article": "1",
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "omitted_subpoint_marker",
+      "group": "ellipsis",
+      "text": "пп. а НК РФ и б ГК РФ",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": "а"
+        },
+        {
+          "law_id": 5,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": "б"
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": "а"
+        },
+        {
+          "law_id": 5,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "mixed_missing_marker_and_explicit",
+      "group": "ellipsis",
+      "text": "ст. 10 НК РФ и 20 ГК РФ; ст. 30 УК РФ",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 13,
+          "article": "30",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 13,
+          "article": "30",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "shared_article_two_laws",
+      "group": "shared_law",
+      "text": "ст. 10 НК РФ и ГК РФ",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "shared_nested_reference",
+      "group": "shared_law",
+      "text": "п. 1 ст. 10 НК РФ, УК РФ",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "1",
+          "subpoint_article": null
+        },
+        {
+          "law_id": 13,
+          "article": "10",
+          "point_article": "1",
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "1",
+          "subpoint_article": null
+        },
+        {
+          "law_id": 13,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "shared_article_list",
+      "group": "shared_law",
+      "text": "ст. 10 и 20 НК РФ и ГК РФ",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "shared_prefix_laws",
+      "group": "shared_law",
+      "text": "НК РФ и ГК РФ: ст. 10",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "shared_prefix_nested",
+      "group": "shared_law",
+      "text": "НК РФ, ГК РФ: ст. 10 п. 1",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "1",
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": "10",
+          "point_article": "1",
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": "10",
+          "point_article": "1",
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "shared_two_clauses",
+      "group": "shared_law",
+      "text": "ст. 10 НК РФ и ГК РФ; ст. 20 УК РФ",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 13,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 5,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 13,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "mixed_prefix_postfix_points",
+      "group": "direction",
+      "text": "ст. 10 п. 1, п. 2 ст. 20 НК РФ",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "1",
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "20",
+          "point_article": "2",
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "1",
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "2",
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "mixed_direction_conjunction",
+      "group": "direction",
+      "text": "ст. 10 п. 1 и п. 2 ст. 20 НК РФ",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "1",
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "20",
+          "point_article": "2",
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "1",
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "2",
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "mixed_direction_three_articles",
+      "group": "direction",
+      "text": "ст. 10 п. 1, ст. 20 п. 2, п. 3 ст. 30 НК РФ",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "1",
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "20",
+          "point_article": "2",
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "30",
+          "point_article": "3",
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "1",
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "20",
+          "point_article": "2",
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "20",
+          "point_article": "3",
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "30",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "nested_direction_change",
+      "group": "direction",
+      "text": "п. 1 подп. а, подп. б п. 2 ст. 10 НК РФ",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "1",
+          "subpoint_article": "а"
+        },
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "2",
+          "subpoint_article": "б"
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "1",
+          "subpoint_article": "а"
+        },
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "1",
+          "subpoint_article": "б"
+        },
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "2",
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "same_codex_next_sentence",
+      "group": "coreference",
+      "text": "ст. 10 НК РФ. п. 2 ст. 20 того же кодекса.",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "20",
+          "point_article": "2",
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": null,
+          "article": "20",
+          "point_article": "2",
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "same_article",
+      "group": "coreference",
+      "text": "ст. 10 НК РФ, п. 2 той же статьи",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "2",
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": null,
+          "point_article": "2",
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "this_article_nested",
+      "group": "coreference",
+      "text": "ст. 10 НК РФ. подп. б п. 2 данной статьи.",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "2",
+          "subpoint_article": "б"
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": null,
+          "article": null,
+          "point_article": "2",
+          "subpoint_article": "б"
+        }
+      ]
+    },
+    {
+      "id": "nearest_article",
+      "group": "coreference",
+      "text": "ст. 10 НК РФ. ст. 20 УК РФ. п. 2 этой статьи.",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 13,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 13,
+          "article": "20",
+          "point_article": "2",
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 13,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": null,
+          "article": null,
+          "point_article": "2",
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "nearest_codex_only",
+      "group": "coreference",
+      "text": "ст. 10 НК РФ. ст. 20 УК РФ. п. 2 этого кодекса.",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 13,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 13,
+          "article": null,
+          "point_article": "2",
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 13,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": null,
+          "article": null,
+          "point_article": "2",
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "same_law_full_name",
+      "group": "coreference",
+      "text": "ст. 14 Закона «О персональных данных». п. 2 ст. 15 указанного закона.",
+      "expected": [
+        {
+          "law_id": 330,
+          "article": "14",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 330,
+          "article": "15",
+          "point_article": "2",
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 330,
+          "article": "14",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": null,
+          "article": "15",
+          "point_article": "2",
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "verbal_date_number_first",
+      "group": "metadata",
+      "text": "ст. 10 ФЗ №127-ФЗ от 26 октября 2002 года",
+      "expected": [
+        {
+          "law_id": 386,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": null,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "verbal_date_first",
+      "group": "metadata",
+      "text": "ст. 10 ФЗ от 26 октября 2002 г. №127-ФЗ",
+      "expected": [
+        {
+          "law_id": 386,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": null,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "slash_date",
+      "group": "metadata",
+      "text": "ст. 10 ФЗ от 26/10/2002 №127-ФЗ",
+      "expected": [
+        {
+          "law_id": 386,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": null,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "iso_date",
+      "group": "metadata",
+      "text": "ст. 10 ФЗ №127-ФЗ от 2002-10-26",
+      "expected": [
+        {
+          "law_id": 386,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": null,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "metadata_prefix",
+      "group": "metadata",
+      "text": "Федерального закона от 26 октября 2002 г. №127-ФЗ (п. 2 ст. 10)",
+      "expected": [
+        {
+          "law_id": 386,
+          "article": "10",
+          "point_article": "2",
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": null,
+          "article": "10",
+          "point_article": "2",
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "digit_variant_roman_number",
+      "group": "metadata",
+      "text": "ст. 16 Закона РФ №2300-1 от 07.02.1992",
+      "expected": [
+        {
+          "law_id": 984,
+          "article": "16",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": null,
+          "article": "16",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "numeric_list_preposition",
+      "group": "punctuation",
+      "text": "п. 1, в статье 10 НК РФ",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "1",
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "1",
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": "в",
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "prose_conjunction_after_number",
+      "group": "punctuation",
+      "text": "См. ст. 10, а затем выводы.",
+      "expected": [
+        {
+          "law_id": null,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": null,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": null,
+          "article": "а",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "prose_preposition_after_number",
+      "group": "punctuation",
+      "text": "См. ст. 10, в силу чего принято решение.",
+      "expected": [
+        {
+          "law_id": null,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": null,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": null,
+          "article": "в",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "soft_hyphen_in_codex",
+      "group": "punctuation",
+      "text": "ст. 10 Нало­гового кодекса РФ",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": null,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "defined_codex_alias",
+      "group": "definitions",
+      "text": "ст. 10 Налогового кодекса РФ (далее — НК РФ). ст. 20 НК РФ.",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 15,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "defined_generic_alias_used",
+      "group": "definitions",
+      "text": "ст. 14 Федерального закона «О персональных данных» (далее — Закон). ст. 15 Закона.",
+      "expected": [
+        {
+          "law_id": 330,
+          "article": "14",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 330,
+          "article": "15",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 330,
+          "article": "14",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": null,
+          "article": "15",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "definition_no_cross_document_leak",
+      "group": "definitions",
+      "text": "ст. 14 Закона «О персональных данных» (далее — Закон). ст. 20 УК РФ. ст. 15 Закона.",
+      "expected": [
+        {
+          "law_id": 330,
+          "article": "14",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 13,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 330,
+          "article": "15",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 330,
+          "article": "14",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": 13,
+          "article": "20",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": null,
+          "article": "15",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "apartment_complex",
+      "group": "negative",
+      "text": "Мы купили квартиру в ЖК «Солнечный».",
+      "expected": [],
+      "actual": [
+        {
+          "law_id": 7,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "management_company",
+      "group": "negative",
+      "text": "УК «Комфорт» обслуживает наш дом.",
+      "expected": [],
+      "actual": [
+        {
+          "law_id": 13,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "shopping_complex",
+      "group": "negative",
+      "text": "Магазин находится в ТК «Северный».",
+      "expected": [],
+      "actual": [
+        {
+          "law_id": 10,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "bookmaker",
+      "group": "negative",
+      "text": "Рейтинг БК составлен по отзывам игроков.",
+      "expected": [],
+      "actual": [
+        {
+          "law_id": 1,
+          "article": null,
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "clock_minutes",
+      "group": "negative",
+      "text": "Встреча начнётся в 10 ч. 30 мин.",
+      "expected": [],
+      "actual": [
+        {
+          "law_id": null,
+          "article": null,
+          "point_article": "30",
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "clock_seconds",
+      "group": "negative",
+      "text": "Продолжительность: 2 ч. 15 мин. 30 сек.",
+      "expected": [],
+      "actual": [
+        {
+          "law_id": null,
+          "article": null,
+          "point_article": "15",
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "not_a_legal_article",
+      "group": "negative",
+      "text": "Статья о налогах опубликована в газете 10 октября.",
+      "expected": [],
+      "actual": [
+        {
+          "law_id": null,
+          "article": "о",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ]
+    },
+    {
+      "id": "mixed_articles_and_time",
+      "group": "negative",
+      "text": "См. ст. 10 НК РФ. Встреча в 10 ч. 30 мин.",
+      "expected": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        }
+      ],
+      "actual": [
+        {
+          "law_id": 15,
+          "article": "10",
+          "point_article": null,
+          "subpoint_article": null
+        },
+        {
+          "law_id": null,
+          "article": null,
+          "point_article": "30",
+          "subpoint_article": null
+        }
+      ]
+    }
+  ]
+}

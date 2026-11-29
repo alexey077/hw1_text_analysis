@@ -1,13 +1,17 @@
 {
-  "note": "Local synthetic tests, not the official hidden benchmarks. No official baseline comparison.",
-  "created_at": "2026-11-29T11:15:44.167651+00:00",
+  "note": "Local authored tests, not the official hidden benchmarks. No official baseline comparison.",
+  "created_at": "2026-11-29T11:41:53.042331+00:00",
   "python": "3.12.14",
   "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
   "transport": "http://127.0.0.1:8978/detect",
   "seed": 8128,
+  "suite": "synthetic",
+  "label": null,
+  "extractor_sha256": null,
+  "cases_sha256": "3f4f381d8278aadcf4be1c4beec759f68d8dda27c8a10c3a5f8aeb682894044f",
   "texts": 2000,
-  "startup_seconds": 8.55289999890374e-05,
-  "processing_seconds": 2.0095842830000947,
+  "startup_seconds": 0.00010818200007634005,
+  "processing_seconds": 2.3952801959999306,
   "within_300_seconds": true,
   "groups": {
     "basic": {
@@ -20,8 +24,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.6815514998379513,
-      "p95_ms": 0.8953689998634218
+      "median_ms": 0.7791215000452212,
+      "p95_ms": 1.231094000104349
     },
     "surface": {
       "texts": 500,
@@ -33,8 +37,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 0.6511754997973185,
-      "p95_ms": 0.86517299996558
+      "median_ms": 0.8601805000125751,
+      "p95_ms": 1.1820209997495112
     },
     "structure": {
       "texts": 500,
@@ -46,8 +50,8 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 1.0307274999377114,
-      "p95_ms": 1.369202000205405
+      "median_ms": 1.1907539999356231,
+      "p95_ms": 1.7846030000328028
     },
     "stress": {
       "texts": 500,
@@ -59,10 +63,10 @@
       "recall": 1.0,
       "f1": 1.0,
       "exact_match": 1.0,
-      "median_ms": 1.5228029999434511,
-      "p95_ms": 1.8647880001481099
+      "median_ms": 1.7057290001503134,
+      "p95_ms": 2.1837799999957497
     }
   },
   "failure_examples": [],
-  "server_startup_seconds": 1.0309734229999776
+  "server_startup_seconds": 1.286303257000327
 }

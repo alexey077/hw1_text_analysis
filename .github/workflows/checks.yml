@@ -24,6 +24,10 @@ jobs:
         run: python -m unittest discover -v
       - name: Synthetic validation (2000 texts)
         run: python -m benchmarks.run --seed 8128 --count 500
+      - name: Hand-labelled challenge cases
+        run: python -m benchmarks.run --suite adversarial
+      - name: Challenge grammar (2000 texts)
+        run: python -m benchmarks.run --suite grammar --seed 90210 --count 250
 
   docker:
     runs-on: ubuntu-latest
@@ -43,6 +47,10 @@ jobs:
         run: python tools/wait_for_service.py
       - name: HTTP validation (2000 texts, 300 second limit)
         run: python -m benchmarks.run --url http://127.0.0.1:8978/detect --seed 8128 --count 500 --time-limit 300
+      - name: Hand-labelled cases through Docker
+        run: python -m benchmarks.run --url http://127.0.0.1:8978/detect --suite adversarial
+      - name: Challenge grammar through Docker (2000 texts)
+        run: python -m benchmarks.run --url http://127.0.0.1:8978/detect --suite grammar --seed 90210 --count 250 --time-limit 300
       - name: Container logs
         if: always()
         run: docker logs law-links-container

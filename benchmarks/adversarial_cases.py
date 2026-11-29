@@ -1,0 +1,95 @@
+"""Hand-labelled challenge cases, authored before changing the first extractor.
+
+This is a separate collection of grammatical constructions, not a random seed
+of generate.py and not a sample of the instructor's hidden test distribution.
+"""
+
+
+def L(law=None, article=None, point=None, subpoint=None):
+    return {"law_id": law, "article": article, "point_article": point,
+            "subpoint_article": subpoint}
+
+
+CASES = [
+    ("omitted_article_marker", "ellipsis", "ст. 10 НК РФ и 20 ГК РФ", [L(15, "10"), L(5, "20")]),
+    ("omitted_marker_list", "ellipsis", "ст. 10 НК РФ и 20, 21 ГК РФ", [L(15, "10"), L(5, "20"), L(5, "21")]),
+    ("omitted_marker_three_laws", "ellipsis", "ст. 10 НК РФ, 20 ГК РФ и 30 УК РФ", [L(15, "10"), L(5, "20"), L(13, "30")]),
+    ("omitted_point_marker", "ellipsis", "п. 1 НК РФ и 2 ГК РФ", [L(15, None, "1"), L(5, None, "2")]),
+    ("omitted_subpoint_marker", "ellipsis", "пп. а НК РФ и б ГК РФ", [L(15, None, None, "а"), L(5, None, None, "б")]),
+    ("omitted_marker_new_sentence", "ellipsis", "ст. 10 НК РФ. 20 ГК РФ", [L(15, "10"), L(5)]),
+    ("omitted_marker_prose_boundary", "ellipsis", "ст. 10 НК РФ, затем 20 ГК РФ", [L(15, "10"), L(5)]),
+    ("trailing_point_same_article", "ellipsis", "п. 1 ст. 10 и п. 2 НК РФ", [L(15, "10", "1"), L(15, "10", "2")]),
+    ("mixed_missing_marker_and_explicit", "ellipsis", "ст. 10 НК РФ и 20 ГК РФ; ст. 30 УК РФ", [L(15, "10"), L(5, "20"), L(13, "30")]),
+    ("shared_article_two_laws", "shared_law", "ст. 10 НК РФ и ГК РФ", [L(15, "10"), L(5, "10")]),
+    ("shared_nested_reference", "shared_law", "п. 1 ст. 10 НК РФ, УК РФ", [L(15, "10", "1"), L(13, "10", "1")]),
+    ("shared_article_list", "shared_law", "ст. 10 и 20 НК РФ и ГК РФ", [L(15, "10"), L(15, "20"), L(5, "10"), L(5, "20")]),
+    ("shared_prefix_laws", "shared_law", "НК РФ и ГК РФ: ст. 10", [L(15, "10"), L(5, "10")]),
+    ("shared_prefix_nested", "shared_law", "НК РФ, ГК РФ: ст. 10 п. 1", [L(15, "10", "1"), L(5, "10", "1")]),
+    ("shared_laws_prose_boundary", "shared_law", "ст. 10 НК РФ, а ГК РФ упомянут отдельно", [L(15, "10"), L(5)]),
+    ("shared_two_clauses", "shared_law", "ст. 10 НК РФ и ГК РФ; ст. 20 УК РФ", [L(15, "10"), L(5, "10"), L(13, "20")]),
+    ("shared_law_semicolon", "shared_law", "п. 1 ст. 10; п. 2 ст. 20 НК РФ", [L(15, "10", "1"), L(15, "20", "2")]),
+    ("mixed_prefix_postfix_points", "direction", "ст. 10 п. 1, п. 2 ст. 20 НК РФ", [L(15, "10", "1"), L(15, "20", "2")]),
+    ("mixed_postfix_prefix_points", "direction", "п. 1 ст. 10, ст. 20 п. 2 НК РФ", [L(15, "10", "1"), L(15, "20", "2")]),
+    ("mixed_direction_conjunction", "direction", "ст. 10 п. 1 и п. 2 ст. 20 НК РФ", [L(15, "10", "1"), L(15, "20", "2")]),
+    ("mixed_direction_three_articles", "direction", "ст. 10 п. 1, ст. 20 п. 2, п. 3 ст. 30 НК РФ", [L(15, "10", "1"), L(15, "20", "2"), L(15, "30", "3")]),
+    ("mixed_direction_subpoints", "direction", "подп. а п. 1 ст. 10, ст. 20 п. 2 подп. б НК РФ", [L(15, "10", "1", "а"), L(15, "20", "2", "б")]),
+    ("prefix_parentheses", "direction", "ст. 10 (п. 1), ст. 20 (п. 2) НК РФ", [L(15, "10", "1"), L(15, "20", "2")]),
+    ("nested_direction_change", "direction", "п. 1 подп. а, подп. б п. 2 ст. 10 НК РФ", [L(15, "10", "1", "а"), L(15, "10", "2", "б")]),
+    ("two_prefix_subpoints", "direction", "ст. 10 п. 1 подп. а, ст. 20 п. 2 подп. б НК РФ", [L(15, "10", "1", "а"), L(15, "20", "2", "б")]),
+    ("same_codex_next_sentence", "coreference", "ст. 10 НК РФ. п. 2 ст. 20 того же кодекса.", [L(15, "10"), L(15, "20", "2")]),
+    ("same_article", "coreference", "ст. 10 НК РФ, п. 2 той же статьи", [L(15, "10"), L(15, "10", "2")]),
+    ("this_article_nested", "coreference", "ст. 10 НК РФ. подп. б п. 2 данной статьи.", [L(15, "10"), L(15, "10", "2", "б")]),
+    ("nearest_article", "coreference", "ст. 10 НК РФ. ст. 20 УК РФ. п. 2 этой статьи.", [L(15, "10"), L(13, "20"), L(13, "20", "2")]),
+    ("nearest_codex_only", "coreference", "ст. 10 НК РФ. ст. 20 УК РФ. п. 2 этого кодекса.", [L(15, "10"), L(13, "20"), L(13, None, "2")]),
+    ("same_law_full_name", "coreference", "ст. 14 Закона «О персональных данных». п. 2 ст. 15 указанного закона.", [L(330, "14"), L(330, "15", "2")]),
+    ("reference_requires_cue", "coreference", "ст. 10 НК РФ. Просто п. 2.", [L(15, "10"), L(None, None, "2")]),
+    ("unknown_law_blocks_inheritance", "coreference", "ст. 10 НК РФ. ст. 20 неизвестного кодекса.", [L(15, "10"), L(None, "20")]),
+    ("ambiguous_previous_laws", "coreference", "НК РФ и ГК РФ. ст. 10 того же кодекса.", [L(15), L(5), L(None, "10")]),
+    ("ambiguous_previous_articles", "coreference", "ст. 10 и 20 НК РФ. п. 2 той же статьи.", [L(15, "10"), L(15, "20"), L(None, None, "2")]),
+    ("verbal_date_number_first", "metadata", "ст. 10 ФЗ №127-ФЗ от 26 октября 2002 года", [L(386, "10")]),
+    ("verbal_date_first", "metadata", "ст. 10 ФЗ от 26 октября 2002 г. №127-ФЗ", [L(386, "10")]),
+    ("date_year_abbreviation", "metadata", "ст. 10 ФЗ №127-ФЗ от 26.10.2002 г.", [L(386, "10")]),
+    ("slash_date", "metadata", "ст. 10 ФЗ от 26/10/2002 №127-ФЗ", [L(386, "10")]),
+    ("iso_date", "metadata", "ст. 10 ФЗ №127-ФЗ от 2002-10-26", [L(386, "10")]),
+    ("latin_no_number", "metadata", "ст. 10 ФЗ No 127-ФЗ от 26.10.2002", [L(386, "10")]),
+    ("latin_degree_number", "metadata", "ст. 10 ФЗ N°127-ФЗ от 26.10.2002", [L(386, "10")]),
+    ("metadata_prefix", "metadata", "Федерального закона от 26 октября 2002 г. №127-ФЗ (п. 2 ст. 10)", [L(386, "10", "2")]),
+    ("spaced_number", "metadata", "ст. 10 ФЗ № 127 - ФЗ от 26.10.2002", [L(386, "10")]),
+    ("roman_number", "metadata", "ст. 16 Закона РФ №2300-I от 07.02.1992", [L(984, "16")]),
+    ("digit_variant_roman_number", "metadata", "ст. 16 Закона РФ №2300-1 от 07.02.1992", [L(984, "16")]),
+    ("wrong_number_not_guessed", "metadata", "ст. 10 ФЗ №999999-ФЗ от 26.10.2002", [L(None, "10")]),
+    ("quoted_subpoints", "punctuation", "пп. «а», «б» п. 2 ст. 10 НК РФ", [L(15, "10", "2", "а"), L(15, "10", "2", "б")]),
+    ("numeric_list_preposition", "punctuation", "п. 1, в статье 10 НК РФ", [L(15, "10", "1")]),
+    ("prose_conjunction_after_number", "punctuation", "См. ст. 10, а затем выводы.", [L(None, "10")]),
+    ("prose_preposition_after_number", "punctuation", "См. ст. 10, в силу чего принято решение.", [L(None, "10")]),
+    ("letter_list_retained", "punctuation", "пп. а, б и с п. 1 ст. 10 НК РФ", [L(15, "10", "1", "а"), L(15, "10", "1", "б"), L(15, "10", "1", "с")]),
+    ("range_inflection", "punctuation", "в пунктах 1–3 статьи 10 НК РФ", [L(15, "10", "1"), L(15, "10", "2"), L(15, "10", "3")]),
+    ("instrumental_article", "punctuation", "статьёй 10 НК РФ", [L(15, "10")]),
+    ("narrow_spaces", "punctuation", "п.\u202f1 ст.\u200910 НК\u202fРФ", [L(15, "10", "1")]),
+    ("soft_hyphen_in_codex", "punctuation", "ст. 10 Нало\u00adгового кодекса РФ", [L(15, "10")]),
+    ("zero_width_joiner", "punctuation", "ст. 10 НК\u200d РФ", [L(15, "10")]),
+    ("decimal_comma_list", "punctuation", "ст. 12.1, 12.2 и 13.1 НК РФ", [L(15, "12.1"), L(15, "12.2"), L(15, "13.1")]),
+    ("abbreviation_definition", "definitions", "ст. 14 Федерального закона «О персональных данных» (далее — Закон).", [L(330, "14")]),
+    ("defined_codex_alias", "definitions", "ст. 10 Налогового кодекса РФ (далее — НК РФ). ст. 20 НК РФ.", [L(15, "10"), L(15, "20")]),
+    ("defined_generic_alias_used", "definitions", "ст. 14 Федерального закона «О персональных данных» (далее — Закон). ст. 15 Закона.", [L(330, "14"), L(330, "15")]),
+    ("unknown_defined_document", "definitions", "ст. 1 неизвестного документа (далее — Закон). ст. 2 Закона.", [L(None, "1"), L(None, "2")]),
+    ("definition_no_cross_document_leak", "definitions", "ст. 14 Закона «О персональных данных» (далее — Закон). ст. 20 УК РФ. ст. 15 Закона.", [L(330, "14"), L(13, "20"), L(330, "15")]),
+    ("apartment_complex", "negative", "Мы купили квартиру в ЖК «Солнечный».", []),
+    ("management_company", "negative", "УК «Комфорт» обслуживает наш дом.", []),
+    ("shopping_complex", "negative", "Магазин находится в ТК «Северный».", []),
+    ("bookmaker", "negative", "Рейтинг БК составлен по отзывам игроков.", []),
+    ("clock_minutes", "negative", "Встреча начнётся в 10 ч. 30 мин.", []),
+    ("clock_seconds", "negative", "Продолжительность: 2 ч. 15 мин. 30 сек.", []),
+    ("code_in_prose_with_qualifier", "negative", "Согласно НК РФ", [L(15)]),
+    ("code_in_prose_with_cue", "negative", "Согласно АПК", [L(0)]),
+    ("quoted_legal_reference", "negative", "В тексте написано: «ст. 10 НК РФ».", [L(15, "10")]),
+    ("not_a_legal_article", "negative", "Статья о налогах опубликована в газете 10 октября.", []),
+    ("mixed_articles_and_time", "negative", "См. ст. 10 НК РФ. Встреча в 10 ч. 30 мин.", [L(15, "10")]),
+    ("no_fuzzy_abbreviations", "negative", "ст. 10 ЫК РФ", [L(None, "10")]),
+    ("no_fuzzy_output_numbers", "negative", "ст. 999999 НК РФ", [L(15, "999999")]),
+]
+
+
+def cases():
+    return [{"id": name, "group": group, "text": text, "expected": expected}
+            for name, group, text, expected in CASES]
