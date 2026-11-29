@@ -1,0 +1,111 @@
+"""Evaluate extraction quality and runtime locally or through the real HTTP API."""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import http.client
+import json
+from pathlib import Path
+import platform
+import statistics
+import sys
+import time
+from urllib.parse import urlsplit
+
+from benchmarks.generate import generate, GROUPS, ROOT
+from lawlinks import LawLinkExtractor
+
+
+def multiset(links):
+    return Counter((x.get("law_id"), x.get("article"), x.get("point_article"),
+                    x.get("subpoint_article")) for x in links)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--count", type=int, default=500, help="Texts per group")
+    parser.add_argument("--seed", type=int, default=1729)
+    parser.add_argument("--url", help="An already running /detect endpoint; omit for direct Python calls")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--time-limit", type=float, default=300)
+    args = parser.parse_args()
+    if args.count < 1:
+        parser.error("--count must be positive")
+    cases = generate(args.count, args.seed)
+    startup_started = time.perf_counter()
+    connection = None
+    if args.url:
+        url = urlsplit(args.url)
+        if url.scheme not in {"http", "https"}:
+            parser.error("--url must use http or https")
+        cls = http.client.HTTPSConnection if url.scheme == "https" else http.client.HTTPConnection
+        connection = cls(url.hostname, url.port, timeout=30)
+        def extract(text):
+            connection.request("POST", url.path or "/detect",
+                               body=json.dumps({"text": text}, ensure_ascii=False).encode(),
+                               headers={"Content-Type": "application/json"})
+            response = connection.getresponse()
+            body = response.read()
+            if response.status != 200:
+                raise RuntimeError(f"HTTP {response.status}: {body[:500]!r}")
+            return json.loads(body)["links"]
+    else:
+        extractor = LawLinkExtractor.from_path(ROOT / "law_aliases.json")
+        extract = extractor.extract
+    startup_seconds = time.perf_counter() - startup_started
+    stats = {g: {"texts": 0, "exact_matches": 0, "tp": 0, "fp": 0, "fn": 0, "latencies": []} for g in GROUPS}
+    failures = []
+    started = time.perf_counter()
+    try:
+        for case in cases:
+            before = time.perf_counter()
+            actual = extract(case["text"])
+            latency = time.perf_counter() - before
+            expected = case["expected"]
+            a, e = multiset(actual), multiset(expected)
+            stat = stats[case["group"]]
+            stat["texts"] += 1
+            stat["exact_matches"] += actual == expected
+            stat["tp"] += sum((a & e).values())
+            stat["fp"] += sum((a - e).values())
+            stat["fn"] += sum((e - a).values())
+            stat["latencies"].append(latency)
+            if actual != expected and len(failures) < 25:
+                failures.append({**case, "actual": actual})
+            if time.perf_counter() - started > args.time_limit:
+                raise RuntimeError(f"Exceeded {args.time_limit:g} seconds")
+    finally:
+        if connection:
+            connection.close()
+    duration = time.perf_counter() - started
+    for stat in stats.values():
+        tp, fp, fn = stat["tp"], stat["fp"], stat["fn"]
+        stat["precision"] = tp / (tp + fp) if tp + fp else float(fn == 0)
+        stat["recall"] = tp / (tp + fn) if tp + fn else 1.0
+        stat["f1"] = 2 * tp / (2 * tp + fp + fn) if 2 * tp + fp + fn else 1.0
+        stat["exact_match"] = stat["exact_matches"] / stat["texts"]
+        latencies = sorted(stat.pop("latencies"))
+        stat["median_ms"] = 1000 * statistics.median(latencies)
+        stat["p95_ms"] = 1000 * latencies[min(len(latencies) - 1, int(0.95 * len(latencies))) ]
+    report = {
+        "note": "Local synthetic tests, not the official hidden benchmarks. No official baseline comparison.",
+        "created_at": datetime.now(timezone.utc).isoformat(),
+        "python": sys.version.split()[0], "platform": platform.platform(),
+        "transport": args.url or "direct", "seed": args.seed,
+        "texts": len(cases), "startup_seconds": startup_seconds,
+        "processing_seconds": duration,
+        "within_300_seconds": duration < 300,
+        "groups": stats, "failure_examples": failures,
+    }
+    summary = {key: value for key, value in report.items() if key != "failure_examples"}
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
